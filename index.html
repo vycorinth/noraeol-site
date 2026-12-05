@@ -254,6 +254,7 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 .adm .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
 .b{min-height:44px;padding:9px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
 .b.ghost{background:transparent;color:var(--ink)}.b.warn{border-color:var(--crimson-hi);background:transparent;color:var(--crimson-hi)}.b:hover{opacity:.85}
+#adm-perfs-box summary{list-style:none}#adm-perfs-box summary::-webkit-details-marker{display:none}#adm-perfs-box[open] .tw{transform:rotate(90deg)}#adm-perfs-box .tw{display:inline-block;transition:transform .15s}
 .adm ul.items{list-style:none;margin:14px 0;padding:0;border-top:1px solid var(--line)}
 .adm ul.items li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .adm ul.items .nm{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.adm ul.items small{color:var(--muted);display:block}
@@ -310,8 +311,8 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <label class="chk" for="f-upcoming"><input type="checkbox" id="f-upcoming">날짜가 아직 없지만 다가오는 공연으로 표시</label>
 <div class="row" style="margin-top:16px"><button class="b" type="submit" id="pf-save" style="flex:0 0 auto">공연 저장</button><button class="b ghost" type="button" id="pf-cancel" style="flex:0 0 auto">취소</button></div>
 </form>
-<h3 style="font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--muted);margin:26px 0 0">등록된 공연</h3>
-<ul class="items" id="adm-perfs" style="margin-top:8px"></ul></section>
+<details id="adm-perfs-box" style="margin-top:22px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:6px 0"><span aria-hidden="true" class="tw">▸</span><span id="adm-perfs-n">등록된 공연</span></summary>
+<ul class="items" id="adm-perfs" style="margin-top:0;border-top:0"></ul></details></section>
 
 <section class="card"><h2>활동 사진</h2><p class="hint">여러 장을 한 번에 올릴 수 있다. 설명은 선택 사항이며 함께 올린 사진 모두에 붙는다.</p>
 <div class="row"><div><label for="ph-files">사진 선택</label><input type="file" id="ph-files" accept="image/*" multiple></div><div><label for="ph-cap">설명</label><input type="text" id="ph-cap" placeholder="예: 2026 가을 정기공연 리허설"></div><button class="b" id="ph-add" type="button">사진 올리기</button></div>
@@ -540,6 +541,7 @@ function renderAdmin(){$('adm-login').hidden=authed;$('adm-panel').hidden=!authe
  $('adm-state').textContent=mode==='api'?(apiErr?'서버 저장소 설정이 끝나지 않았다: '+apiErr:'서버 저장소에 연결됨. 저장하면 사이트를 여는 모든 사람에게 반영된다.'):'미리보기 화면이라 이 기기에만 저장된다. Vercel에 배포하면 서버에 저장된다.';
  if(document.activeElement!==$('bk-url'))$('bk-url').value=C.booking.url||'';
  if(document.activeElement!==$('ln-insta'))$('ln-insta').value=C.links.insta||'';if(document.activeElement!==$('ln-yt'))$('ln-yt').value=C.links.youtube||'';
+ $('adm-perfs-n').textContent='등록된 공연 '+C.performances.length+'개 (눌러서 펼치기·접기)';
  const pl=$('adm-perfs');pl.replaceChildren(...(sorted().length?sorted().map(p=>el('li',{},el('span',{class:'nm'},p.title,isUp(p)?el('span',{class:'pill',text:'다가오는 공연'}):null,el('small',{text:[fmtDate(p.date),kindLabel(p),p.venue,imgSrc(p.poster)?'':'포스터 없음'].filter(Boolean).join(' · ')})),
   el('button',{class:'b ghost',type:'button',text:imgSrc(p.poster)?'포스터 교체':'포스터 올리기',onclick:()=>pickPoster(p.id)}),
   (p.videos||[]).length>1?el('button',{class:'b ghost',type:'button',text:'순서 뒤집기',onclick:()=>{const x=C.performances.find(y=>y.id===p.id);if(x){flip(x);save('영상과 셋리스트 순서를 뒤집었다')}}}):null,
