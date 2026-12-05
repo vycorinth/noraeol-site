@@ -339,8 +339,8 @@ footer a.adm-link{color:var(--muted);font-size:13px}
 </style>
 <footer><div class="wrap">
 <svg aria-hidden="true"><use href="#logo"/></svg>
-<p><strong>고려대학교 중앙노래패 노래얼</strong>공연 안내와 기록</p>
-<nav aria-label="바깥 링크"><a id="ft-insta" href="https://www.instagram.com/no.raeol/" target="_blank" rel="noopener">Instagram @no.raeol</a><a id="ft-yt" href="https://www.youtube.com/@noraeol" target="_blank" rel="noopener">YouTube @noraeol</a><a class="adm-link" href="#admin">관리자</a></nav>
+<p><strong>고려대학교 중앙노래패 노래얼</strong></p>
+<nav aria-label="관리"><a class="adm-link" href="#admin">관리자</a></nav>
 </div></footer>
 
 <dialog class="lb" id="lb"><button type="button" id="lb-x" aria-label="닫기">✕</button><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
@@ -483,7 +483,6 @@ function renderHome(){
   const a=el('a',{href,target:'_blank',rel:'noopener','aria-label':'노래얼 소개 영상 재생',onclick:e=>{if(mode!=='api')return;e.preventDefault();a.replaceWith(frame('https://www.youtube-nocookie.com/embed/'+iv+'?autoplay=1','노래얼 소개 영상'))}},
    el('img',{src:'https://i.ytimg.com/vi/'+iv+'/maxresdefault.jpg',alt:'',loading:'lazy',onerror:e=>{const im=e.currentTarget;if(im.dataset.f)im.remove();else{im.dataset.f=1;im.src='https://i.ytimg.com/vi/'+iv+'/hqdefault.jpg'}}}));
   $('intro-screen').replaceChildren(a)}
- $('ft-insta').href=url(C.links.insta)||DEF.links.insta;$('ft-yt').href=url(C.links.youtube)||DEF.links.youtube;
 }
 
 /* ── 이전 공연 · 사진 ── */
