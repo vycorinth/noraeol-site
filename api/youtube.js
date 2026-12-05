@@ -21,9 +21,9 @@ export async function GET(request) {
   const videoIds = (params.get('videos') || '').split(',').filter((v) => /^[\w-]{11}$/.test(v)).slice(0, 50);
   try {
     if (videoIds.length) {
-      // 영상 제목만 가져온다(얼로그 목록용)
+      // 영상 제목과 업로드 날짜를 가져온다(얼로그 목록용)
       const j = await yt('videos', { part: 'snippet', id: videoIds.join(','), maxResults: '50' });
-      return json({ videos: (j.items || []).map((v) => ({ id: v.id, title: v.snippet?.title || '' })) });
+      return json({ videos: (j.items || []).map((v) => ({ id: v.id, title: v.snippet?.title || '', published: v.snippet?.publishedAt || '' })) });
     }
     if (!id) {
       const playlists = [];
