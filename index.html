@@ -73,6 +73,7 @@ button,input,textarea{font:inherit;color:inherit}
 .face img{width:100%;height:100%;object-fit:cover}
 .face .ph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;padding:8%;text-align:center}
 .face .ph svg{width:74%;height:auto;aspect-ratio:1}.face .ph span{font-family:var(--display);font-size:clamp(13px,1.6vw,17px);letter-spacing:.2em;color:var(--muted)}
+.stage-link{position:absolute;inset:0;z-index:2;cursor:pointer}.stage-link:focus-visible{outline:3px solid var(--crimson-hi);outline-offset:6px}
 .stage::after{content:"";position:absolute;inset:-10px;border:1px solid var(--crimson-hi);opacity:calc((var(--p) - .85)*6.6);pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translateY(46px)}}
 .h-title{word-break:keep-all;justify-self:end;writing-mode:vertical-rl;font-family:var(--brush);font-size:clamp(44px,6.4vw,84px);line-height:1.05;max-height:74svh;opacity:calc(.25 + .75*var(--p))}
@@ -92,6 +93,7 @@ button,input,textarea{font:inherit;color:inherit}
 <div class="strip" style="--i:2;--o:-7%"><div class="strip-in"><div class="face"></div></div></div>
 <div class="strip" style="--i:3;--o:14%"><div class="strip-in"><div class="face"></div></div></div>
 <div class="strip" style="--i:4;--o:-11%"><div class="strip-in"><div class="face"></div></div></div>
+<a class="stage-link" id="stage-link" hidden></a>
 </div>
 <div class="h-meta" id="h-meta"><span class="eyebrow">고려대학교 중앙노래패</span><strong>노래얼</strong><span>다가오는 공연 소식은 곧 올라온다</span></div>
 <div class="h-hint">아래로 내리면 포스터가 맞춰진다 ↓</div>
@@ -504,8 +506,9 @@ function renderHome(){
  else{btn.removeAttribute('href');btn.setAttribute('aria-disabled','true');btn.textContent='예매 준비 중';nb.hidden=true}
  $('book-msg').firstChild.textContent=up?up.title+' 예매':'공연 예매';
  $('more').hidden=!others.length;$('more-list').replaceChildren(...others.map(p=>perfArticle(p,true)));
- /* 소개 영상: 다가오는 공연이 있으면 공연 안내 아래, 없으면 포스터 바로 아래에 둔다 */
- const iv=ytId(C.intro),intro=$('intro'),soc=$('social');intro.hidden=!iv;(up?$('more'):$('hero')).after(intro);intro.after(soc);soc.classList.toggle('alone',!iv);
+ /* 다가오는 공연이 없으면 소개(영상·소개 글·SNS)를 맨 위에 두고, 그 아래에 가장 최근 공연을 둔다 */
+ const iv=ytId(C.intro),intro=$('intro'),soc=$('social');intro.hidden=!iv;if(up)$('more').after(intro);else $('hero').before(intro);intro.after(soc);
+ const sl=$('stage-link');sl.hidden=!(feat&&!up);if(feat&&!up){sl.href='#show-'+feat.id;sl.setAttribute('aria-label',feat.title+' 공연 페이지로 가기')}soc.classList.toggle('alone',!iv);
  const handle=u=>{const m=/([^\/?#]+)\/?(?:[?#].*)?$/.exec(u||'');return m?(m[1][0]==='@'?m[1]:'@'+m[1]):''};
  const li=url(C.links.insta)||DEF.links.insta,ly=url(C.links.youtube)||DEF.links.youtube;$('so-insta').href=li;$('so-yt').href=ly;$('so-insta-h').textContent=handle(li);$('so-yt-h').textContent=handle(ly);
  if(iv&&intro.dataset.v!==iv+mode){intro.dataset.v=iv+mode;const href='https://www.youtube.com/watch?v='+iv;
