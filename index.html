@@ -135,7 +135,7 @@ button,input,textarea{font:inherit;color:inherit}
 </div></section>
 <style>
 .more{padding:56px 0 24px}.more .perf:last-child{border-bottom:0}
-.intro{--q:0;background:#0c0b0b;color:#f1efe9;padding:clamp(72px,12vw,150px) 0 clamp(36px,5vw,60px);overflow:hidden;position:relative}
+.intro{--q:0;background:#0c0b0b;color:#f1efe9;padding:clamp(36px,6vw,72px) 0 clamp(36px,5vw,60px);overflow:hidden;position:relative}
 .intro::before{content:"";position:absolute;left:0;right:0;top:50%;height:33px;transform:translateY(-50%);background:repeating-linear-gradient(to bottom,#f1efe9 0 1px,transparent 1px 8px);opacity:.13}
 .intro .wrap{position:relative;text-align:center}.intro .eyebrow{color:#e8708d}
 .intro h2{font-family:var(--brush);font-size:clamp(64px,13vw,150px);line-height:1;margin:6px 0 clamp(28px,5vw,56px);letter-spacing:calc((1 - var(--q))*.22em);opacity:calc(.3 + .7*var(--q))}
@@ -147,7 +147,7 @@ button,input,textarea{font:inherit;color:inherit}
 .intro p{margin:22px 0 0;color:#a29e96;font-size:14px;letter-spacing:.14em}
 </style>
 <section class="more" id="more" hidden><div class="wrap"><span class="eyebrow" id="more-eb">함께 다가오는 공연</span><div id="more-list"></div></div></section>
-<section class="intro" id="intro" hidden><div class="wrap"><span class="eyebrow">고려대학교 중앙노래패</span><h2>노래얼</h2><div class="screen" id="intro-screen"></div><p>소개 영상</p></div></section>
+<section class="intro" id="intro" aria-label="노래얼 소개 영상" hidden><div class="wrap"><div class="screen" id="intro-screen"></div><p>소개 영상</p></div></section>
 <style>
 .social{background:#0c0b0b;color:#f1efe9;padding:0 0 clamp(64px,10vw,120px)}
 .social.alone{padding-top:clamp(64px,10vw,120px)}
