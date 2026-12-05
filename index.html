@@ -187,8 +187,39 @@ button,input,textarea{font:inherit;color:inherit}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--ink);text-decoration:none;font-size:15px}
 .links a:hover{background:var(--ink);color:var(--paper)}.links a.pl{background:var(--ink);color:var(--paper)}.links a.pl:hover{background:var(--crimson);border-color:var(--crimson)}
 </style>
-<div class="wrap"><div class="page-head"><span class="eyebrow">ARCHIVE</span><h1>이전 공연</h1><p>지금까지 노래얼이 올린 무대의 포스터와 셋리스트, 공연 영상을 모아 둔다.</p><div class="staff"></div></div>
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:end;margin:22px 0 4px}
+.tools>div{flex:1 1 220px;min-width:0}.tools label{display:block;font-size:13px;color:var(--muted);letter-spacing:.08em;margin-bottom:4px}
+.tools input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:0;font:inherit;color:inherit}
+.count{flex:1 1 100%;margin:0;font-size:14px;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 18px;padding:22px 0 72px}
+@media(max-width:480px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
+.gcard{display:block;text-decoration:none;min-width:0}
+.gcard .img{aspect-ratio:4/5;background:var(--paper2);position:relative;overflow:hidden;display:grid;place-items:center}
+.gcard .img .yr{font-family:var(--display);font-size:clamp(34px,5vw,46px);color:var(--muted);opacity:.55}
+.gcard .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.gcard:hover .img img,.gcard:focus-visible .img img{transform:scale(1.05)}
+.gcard .when{display:block;margin-top:10px;font-size:13px;color:var(--crimson-hi);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.gcard b{display:block;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.gcard:hover b{text-decoration:underline;text-decoration-color:var(--crimson);text-underline-offset:4px}
+.gcard small{display:block;margin-top:3px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;font-size:15px;color:var(--muted);text-decoration:none}.back:hover{color:var(--ink)}
+.dhead{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:32px;padding:10px 0 30px;border-bottom:1px solid var(--ink);align-items:end}
+.dhead.noposter{grid-template-columns:1fr}@media(max-width:640px){.dhead{grid-template-columns:1fr;gap:18px}.dhead .poster{max-width:220px}}
+.dhead h1{font-size:clamp(30px,5vw,48px);margin:4px 0 6px}.dhead .when{color:var(--crimson-hi);font-size:14px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.dhead .where{color:var(--muted);margin:0}
+#arch-detail h4{font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--muted);margin:30px 0 12px}
+#arch-detail{padding-bottom:72px}
+.sess{margin:6px 0 0;font-size:13px;line-height:1.5}.sess div{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:6px}
+.sess dt{color:var(--muted)}.sess dd{margin:0;overflow-wrap:anywhere}
+.vid.hit .thumb{outline:3px solid var(--crimson-hi);outline-offset:2px}.vid.hit .vt::after{content:" ●";color:var(--crimson-hi);font-size:11px}
+</style>
+<div class="wrap"><div id="arch-main"><div class="page-head"><span class="eyebrow">ARCHIVE</span><h1>이전 공연</h1><p>지금까지 노래얼이 올린 무대. 공연을 누르면 영상과 세션을 볼 수 있다.</p><div class="staff"></div></div>
+<div class="tools"><div><label for="q">공연·노래 검색</label><input type="search" id="q" placeholder="공연 이름이나 노래 제목" autocomplete="off"></div>
+<div><label for="who">세션 이름으로 찾기</label><input type="search" id="who" list="who-list" placeholder="이름" autocomplete="off"><datalist id="who-list"></datalist></div>
+<p class="count" id="arch-count" role="status"></p></div>
 <div id="archive-list"></div></div>
+<div id="arch-detail" hidden></div></div>
 </div>
 
 <!-- ───────── 활동 사진 ───────── -->
@@ -259,7 +290,7 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <section class="card"><h2>공연</h2><p class="hint">날짜가 오늘이거나 그 뒤인 공연은 자동으로 다가오는 공연이 되고, 날짜가 지나면 이전 공연으로 넘어간다. 다가오는 공연이 여럿이면 정기공연이 첫 화면에 걸리고 나머지는 그 아래에 나온다.</p>
 <ul class="items" id="adm-perfs"></ul>
 <div class="row"><button class="b" id="pf-new" type="button" style="flex:0 0 auto">새 공연 추가</button><button class="b" id="yt-all" type="button" style="flex:0 0 auto">유튜브 플레이리스트 전부 가져오기</button><button class="b ghost" id="yt-load" type="button" style="flex:0 0 auto">플레이리스트 골라서 가져오기</button></div>
-<p class="hint" style="margin:10px 0 0">‘전부 가져오기’는 채널의 플레이리스트마다 공연을 하나씩 만든다. 이미 등록된 플레이리스트는 건너뛴다. 포스터는 목록의 ‘포스터 올리기’로 나중에 붙일 수 있다. 영상은 플레이리스트의 역순(맨 아래 영상이 첫 곡)으로 들어오고, 순서가 반대인 공연은 목록의 ‘순서 뒤집기’로 바로잡는다.</p>
+<p class="hint" style="margin:10px 0 0">‘전부 가져오기’는 채널의 플레이리스트마다 공연을 하나씩 만든다. 이미 등록된 플레이리스트는 건너뛴다. 포스터는 목록의 ‘포스터 올리기’로 나중에 붙일 수 있다. 영상은 플레이리스트의 역순(맨 아래 영상이 첫 곡)으로 들어오고, 공연 날짜와 장소는 영상 설명란에서 읽어 온다. 순서가 반대인 공연은 목록의 ‘순서 뒤집기’로 바로잡는다.</p>
 <div class="row" style="margin-top:10px"><div><label for="yt-url">또는 플레이리스트 주소를 직접 붙여 넣기</label><input type="url" id="yt-url" placeholder="https://www.youtube.com/playlist?list=..."></div><button class="b ghost" id="yt-one" type="button">이 플레이리스트로 공연 만들기</button></div>
 <div id="yt-fix" style="margin-top:12px"></div>
 <ul class="items" id="yt-list" hidden></ul>
@@ -325,7 +356,7 @@ const DEF={booking:{url:''},links:{insta:'https://www.instagram.com/no.raeol/',y
 const clone=o=>JSON.parse(JSON.stringify(o));
 const norm=o=>({booking:{url:(o&&o.booking&&o.booking.url)||''},links:Object.assign({},DEF.links,o&&o.links),performances:Array.isArray(o&&o.performances)?o.performances:[],photos:Array.isArray(o&&o.photos)?o.photos:[],intro:(o&&typeof o.intro==='string')?o.intro:DEF.intro,vlogs:Array.isArray(o&&o.vlogs)?o.vlogs:clone(DEF.vlogs)});
 /* mode: 'local' = 미리보기(서버 없음, 이 기기에만 저장) · 'api' = Vercel 배포(서버 저장) */
-let C=clone(DEF),mode='local',apiErr='',token='',authed=false,editId=null,editPoster='',editVideos=[],editRev=false;
+let C=clone(DEF),mode='local',apiErr='',token='',authed=false,editId=null,editPoster='',editVideos=[],editRev=false,editTidy=false,editDate='';
 try{const s=localStorage.getItem(KEY);if(s)C=norm(JSON.parse(s))}catch(e){}
 try{token=sessionStorage.getItem('noraeol-token')||'';authed=!!token}catch(e){}
 
@@ -343,6 +374,51 @@ const today=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 const isUp=p=>p.date?p.date>=today():!!p.upcoming;
 const upcoming=()=>C.performances.filter(isUp).sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999')));
 const kindLabel=p=>p.kind==='joint'?'연합공연':p.kind==='regular'?'정기공연':'';
+/* ── 유튜브 설명란·제목 해석 ──
+   설명란은 해마다 형식이 달라서("V이승학 G강동훈", "보컬 - 정진호", "G1 : 노래얼 23 권민석", "보컬 : 김연우(노래얼 22)" 등)
+   '파트 표시 뒤에 오는 한글 이름'이라는 공통점만으로 읽는다. "~영상입니다." 같은 안내 문장은 버린다. */
+const ROLE_KO='보컬|리드\\s*기타|리듬\\s*기타|일렉\\s*기타|어쿠스틱\\s*기타|통기타|기타\\s*[1-3]?|일렉|어쿠|베이스|드럼|키보드|건반|신디|신스|코러스|퍼커션|카혼';
+const ROLE_ONE='(?:'+ROLE_KO+'|(?<![A-Za-z])[VGBDKCS][1-3]?(?![A-Za-z]))';
+const ROLE_RE=new RegExp(ROLE_ONE+'(?:\\s*[&,/+]\\s*'+ROLE_ONE+')*(?=\\s*[.:：\\-–]?\\s*[(（가-힣])','g');
+const ROLE_ORDER=['보컬','기타','베이스','드럼','키보드','코러스'];
+const NAME_STOP=new Set(['노래얼','객원','설명','영상','공연','게스트','세션']);
+function roleName(r){r=r.replace(/\s+/g,'');if(/^(V|보컬)/.test(r))return'보컬';if(/^(G|.*기타|일렉|어쿠)/.test(r))return'기타';if(/^(B|베이스)/.test(r))return'베이스';if(/^(D|드럼)/.test(r))return'드럼';if(/^(K|S|키보드|건반|신디|신스)/.test(r))return'키보드';if(/^(C|코러스)/.test(r))return'코러스';return r}
+function namesOf(seg){const out=[];
+ seg.split(/[,，]/).forEach(part=>{let club='';
+  part=part.replace(/[(（]([^)）]*)[)）]/g,(m,x)=>{const c=x.replace(/[0-9\s]/g,'').replace(/기$/,'');if(c)club=c;return' '});
+  const toks=part.replace(/[.:：\-–—·•*×]/g,' ').trim().split(/\s+/).filter(Boolean);
+  const ni=toks.findIndex(t=>/^\d{1,4}$/.test(t));let nm=toks;
+  if(ni>0&&ni<toks.length-1){club=club||toks.slice(0,ni).join(' ');nm=toks.slice(ni+1)}else if(ni>=0)nm=toks.filter(t=>!/^\d+$/.test(t));
+  nm.forEach(t=>{if(/^[가-힣]{2,4}$/.test(t)&&!NAME_STOP.has(t))out.push({name:t,club:club&&club!=='노래얼'?club:''})})});
+ return out}
+function parseSessions(d){const out=[],seen=new Set();
+ String(d||'').split('\n').forEach(line=>{line=line.replace(/^.*(?:입니다|습니다|니다)\s*[.!~]*/,'');
+  const ms=[...line.matchAll(ROLE_RE)];
+  ms.forEach((m,i)=>{const seg=line.slice(m.index+m[0].length,i+1<ms.length?ms[i+1].index:line.length);
+   const roles=[...new Set(m[0].split(/[&,/+]/).map(roleName))];
+   namesOf(seg).forEach(n=>roles.forEach(r=>{const k=r+'|'+n.name;if(!seen.has(k)){seen.add(k);out.push({role:r,name:n.name,club:n.club})}}))})});
+ return out}
+function songTitle(t){t=String(t||'');
+ const s=t.replace(/^고려대학교\s*중앙노래패\s*노래얼.*?공연\s*[-_ ]\s*/,'').replace(/\s*[(（][^()（）]*(?:\d{4}|공연|정기|연합|워크샵|대동제|축제)[^()（）]*[)）]?\s*$/,'').replace(/\s*[_|]\s*[^_|]*\d{4}[^_|]*$/,'').replace(/\s*\/\s*노래얼\s*$/,'').replace(/^\d{4}\s.*?\s{2,}/,'').trim();
+ return s||t}
+function parseWhen(d){const m=/(\d{4})년?\s*(\d{1,2})월\s*(\d{1,2})일\s*(?:([^.\n]{1,24}?)에서\s*진행)?/.exec(d||'')||/(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?/.exec(d||'');
+ if(!m)return null;return{date:m[1]+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[3]).padStart(2,'0'),venue:(m[4]||'').trim().replace(/^에\s+/,'')}}
+
+const sessCache=new WeakMap();
+const sessOf=v=>{let s=sessCache.get(v);if(!s){s=parseSessions(v.d);sessCache.set(v,s)}return s};
+const perfYear=p=>+((/^(\d{4})/.exec(p.title||'')||[])[1])||+String(p.date||'').slice(0,4)||0;
+/* 동명이인: 같은 이름이 2년 이상 간격을 두고 다시 나오면 다른 사람으로 보고 '처음 나온 해 + 이름'으로 부른다 */
+let people=new Map();
+function buildPeople(){const ys=new Map();
+ C.performances.forEach(p=>{const y=perfYear(p);if(!y)return;(p.videos||[]).forEach(v=>sessOf(v).forEach(s=>{if(s.club)return;if(!ys.has(s.name))ys.set(s.name,new Set());ys.get(s.name).add(y)}))});
+ people=new Map();ys.forEach((set,name)=>{const a=[...set].sort((x,y)=>x-y),st=[a[0]];a.forEach((y,i)=>{if(i&&y-a[i-1]>=2)st.push(y)});people.set(name,st)})}
+function personLabel(name,year){const st=people.get(name);if(!st||st.length<2)return name;let s=st[0];st.forEach(x=>{if(x<=year)s=x});return String(s).slice(2)+' '+name}
+const sessLabel=(s,year)=>s.club?s.name+' ('+s.club+')':personLabel(s.name,year);
+function sessBlock(v,year){const s=sessOf(v);if(!s.length)return null;const by=new Map();s.forEach(x=>{if(!by.has(x.role))by.set(x.role,[]);by.get(x.role).push(sessLabel(x,year))});
+ const roles=[...by.keys()].sort((a,b)=>(ROLE_ORDER.indexOf(a)+1||99)-(ROLE_ORDER.indexOf(b)+1||99));
+ return el('dl',{class:'sess'},roles.map(r=>el('div',{},el('dt',{text:r}),el('dd',{text:by.get(r).join(' · ')}))))}
+const playsIn=(v,year,ww)=>!!ww&&sessOf(v).some(s=>!s.club&&personLabel(s.name,year).toLowerCase().includes(ww));
+const fmtMonth=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')?d.slice(0,7).replace('-','.'):(d||'');
 const sorted=()=>C.performances.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200)}
 function openLb(src,cap){if(!src)return;$('lb-img').src=src;$('lb-img').alt=cap||'';$('lb-cap').textContent=cap||'';const d=$('lb');d.showModal?d.showModal():d.setAttribute('open','')}
@@ -359,16 +435,18 @@ function setlistEl(list){if(!list||!list.length)return null;let n=0;
 function sessionsEl(list){if(!list||!list.length)return null;return el('dl',{class:'sessions'},list.map(s=>el('div',{},el('dt',{text:s.part||''}),el('dd',{text:s.names||''}))))}
 function frame(src,title){return el('iframe',{src,title,allow:'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',allowfullscreen:'',loading:'lazy',referrerpolicy:'strict-origin-when-cross-origin'})}
 /* 영상은 썸네일만 먼저 보여 주고, 누르면 그 자리에서 재생한다. 미리보기 화면에서는 임베드가 막혀 있어 유튜브로 연다. */
-function videosEl(p){const out=[],vids=(p.videos||[]).filter(v=>url(v.u)),pl=ytList(p.playlist);
- if(pl&&mode==='api')out.push(el('div',{class:'plist'},frame('https://www.youtube-nocookie.com/embed/videoseries?list='+pl,p.title+' 플레이리스트')));
+function videosEl(p,ww){const out=[],vids=(p.videos||[]).filter(v=>url(v.u)),y=perfYear(p),ids=vids.map(v=>ytId(v.u)).filter(Boolean).slice(0,60);
+ /* 전체 재생기는 우리 순서(첫 곡부터)대로 영상 ID를 이어 붙여 만든다 */
+ if(ids.length&&mode==='api')out.push(el('div',{class:'plist'},frame('https://www.youtube-nocookie.com/embed/'+ids[0]+(ids.length>1?'?playlist='+ids.slice(1).join(','):''),p.title+' 전체 재생')));
+ else if(ytList(p.playlist)&&mode==='api')out.push(el('div',{class:'plist'},frame('https://www.youtube-nocookie.com/embed/videoseries?list='+ytList(p.playlist),p.title+' 플레이리스트')));
  if(url(p.playlist))out.push(el('ul',{class:'links'},el('li',{},el('a',{class:'pl',href:url(p.playlist),target:'_blank',rel:'noopener',text:'▶ 유튜브에서 플레이리스트 열기'}))));
- if(vids.length)out.push(el('ul',{class:'vids'},vids.map(v=>videoCard(v,'공연 영상'))));
+ if(vids.length)out.push(el('ul',{class:'vids'},vids.map(v=>videoCard(v,'공연 영상',y,playsIn(v,y,ww)))));
  return out.length?out:null}
-function videoCard(v,fallback){const id=ytId(v.u),li=el('li',{class:'vid'}),name=v.t||fallback;
+function videoCard(v,fallback,year,hit){const id=ytId(v.u),li=el('li',{class:hit?'vid hit':'vid'}),name=(year?songTitle(v.t):v.t)||fallback;
  const a=el('a',{class:'thumb',href:v.u,target:'_blank',rel:'noopener','aria-label':name+' 재생',onclick:e=>{if(mode!=='api'||!id)return;e.preventDefault();a.replaceWith(frame('https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1',name))}},
   id?el('img',{src:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',alt:'',loading:'lazy',onerror:e=>e.currentTarget.remove()}):null);
- li.append(a,el('p',{class:'vt',text:name}));if(v.d)li.append(el('details',{},el('summary',{text:'세션 · 영상 설명'}),el('pre',{text:v.d})));return li}
-function perfArticle(p,withBook){const src=imgSrc(p.poster),sl=setlistEl(p.setlist),ss=sessionsEl(p.sessions),vl=videosEl(p),bk=withBook&&url(p.book);
+ li.append(a,el('p',{class:'vt',text:name}));const sb=year?sessBlock(v,year):null;if(sb)li.append(sb);return li}
+function perfArticle(p,withBook){const src=imgSrc(p.poster),sl=setlistEl(p.setlist),ss=sessionsEl(p.sessions),vl=videosEl(p,''),bk=withBook&&url(p.book);
  return el('article',{class:src?'perf':'perf noposter'},
   src?el('button',{class:'poster',type:'button','aria-label':p.title+' 포스터 크게 보기',onclick:()=>openLb(src,p.title)},el('img',{src,alt:p.title+' 포스터',loading:'lazy'})):null,
   el('div',{},el('span',{class:'when',text:[fmtDate(p.date),kindLabel(p)].filter(Boolean).join(' · ')}),el('h3',{text:p.title}),el('p',{class:'where',text:[p.time,p.venue].filter(Boolean).join(' · ')}),
@@ -409,14 +487,39 @@ function renderHome(){
 }
 
 /* ── 이전 공연 · 사진 ── */
-function renderArchive(){const list=sorted().filter(p=>!isUp(p)),box=$('archive-list');
- if(!list.length){box.replaceChildren(el('div',{class:'empty',style:'margin:36px 0 64px'},el('b',{text:'아직 등록된 공연이 없다'}),'관리자 모드에서 유튜브 플레이리스트를 불러오거나 공연을 직접 추가하면 포스터와 셋리스트, 영상이 날짜순으로 이 자리에 쌓인다.'));return}
- box.replaceChildren(...list.map(p=>perfArticle(p,false)))}
+let q='',who='',showId='',galleryY=0;
+const perfSongs=p=>[...new Set((p.videos||[]).map(v=>songTitle(v.t)).concat((p.setlist||[]).filter(s=>s.h==null).map(s=>(songTitle(s.t)+' '+(s.a||'')).trim())))];
+function galleryCard(p,why){const src=imgSrc(p.poster),id=ytId(((p.videos||[])[0]||{}).u),y=perfYear(p);
+ return el('a',{class:'gcard',href:'#show-'+p.id,onclick:()=>{galleryY=scrollY}},
+  el('span',{class:'img'},el('span',{class:'yr',text:y||''}),
+   src?el('img',{src,alt:'',loading:'lazy'}):id?el('img',{src:'https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg',alt:'',loading:'lazy',onerror:e=>{const im=e.currentTarget;if(im.dataset.f)im.remove();else{im.dataset.f=1;im.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'}}}):null),
+  el('span',{class:'when',text:[fmtMonth(p.date),kindLabel(p)].filter(Boolean).join(' · ')}),el('b',{text:p.title}),why?el('small',{text:why}):null)}
+function renderArchive(){const all=sorted().filter(p=>!isUp(p)),box=$('archive-list'),qq=q.trim().toLowerCase(),ww=who.trim().toLowerCase();
+ const labels=[];people.forEach((st,name)=>{if(st.length<2)labels.push(name);else st.forEach(s=>labels.push(String(s).slice(2)+' '+name))});
+ labels.sort((a,b)=>a.replace(/^\d+ /,'').localeCompare(b.replace(/^\d+ /,''),'ko')||a.localeCompare(b));
+ if($('who-list').childElementCount!==labels.length)$('who-list').replaceChildren(...labels.map(l=>el('option',{value:l})));
+ if(!all.length){$('arch-count').textContent='';box.replaceChildren(el('div',{class:'empty',style:'margin:36px 0 64px'},el('b',{text:'아직 등록된 공연이 없다'}),'관리자 모드에서 유튜브 플레이리스트를 불러오거나 공연을 직접 추가하면 이 자리에 쌓인다.'));return}
+ const rows=all.map(p=>{let why='';
+  if(qq&&!(p.title||'').toLowerCase().includes(qq)){const hit=perfSongs(p).filter(s=>s.toLowerCase().includes(qq));if(!hit.length)return null;why=hit.slice(0,2).join(', ')+(hit.length>2?' 외 '+(hit.length-2)+'곡':'')}
+  if(ww){const y=perfYear(p),n=(p.videos||[]).filter(v=>playsIn(v,y,ww)).length,manual=(p.sessions||[]).some(s=>String(s.names||'').toLowerCase().includes(ww));if(!n&&!manual)return null;if(n)why=(why?why+' · ':'')+n+'곡 참여'}
+  return galleryCard(p,why)}).filter(Boolean);
+ $('arch-count').textContent=(qq||ww)?'찾은 공연 '+rows.length+'개 (전체 '+all.length+'개)':'공연 '+all.length+'개';
+ box.replaceChildren(rows.length?el('div',{class:'gal'},rows):el('div',{class:'empty',style:'margin:28px 0 64px'},el('b',{text:'조건에 맞는 공연이 없다'}),'검색어를 줄이거나 다른 이름으로 찾아 본다.'))}
+function renderDetail(){const p=C.performances.find(x=>x.id===showId),box=$('arch-detail');$('arch-main').hidden=!!p;box.hidden=!p;if(!p){box.replaceChildren();return}
+ const src=imgSrc(p.poster),ww=who.trim().toLowerCase(),vl=videosEl(p,ww),ss=sessionsEl(p.sessions),urls=new Set((p.videos||[]).map(v=>v.u));
+ const own=(p.setlist||[]).some(s=>s.h!=null||!urls.has(s.u)),sl=own?setlistEl(p.setlist):null;
+ box.replaceChildren(...[el('a',{class:'back',href:'#archive',text:'← 이전 공연 목록'}),
+  el('header',{class:src?'dhead':'dhead noposter'},src?el('button',{class:'poster',type:'button','aria-label':p.title+' 포스터 크게 보기',onclick:()=>openLb(src,p.title)},el('img',{src,alt:p.title+' 포스터'})):null,
+   el('div',{},el('span',{class:'when',text:[fmtDate(p.date),kindLabel(p)].filter(Boolean).join(' · ')}),el('h1',{text:p.title}),el('p',{class:'where',text:[p.time,p.venue].filter(Boolean).join(' · ')}),p.desc?el('p',{class:'desc',style:'margin:14px 0 0',text:p.desc}):null)),
+  ww&&vl?el('p',{class:'count',style:'margin-top:18px',text:'‘'+who.trim()+'’이(가) 참여한 곡에 ● 표시가 붙는다.'}):null,
+  vl?[el('h4',{text:'공연 영상'}),vl]:el('div',{class:'empty',style:'margin-top:28px'},el('b',{text:'등록된 영상이 없다'}),'관리자 모드에서 영상을 추가할 수 있다.'),
+  sl?[el('h4',{text:'셋리스트'}),sl]:null,ss?[el('h4',{text:'세션'}),ss]:null].flat(3).filter(Boolean))}
+$('q').addEventListener('input',e=>{q=e.target.value;renderArchive()});$('who').addEventListener('input',e=>{who=e.target.value;renderArchive()});
 function renderVlog(){const box=$('vlog-list'),list=(C.vlogs||[]).filter(v=>ytId(v.u));
  if(!list.length){box.replaceChildren(el('div',{class:'empty'},el('b',{text:'아직 올라온 얼로그가 없다'}),'관리자 모드에서 유튜브 주소를 넣으면 이 자리에 모인다.'));return}
  /* 업로드 날짜가 빠른 순으로 번호를 붙인다. 날짜를 아직 모르는 영상은 목록 순서대로 뒤에 온다. */
  const ord=list.map((v,i)=>({v,i})).sort((a,b)=>String(a.v.date||'9999').localeCompare(String(b.v.date||'9999'))||a.i-b.i);
- box.replaceChildren(el('ul',{class:'vids big'},ord.map((o,n)=>videoCard({u:o.v.u,t:'얼로그 '+(n+1)+(o.v.t?' · '+o.v.t:'')},''))))}
+ box.replaceChildren(el('ul',{class:'vids big'},ord.map((o,n)=>videoCard({u:o.v.u,t:'얼로그 '+(n+1)+(o.v.t?' · '+o.v.t:'')},'',0,false))))}
 function renderPhotos(){const box=$('photo-grid'),list=C.photos.filter(p=>imgSrc(p.src));
  if(!list.length){box.replaceChildren(el('div',{class:'empty',style:'margin:36px 0 64px'},el('b',{text:'아직 올라온 사진이 없다'}),'관리자 모드에서 활동 사진을 올리면 이 자리에 모인다.'));return}
  box.replaceChildren(el('div',{class:'grid'},list.map(p=>el('figure',{},el('button',{type:'button','aria-label':'사진 크게 보기',onclick:()=>openLb(p.src,p.cap)},el('img',{src:p.src,alt:p.cap||'노래얼 활동 사진',loading:'lazy'})),p.cap?el('figcaption',{text:p.cap}):null))))}
@@ -441,15 +544,15 @@ function renderAdmin(){$('adm-login').hidden=authed;$('adm-panel').hidden=!authe
   (p.videos||[]).length>1?el('button',{class:'b ghost',type:'button',text:'순서 뒤집기',onclick:()=>{const x=C.performances.find(y=>y.id===p.id);if(x){flip(x);save('영상과 셋리스트 순서를 뒤집었다')}}}):null,
   el('button',{class:'b ghost',type:'button',text:'수정',onclick:()=>openForm(C.performances.find(x=>x.id===p.id))}),
   el('button',{class:'b warn',type:'button',text:'삭제',onclick:e=>armDelete(e.currentTarget,()=>{C.performances=C.performances.filter(x=>x.id!==p.id);save('공연을 삭제했다')})}))):[el('li',{},el('span',{class:'nm',style:'color:var(--muted)',text:'등록된 공연이 없다. 아래에서 유튜브 플레이리스트를 불러오거나 새 공연을 추가한다.'}))]));
- const old=oldOrder();$('yt-fix').replaceChildren(...(old.length?[el('button',{class:'b warn',type:'button',text:'예전 순서로 가져온 공연 '+old.length+'개 한 번에 뒤집기',onclick:()=>{const n=oldOrder();n.forEach(flip);save('공연 '+n.length+'개의 순서를 뒤집었다')}})]:[]));
+ const old=needTidy();$('yt-fix').replaceChildren(...(old.length?[el('button',{class:'b',type:'button',text:'가져온 공연 '+old.length+'개 정리하기 (곡 순서 · 공연 날짜 · 장소)',onclick:()=>{const n=needTidy();n.forEach(tidy);save('공연 '+n.length+'개를 정리했다')}})]:[]));
  if(document.activeElement!==$('in-url'))$('in-url').value=C.intro||'';
  if(document.activeElement!==$('vl-text'))$('vl-text').value=(C.vlogs||[]).map(v=>v.t?v.t+' | '+v.u:v.u).join('\n');
  $('adm-photos').replaceChildren(...C.photos.map(p=>el('div',{},el('img',{src:imgSrc(p.src),alt:p.cap||''}),el('button',{class:'b warn',type:'button',text:'삭제',onclick:e=>armDelete(e.currentTarget,()=>{C.photos=C.photos.filter(x=>x.id!==p.id);save('사진을 삭제했다')})}))))}
 function pickPoster(id){const inp=el('input',{type:'file',accept:'image/*'});inp.onchange=async()=>{const f=inp.files[0],p=C.performances.find(x=>x.id===id);if(!f||!p)return;
  toast('포스터를 올리는 중');try{p.poster=await storeImage(f);await save('포스터를 올렸다')}catch(err){toast('포스터를 올리지 못했다: '+(err&&err.message||''))}};inp.click()}
 const toLines=(a,f)=>(a||[]).map(f).join('\n');
-function openForm(p){p=p||{};editId=p.id||null;editPoster=p.poster||'';editVideos=p.videos||[];editRev=!!p.rev;
- $('f-title').value=p.title||'';$('f-venue').value=p.venue||'';$('f-date').value=p.date||'';$('f-time').value=p.time||'';$('f-desc').value=p.desc||'';$('f-poster').value='';
+function openForm(p){p=p||{};editId=p.id||null;editPoster=p.poster||'';editVideos=p.videos||[];editRev=!!p.rev;editTidy=!!p.tidy;editDate=p.date||'';
+ $('f-title').value=p.title||'';$('f-venue').value=p.venue||'';$('f-date').value=/^\d{4}-\d{2}-\d{2}$/.test(p.date||'')?p.date:'';$('f-time').value=p.time||'';$('f-desc').value=p.desc||'';$('f-poster').value='';
  $('f-poster-now').textContent=editPoster?'포스터가 등록되어 있다. 새 파일을 고르면 교체된다.':'아직 포스터가 없다. 인스타그램에 올린 포스터 파일을 여기에 올린다.';
  $('f-setlist').value=toLines(p.setlist,s=>s.h!=null?'# '+s.h:[s.t,s.a,s.u].filter(Boolean).join(' | '));
  $('f-sessions').value=toLines(p.sessions,s=>s.part+' | '+s.names);$('f-videos').value=toLines(p.videos,v=>v.t+' | '+v.u);
@@ -460,11 +563,11 @@ $('pf-new').onclick=()=>openForm(null);$('pf-cancel').onclick=closeForm;
 $('pf-form').addEventListener('submit',async e=>{e.preventDefault();const title=$('f-title').value.trim();if(!title){toast('공연명을 입력해 달라');return}
  const btn=$('pf-save');btn.disabled=true;btn.textContent='저장 중';
  try{let poster=editPoster;const f=$('f-poster').files[0];if(f)poster=await storeImage(f);const old=editVideos;
-  const p={id:editId||('p'+Date.now().toString(36)),title,venue:$('f-venue').value.trim(),date:$('f-date').value,time:$('f-time').value.trim(),desc:$('f-desc').value.trim(),poster,
+  const p={id:editId||('p'+Date.now().toString(36)),title,venue:$('f-venue').value.trim(),date:$('f-date').value||(/^\d{4}$/.test(editDate)?editDate:''),time:$('f-time').value.trim(),desc:$('f-desc').value.trim(),poster,
    setlist:lines($('f-setlist').value).map(l=>{if(l[0]==='#')return{h:l.slice(1).trim()};const a=l.split('|').map(s=>s.trim());let u=a[2]||'',ar=a[1]||'';if(!u&&/^https?:/i.test(ar)){u=ar;ar=''}return{t:a[0],a:ar,u:url(u)}}),
    sessions:lines($('f-sessions').value).map(l=>{const i=l.indexOf('|');return i<0?{part:'',names:l}:{part:l.slice(0,i).trim(),names:l.slice(i+1).trim()}}),
    videos:lines($('f-videos').value).map(l=>{const i=l.lastIndexOf('|');return i<0?{t:'공연 영상',u:url(l)}:{t:l.slice(0,i).trim(),u:url(l.slice(i+1))}}).filter(v=>v.u).map(v=>{const o=old.find(x=>x.u===v.u);return o&&o.d?Object.assign(v,{d:o.d}):v}),
-   playlist:url($('f-playlist').value),upcoming:$('f-upcoming').checked,kind:$('f-kind').value,book:url($('f-book').value),rev:editRev};
+   playlist:url($('f-playlist').value),upcoming:$('f-upcoming').checked,kind:$('f-kind').value,book:url($('f-book').value),rev:editRev,tidy:editTidy};
   const i=C.performances.findIndex(x=>x.id===p.id);if(i<0)C.performances.push(p);else C.performances[i]=p;
   closeForm();await save('공연을 저장했다')}
  catch(err){toast('저장하지 못했다: '+(err&&err.message||'알 수 없는 오류'))}
@@ -485,9 +588,15 @@ $('ph-add').onclick=async()=>{const fs=[...$('ph-files').files];if(!fs.length){t
 /* 유튜브 불러오기: 플레이리스트 하나가 공연 하나가 된다. 영상 제목은 셋리스트로, 설명란은 영상별 설명으로 들어간다. */
 /* 채널에서 공연 영상을 순서대로 올리면 플레이리스트 맨 위가 마지막 곡이 된다. 그래서 가져올 때 역순으로 뒤집는다. */
 function flip(p){p.videos=(p.videos||[]).slice().reverse();const s=p.setlist||[];if(s.length&&!s.some(x=>x.h!=null))p.setlist=s.slice().reverse();p.rev=true}
-const oldOrder=()=>C.performances.filter(p=>p.playlist&&!p.rev&&(p.videos||[]).length>1);
+/* 가져온 공연 정리: 순서를 뒤집고, 설명란의 "2026년 9월 19일 세시봉에서 진행된…"에서 실제 공연 날짜와 장소를 읽는다.
+   설명란에 날짜가 없고 올린 해가 제목의 해와 다르면 제목의 해만 남긴다. */
+function tidy(p){if(!p.rev)flip(p);let w=null;(p.videos||[]).some(v=>(w=parseWhen(v.d)));const ty=+((/^(\d{4})/.exec(p.title||'')||[])[1]);
+ if(w&&(!ty||Math.abs(+w.date.slice(0,4)-ty)<=1)){p.date=w.date;if(w.venue&&!p.venue)p.venue=w.venue}
+ else if(ty&&p.date&&+p.date.slice(0,4)!==ty)p.date=String(ty);
+ if(!p.kind&&/연합\s*공연/.test(p.title||''))p.kind='joint';p.tidy=true;return p}
+const needTidy=()=>C.performances.filter(p=>p.playlist&&(p.videos||[]).length&&!p.tidy);
 function fromPlaylist(id,j){const vids=(j.videos||[]).map(v=>({t:v.title,u:'https://www.youtube.com/watch?v='+v.id,d:(v.description||'').slice(0,3000)})).reverse();
- return{title:j.title||'',desc:j.description||'',date:(j.date||'').slice(0,10),venue:'',time:'',poster:'',playlist:'https://www.youtube.com/playlist?list='+id,videos:vids,setlist:vids.map(v=>({t:v.t,a:'',u:v.u})),sessions:[],upcoming:false,rev:true}}
+ return tidy({title:j.title||'',desc:j.description||'',date:(j.date||'').slice(0,10),venue:'',time:'',poster:'',playlist:'https://www.youtube.com/playlist?list='+id,videos:vids,setlist:vids.map(v=>({t:v.t,a:'',u:v.u})),sessions:[],upcoming:false,rev:true})}
 $('yt-all').onclick=async e=>{if(mode!=='api'){toast('유튜브 불러오기는 Vercel에 배포한 뒤에 쓸 수 있다');return}const b=e.currentTarget,t0=b.textContent;b.disabled=true;let n=0,fail=0;
  try{const j=await api('/api/youtube');const todo=(j.playlists||[]).filter(p=>p.count>0&&!C.performances.some(x=>ytList(x.playlist)===p.id));
   if(!todo.length)toast('새로 가져올 플레이리스트가 없다');
@@ -515,11 +624,12 @@ $('login-form').addEventListener('submit',async e=>{e.preventDefault();let ok=fa
 $('logout').onclick=logout;
 
 /* ── 화면 전환 · 스크롤 · 테마 ── */
-function render(){renderHome();renderArchive();renderPhotos();renderVlog();renderAdmin()}
+function render(){buildPeople();renderHome();renderArchive();renderDetail();renderPhotos();renderVlog();renderAdmin()}
 const VIEWS=['home','archive','photos','vlog','admin'];
-function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';VIEWS.forEach(x=>$('view-'+x).hidden=x!==v);
+function route(){const h=location.hash.slice(1),sid=h.startsWith('show-')?h.slice(5):'',v=sid?'archive':VIEWS.includes(h)?h:'home',prev=showId;showId=sid;
+ VIEWS.forEach(x=>$('view-'+x).hidden=x!==v);renderDetail();
  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(route.last!==undefined&&route.last!==v)window.scrollTo(0,0);route.last=v;onScroll()}
+ if(route.last!==undefined&&(route.last!==v||prev!==sid))window.scrollTo(0,(v==='archive'&&!sid&&prev)?galleryY:0);route.last=v;onScroll()}
 const hero=$('hero'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let tick=false;
 function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;if($('view-home').hidden)return;
  const travel=(hero.offsetHeight-innerHeight)*.82,p=still?1:Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/Math.max(1,travel)));hero.style.setProperty('--p',p.toFixed(4));
