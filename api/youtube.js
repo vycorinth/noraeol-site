@@ -16,8 +16,15 @@ async function yt(path, params) {
 export async function GET(request) {
   if (!isAdmin(request)) return json({ error: '로그인이 필요하다' }, 401);
   if (!process.env.YOUTUBE_API_KEY) return json({ error: 'YOUTUBE_API_KEY 환경 변수가 설정되지 않았다' }, 501);
-  const id = new URL(request.url).searchParams.get('playlist');
+  const params = new URL(request.url).searchParams;
+  const id = params.get('playlist');
+  const videoIds = (params.get('videos') || '').split(',').filter((v) => /^[\w-]{11}$/.test(v)).slice(0, 50);
   try {
+    if (videoIds.length) {
+      // 영상 제목만 가져온다(얼로그 목록용)
+      const j = await yt('videos', { part: 'snippet', id: videoIds.join(','), maxResults: '50' });
+      return json({ videos: (j.items || []).map((v) => ({ id: v.id, title: v.snippet?.title || '' })) });
+    }
     if (!id) {
       const playlists = [];
       let pageToken;
