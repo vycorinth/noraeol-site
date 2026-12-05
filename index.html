@@ -563,7 +563,7 @@ function renderArchive(){const all=sorted().filter(p=>!isUp(p)),box=$('archive-l
  if(!rows.length){box.replaceChildren(el('div',{class:'empty',style:'margin:28px 0 64px'},el('b',{text:'조건에 맞는 공연이 없다'}),'검색어를 줄이거나 다른 이름으로 찾아 본다.'));return}
  /* 연도별로 묶는다(공연 이름 앞의 연도 기준, 없으면 날짜의 연도). 위쪽 연도 버튼을 누르면 그 해로 내려간다. */
  const by=new Map();rows.forEach(r=>{if(!by.has(r.y))by.set(r.y,[]);by.get(r.y).push(r.card)});
- const years=[...by.keys()].sort((a,b)=>(b||0)-(a||0)),secs=years.map(y=>el('section',{class:'ysec'},el('div',{class:'yhead'},el('h2',{text:y?String(y):'연도 미정'}),el('span',{text:by.get(y).length+'개'})),el('div',{class:'gal'},by.get(y))));
+ const years=[...by.keys()].sort((a,b)=>(b||0)-(a||0)),secs=years.map(y=>el('section',{class:'ysec'},el('div',{class:'yhead'},el('h2',{text:y?String(y):'연도 미정'})),el('div',{class:'gal'},by.get(y))));
  box.replaceChildren(years.length>1?el('div',{class:'years','aria-label':'연도로 이동'},years.map((y,i)=>el('button',{type:'button',text:y?String(y):'연도 미정',onclick:()=>secs[i].scrollIntoView({behavior:'smooth',block:'start'})}))):'',...secs)}
 function renderDetail(){const p=C.performances.find(x=>x.id===showId),box=$('arch-detail');$('arch-main').hidden=!!p;box.hidden=!p;if(!p){box.replaceChildren();return}
  const src=imgSrc(p.poster),ww=who.trim().toLowerCase(),vl=videosEl(p,ww),ss=sessionsEl(p.sessions),urls=new Set((p.videos||[]).map(v=>v.u));
