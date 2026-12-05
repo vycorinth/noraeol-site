@@ -136,6 +136,7 @@ button,input,textarea{font:inherit;color:inherit}
 <style>
 .page-head{padding:56px 0 8px}.page-head h1{font-size:clamp(34px,6vw,56px)}.page-head p{color:var(--muted);margin:8px 0 22px;max-width:60ch}
 .perf{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;padding:44px 0;border-bottom:1px solid var(--line)}
+.perf.noposter{grid-template-columns:1fr}
 @media(max-width:760px){.perf{grid-template-columns:1fr;gap:22px}.perf .poster{max-width:280px}}
 .poster{display:block;border:0;padding:0;background:var(--paper2);cursor:zoom-in;width:100%;align-self:start}
 .poster .ph{aspect-ratio:.707;display:grid;place-items:center;color:var(--muted)}.poster .ph svg{width:60%;height:auto;aspect-ratio:1;opacity:.5}
@@ -216,7 +217,8 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 
 <section class="card"><h2>공연</h2><p class="hint">‘다가오는 공연’으로 지정한 공연 하나가 첫 화면에 걸린다. 나머지는 이전 공연 페이지에 날짜순으로 쌓인다.</p>
 <ul class="items" id="adm-perfs"></ul>
-<div class="row"><button class="b" id="pf-new" type="button" style="flex:0 0 auto">새 공연 추가</button><button class="b ghost" id="yt-load" type="button" style="flex:0 0 auto">유튜브 채널의 플레이리스트 불러오기</button></div>
+<div class="row"><button class="b" id="pf-new" type="button" style="flex:0 0 auto">새 공연 추가</button><button class="b" id="yt-all" type="button" style="flex:0 0 auto">유튜브 플레이리스트 전부 가져오기</button><button class="b ghost" id="yt-load" type="button" style="flex:0 0 auto">플레이리스트 골라서 가져오기</button></div>
+<p class="hint" style="margin:10px 0 0">‘전부 가져오기’는 채널의 플레이리스트마다 공연을 하나씩 만든다. 이미 등록된 플레이리스트는 건너뛴다. 포스터는 목록의 ‘포스터 올리기’로 나중에 붙일 수 있다.</p>
 <div class="row" style="margin-top:10px"><div><label for="yt-url">또는 플레이리스트 주소를 직접 붙여 넣기</label><input type="url" id="yt-url" placeholder="https://www.youtube.com/playlist?list=..."></div><button class="b ghost" id="yt-one" type="button">이 플레이리스트로 공연 만들기</button></div>
 <ul class="items" id="yt-list" hidden></ul>
 <form id="pf-form" hidden style="margin-top:18px;border-top:1px solid var(--ink);padding-top:6px">
@@ -335,8 +337,8 @@ function renderHome(){
 function renderArchive(){const list=sorted().filter(p=>!p.upcoming),box=$('archive-list');
  if(!list.length){box.replaceChildren(el('div',{class:'empty',style:'margin:36px 0 64px'},el('b',{text:'아직 등록된 공연이 없다'}),'관리자 모드에서 유튜브 플레이리스트를 불러오거나 공연을 직접 추가하면 포스터와 셋리스트, 영상이 날짜순으로 이 자리에 쌓인다.'));return}
  box.replaceChildren(...list.map(p=>{const src=imgSrc(p.poster),sl=setlistEl(p.setlist),ss=sessionsEl(p.sessions),vl=videosEl(p);
-  return el('article',{class:'perf'},
-   el('button',{class:'poster',type:'button','aria-label':p.title+' 포스터 크게 보기',onclick:()=>openLb(src,p.title)},src?el('img',{src,alt:p.title+' 포스터',loading:'lazy'}):el('div',{class:'ph'},logoSvg())),
+  return el('article',{class:src?'perf':'perf noposter'},
+   src?el('button',{class:'poster',type:'button','aria-label':p.title+' 포스터 크게 보기',onclick:()=>openLb(src,p.title)},el('img',{src,alt:p.title+' 포스터',loading:'lazy'})):null,
    el('div',{},el('span',{class:'when',text:fmtDate(p.date)}),el('h3',{text:p.title}),el('p',{class:'where',text:[p.time,p.venue].filter(Boolean).join(' · ')}),
     p.desc?el('p',{class:'desc',style:'margin-bottom:0',text:p.desc}):null,
     vl?[el('h4',{text:'공연 영상'}),vl]:null,sl?[el('h4',{text:'셋리스트'}),sl]:null,ss?[el('h4',{text:'세션'}),ss]:null))}))}
@@ -360,9 +362,12 @@ function renderAdmin(){$('adm-login').hidden=authed;$('adm-panel').hidden=!authe
  if(document.activeElement!==$('bk-url'))$('bk-url').value=C.booking.url||'';
  if(document.activeElement!==$('ln-insta'))$('ln-insta').value=C.links.insta||'';if(document.activeElement!==$('ln-yt'))$('ln-yt').value=C.links.youtube||'';
  const pl=$('adm-perfs');pl.replaceChildren(...(sorted().length?sorted().map(p=>el('li',{},el('span',{class:'nm'},p.title,p.upcoming?el('span',{class:'pill',text:'다가오는 공연'}):null,el('small',{text:[fmtDate(p.date),p.venue,imgSrc(p.poster)?'':'포스터 없음'].filter(Boolean).join(' · ')})),
+  el('button',{class:'b ghost',type:'button',text:imgSrc(p.poster)?'포스터 교체':'포스터 올리기',onclick:()=>pickPoster(p.id)}),
   el('button',{class:'b ghost',type:'button',text:'수정',onclick:()=>openForm(C.performances.find(x=>x.id===p.id))}),
   el('button',{class:'b warn',type:'button',text:'삭제',onclick:e=>armDelete(e.currentTarget,()=>{C.performances=C.performances.filter(x=>x.id!==p.id);save('공연을 삭제했다')})}))):[el('li',{},el('span',{class:'nm',style:'color:var(--muted)',text:'등록된 공연이 없다. 아래에서 유튜브 플레이리스트를 불러오거나 새 공연을 추가한다.'}))]));
  $('adm-photos').replaceChildren(...C.photos.map(p=>el('div',{},el('img',{src:imgSrc(p.src),alt:p.cap||''}),el('button',{class:'b warn',type:'button',text:'삭제',onclick:e=>armDelete(e.currentTarget,()=>{C.photos=C.photos.filter(x=>x.id!==p.id);save('사진을 삭제했다')})}))))}
+function pickPoster(id){const inp=el('input',{type:'file',accept:'image/*'});inp.onchange=async()=>{const f=inp.files[0],p=C.performances.find(x=>x.id===id);if(!f||!p)return;
+ toast('포스터를 올리는 중');try{p.poster=await storeImage(f);await save('포스터를 올렸다')}catch(err){toast('포스터를 올리지 못했다: '+(err&&err.message||''))}};inp.click()}
 const toLines=(a,f)=>(a||[]).map(f).join('\n');
 function openForm(p){p=p||{};editId=p.id||null;editPoster=p.poster||'';editVideos=p.videos||[];
  $('f-title').value=p.title||'';$('f-venue').value=p.venue||'';$('f-date').value=p.date||'';$('f-time').value=p.time||'';$('f-desc').value=p.desc||'';$('f-poster').value='';
@@ -393,11 +398,19 @@ $('ph-add').onclick=async()=>{const fs=[...$('ph-files').files];if(!fs.length){t
  b.disabled=false;b.textContent='사진 올리기';$('ph-files').value='';$('ph-cap').value='';if(ok)await save('사진 '+ok+'장을 올렸다')};
 
 /* 유튜브 불러오기: 플레이리스트 하나가 공연 하나가 된다. 영상 제목은 셋리스트로, 설명란은 영상별 설명으로 들어간다. */
+function fromPlaylist(id,j){const vids=(j.videos||[]).map(v=>({t:v.title,u:'https://www.youtube.com/watch?v='+v.id,d:(v.description||'').slice(0,3000)}));
+ return{title:j.title||'',desc:j.description||'',date:(j.date||'').slice(0,10),venue:'',time:'',poster:'',playlist:'https://www.youtube.com/playlist?list='+id,videos:vids,setlist:vids.map(v=>({t:v.t,a:'',u:v.u})),sessions:[],upcoming:false}}
+$('yt-all').onclick=async e=>{if(mode!=='api'){toast('유튜브 불러오기는 Vercel에 배포한 뒤에 쓸 수 있다');return}const b=e.currentTarget,t0=b.textContent;b.disabled=true;let n=0,fail=0;
+ try{const j=await api('/api/youtube');const todo=(j.playlists||[]).filter(p=>p.count>0&&!C.performances.some(x=>ytList(x.playlist)===p.id));
+  if(!todo.length)toast('새로 가져올 플레이리스트가 없다');
+  else{for(const p of todo){b.textContent='가져오는 중 '+(n+fail+1)+'/'+todo.length;
+    try{const d=await api('/api/youtube?playlist='+encodeURIComponent(p.id));C.performances.push(Object.assign({id:'p'+Date.now().toString(36)+n},fromPlaylist(p.id,d)));n++}catch(err){fail++}}
+   if(n)await save('플레이리스트 '+n+'개를 공연으로 추가했다'+(fail?' ('+fail+'개는 실패)':''));else toast('가져오지 못했다. 잠시 뒤 다시 시도해 달라')}}
+ catch(err){toast('불러오지 못했다: '+err.message)}b.disabled=false;b.textContent=t0};
 async function importPlaylist(id,btn){if(mode!=='api'){toast('유튜브 불러오기는 Vercel에 배포한 뒤에 쓸 수 있다');return}
  const t=btn.textContent;btn.disabled=true;btn.textContent='불러오는 중';
- try{const j=await api('/api/youtube?playlist='+encodeURIComponent(id));const vids=(j.videos||[]).map(v=>({t:v.title,u:'https://www.youtube.com/watch?v='+v.id,d:(v.description||'').slice(0,3000)}));
-  openForm({title:j.title||'',desc:j.description||'',date:(j.date||'').slice(0,10),playlist:'https://www.youtube.com/playlist?list='+id,videos:vids,setlist:vids.map(v=>({t:v.t,a:'',u:v.u}))});
-  toast('영상 '+vids.length+'개를 불러왔다. 내용을 확인하고 포스터를 올린 뒤 저장한다')}
+ try{const p=fromPlaylist(id,await api('/api/youtube?playlist='+encodeURIComponent(id)));openForm(p);
+  toast('영상 '+p.videos.length+'개를 불러왔다. 내용을 확인하고 포스터를 올린 뒤 저장한다')}
  catch(err){toast('불러오지 못했다: '+err.message)}
  btn.disabled=false;btn.textContent=t}
 $('yt-load').onclick=async e=>{if(mode!=='api'){toast('유튜브 불러오기는 Vercel에 배포한 뒤에 쓸 수 있다');return}const b=e.currentTarget;b.disabled=true;
