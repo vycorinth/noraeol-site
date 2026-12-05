@@ -22,7 +22,6 @@ button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--crimson-hi);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .eyebrow{font-size:13px;letter-spacing:.14em;color:var(--muted);font-weight:500}
-.staff{height:33px;background:repeating-linear-gradient(to bottom,currentColor 0 1px,transparent 1px 8px);opacity:.28}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.loader{display:none!important}}
 </style>
 <script>try{var t=localStorage.getItem('noraeol-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -193,7 +192,7 @@ button,input,textarea{font:inherit;color:inherit}
 <!-- ───────── 이전 공연 ───────── -->
 <div id="view-archive" hidden>
 <style>
-.page-head{padding:56px 0 8px}.page-head h1{font-size:clamp(34px,6vw,56px)}.page-head p{color:var(--muted);margin:8px 0 22px;max-width:60ch}
+.page-head{padding:56px 0 8px}.page-head h1{font-size:clamp(34px,6vw,56px)}.page-head p{color:var(--muted);margin:8px 0 0;max-width:60ch}.page-head{border-bottom:1px solid var(--line);padding-bottom:22px}
 .perf{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;padding:44px 0;border-bottom:1px solid var(--line)}
 .perf.noposter{grid-template-columns:1fr}
 @media(max-width:760px){.perf{grid-template-columns:1fr;gap:22px}.perf .poster{max-width:280px}}
@@ -240,7 +239,7 @@ button,input,textarea{font:inherit;color:inherit}
 .sess dt{color:var(--muted)}.sess dd{margin:0;overflow-wrap:anywhere}
 .vid.hit .thumb{outline:3px solid var(--crimson-hi);outline-offset:2px}.vid.hit .vt::after{content:" ●";color:var(--crimson-hi);font-size:11px}
 </style>
-<div class="wrap"><div id="arch-main"><div class="page-head"><span class="eyebrow">ARCHIVE</span><h1>이전 공연</h1><p>지금까지 노래얼이 올린 무대. 공연을 누르면 영상과 세션을 볼 수 있다.</p><div class="staff"></div></div>
+<div class="wrap"><div id="arch-main"><div class="page-head"><span class="eyebrow">ARCHIVE</span><h1>이전 공연</h1><p>지금까지 노래얼이 올린 무대. 공연을 누르면 영상과 세션을 볼 수 있다.</p></div>
 <div class="tools"><div><label for="q">공연·노래 검색</label><input type="search" id="q" placeholder="공연 이름이나 노래 제목" autocomplete="off"></div>
 <div><label for="who">세션 이름으로 찾기</label><input type="search" id="who" list="who-list" placeholder="이름" autocomplete="off"><datalist id="who-list"></datalist></div>
 <p class="count" id="arch-count" role="status"></p></div>
@@ -260,7 +259,7 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 </style>
 <style>.vids.big{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px 20px}.vids.big .vt{font-size:16px}</style>
 <style>.gsec{padding:34px 0 8px}.gsec h2{font-size:clamp(26px,4vw,34px);margin-bottom:4px}.gsec>p{color:var(--muted);margin:0 0 6px}.gsec+.gsec{border-top:1px solid var(--line);margin-top:34px}</style>
-<div class="wrap"><div class="page-head"><span class="eyebrow">GALLERY</span><h1>갤러리</h1><p>연습실과 무대, 그 사이의 시간들. 얼로그와 활동 사진을 모아 둔다.</p><div class="staff"></div></div>
+<div class="wrap"><div class="page-head"><span class="eyebrow">GALLERY</span><h1>갤러리</h1><p>연습실과 무대, 그 사이의 시간들. 얼로그와 활동 사진을 모아 둔다.</p></div>
 <section class="gsec" aria-labelledby="g-vlog"><h2 id="g-vlog">얼로그</h2><p>노래얼의 일상을 담은 브이로그.</p><div id="vlog-list" style="padding:16px 0 20px"></div></section>
 <section class="gsec" aria-labelledby="g-photo"><h2 id="g-photo">활동 사진</h2><div id="photo-grid"></div></section>
 <div style="height:56px"></div></div>
