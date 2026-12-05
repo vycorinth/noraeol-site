@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>노래얼 공연 안내</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Brush+Script&family=Song+Myung&display=swap" rel="stylesheet">
 <style>
 /* 먹과 종이: 종이 바탕에 먹색 로고와 글씨(어두운 화면에서는 뒤집힘). 오선(五線)을 구분선과 셋리스트의 뼈대로 쓴다. 강조색은 크림슨 하나. */
@@ -131,7 +133,7 @@ button,input,textarea{font:inherit;color:inherit}
 </div></section>
 <style>
 .more{padding:56px 0 24px}.more .perf:last-child{border-bottom:0}
-.intro{--q:0;background:#0c0b0b;color:#f1efe9;padding:clamp(72px,12vw,150px) 0;overflow:hidden;position:relative}
+.intro{--q:0;background:#0c0b0b;color:#f1efe9;padding:clamp(72px,12vw,150px) 0 clamp(36px,5vw,60px);overflow:hidden;position:relative}
 .intro::before{content:"";position:absolute;left:0;right:0;top:50%;height:33px;transform:translateY(-50%);background:repeating-linear-gradient(to bottom,#f1efe9 0 1px,transparent 1px 8px);opacity:.13}
 .intro .wrap{position:relative;text-align:center}.intro .eyebrow{color:#e8708d}
 .intro h2{font-family:var(--brush);font-size:clamp(64px,13vw,150px);line-height:1;margin:6px 0 clamp(28px,5vw,56px);letter-spacing:calc((1 - var(--q))*.22em);opacity:calc(.3 + .7*var(--q))}
@@ -144,6 +146,22 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <section class="more" id="more" hidden><div class="wrap"><span class="eyebrow">함께 다가오는 공연</span><div id="more-list"></div></div></section>
 <section class="intro" id="intro" hidden><div class="wrap"><span class="eyebrow">고려대학교 중앙노래패</span><h2>노래얼</h2><div class="screen" id="intro-screen"></div><p>소개 영상</p></div></section>
+<style>
+.social{background:#0c0b0b;color:#f1efe9;padding:0 0 clamp(64px,10vw,120px)}
+.social.alone{padding-top:clamp(64px,10vw,120px)}
+.social .wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1040px}
+.social a{display:flex;align-items:center;gap:22px;padding:28px 30px;border:1px solid rgba(241,239,233,.35);text-decoration:none;color:#f1efe9;min-height:120px;transition:background .25s,color .25s}
+.social a:hover,.social a:focus-visible{background:#f1efe9;color:#0c0b0b}
+.social i{font-size:56px;width:64px;text-align:center;flex:none}
+.social b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.social small{display:block;font-size:15px;opacity:.7;margin-top:2px;overflow-wrap:anywhere}
+.social .arr{margin-left:auto;font-size:24px}
+@media(max-width:640px){.social .wrap{grid-template-columns:1fr}.social a{min-height:96px;padding:22px}.social i{font-size:44px;width:52px}}
+</style>
+<section class="social" id="social" aria-label="노래얼 SNS"><div class="wrap">
+<a id="so-insta" href="https://www.instagram.com/no.raeol/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span><b>인스타그램</b><small id="so-insta-h">@no.raeol</small></span><span class="arr" aria-hidden="true">→</span></a>
+<a id="so-yt" href="https://www.youtube.com/@noraeol" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span><b>유튜브</b><small id="so-yt-h">@noraeol</small></span><span class="arr" aria-hidden="true">→</span></a>
+</div></section>
 </div>
 
 <!-- ───────── 이전 공연 ───────── -->
@@ -380,7 +398,9 @@ function renderHome(){
  $('book-msg').firstChild.textContent=up?up.title+' 예매':'공연 예매';
  $('more').hidden=!others.length;$('more-list').replaceChildren(...others.map(p=>perfArticle(p,true)));
  /* 소개 영상: 다가오는 공연이 있으면 공연 안내 아래, 없으면 포스터 바로 아래에 둔다 */
- const iv=ytId(C.intro),intro=$('intro');intro.hidden=!iv;(up?$('more'):$('hero')).after(intro);
+ const iv=ytId(C.intro),intro=$('intro'),soc=$('social');intro.hidden=!iv;(up?$('more'):$('hero')).after(intro);intro.after(soc);soc.classList.toggle('alone',!iv);
+ const handle=u=>{const m=/([^\/?#]+)\/?(?:[?#].*)?$/.exec(u||'');return m?(m[1][0]==='@'?m[1]:'@'+m[1]):''};
+ const li=url(C.links.insta)||DEF.links.insta,ly=url(C.links.youtube)||DEF.links.youtube;$('so-insta').href=li;$('so-yt').href=ly;$('so-insta-h').textContent=handle(li);$('so-yt-h').textContent=handle(ly);
  if(iv&&intro.dataset.v!==iv+mode){intro.dataset.v=iv+mode;const href='https://www.youtube.com/watch?v='+iv;
   const a=el('a',{href,target:'_blank',rel:'noopener','aria-label':'노래얼 소개 영상 재생',onclick:e=>{if(mode!=='api')return;e.preventDefault();a.replaceWith(frame('https://www.youtube-nocookie.com/embed/'+iv+'?autoplay=1','노래얼 소개 영상'))}},
    el('img',{src:'https://i.ytimg.com/vi/'+iv+'/maxresdefault.jpg',alt:'',loading:'lazy',onerror:e=>{const im=e.currentTarget;if(im.dataset.f)im.remove();else{im.dataset.f=1;im.src='https://i.ytimg.com/vi/'+iv+'/hqdefault.jpg'}}}));
