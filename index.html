@@ -56,7 +56,7 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <header class="top"><div class="wrap">
 <a class="brand" href="#home" aria-label="노래얼 첫 화면"><svg><use href="#logo"/></svg><b>노래얼</b></a>
-<nav aria-label="주 메뉴"><a href="#archive" data-nav="archive">이전 공연</a><a href="#photos" data-nav="photos">활동 사진</a><a href="#vlog" data-nav="vlog">얼로그</a><a class="go" id="nav-book" target="_blank" rel="noopener" hidden>예매</a><button class="tbtn" id="theme" type="button" aria-label="밝은 화면과 어두운 화면 전환" title="밝은/어두운 화면 전환">◐</button></nav>
+<nav aria-label="주 메뉴"><a href="#archive" data-nav="archive">이전 공연</a><a href="#gallery" data-nav="gallery">갤러리</a><a class="go" id="nav-book" target="_blank" rel="noopener" hidden>예매</a><button class="tbtn" id="theme" type="button" aria-label="밝은 화면과 어두운 화면 전환" title="밝은/어두운 화면 전환">◐</button></nav>
 </div></header>
 
 <main>
@@ -222,25 +222,22 @@ button,input,textarea{font:inherit;color:inherit}
 <div id="arch-detail" hidden></div></div>
 </div>
 
-<!-- ───────── 활동 사진 ───────── -->
-<div id="view-photos" hidden>
+<!-- ───────── 갤러리 (얼로그 + 활동 사진) ───────── -->
+<div id="view-gallery" hidden>
 <style>
-.grid{columns:3 240px;column-gap:14px;padding:28px 0 56px}
+.grid{columns:3 240px;column-gap:14px;padding:16px 0 20px}
 .grid figure{break-inside:avoid;margin:0 0 14px}.grid button{border:0;padding:0;background:var(--paper2);display:block;width:100%;cursor:zoom-in}
 .grid figcaption{font-size:14px;color:var(--muted);padding:6px 2px 0}
 dialog.lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}dialog.lb::backdrop{background:rgba(10,9,9,.9)}
 dialog.lb img{max-width:94vw;max-height:86vh;margin:0 auto}dialog.lb p{color:#eee;text-align:center;margin:8px 0 0;font-size:14px}
 dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;border:1px solid #777;background:#111;color:#fff;font-size:20px;cursor:pointer}
 </style>
-<div class="wrap"><div class="page-head"><span class="eyebrow">PHOTOS</span><h1>활동 사진</h1><p>연습실과 무대, 그 사이의 시간들.</p><div class="staff"></div></div>
-<div id="photo-grid"></div></div>
-</div>
-
-<!-- ───────── 얼로그 ───────── -->
-<div id="view-vlog" hidden>
 <style>.vids.big{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px 20px}.vids.big .vt{font-size:16px}</style>
-<div class="wrap"><div class="page-head"><span class="eyebrow">VLOG</span><h1>얼로그</h1><p>노래얼의 일상을 담은 브이로그.</p><div class="staff"></div></div>
-<div id="vlog-list" style="padding:28px 0 64px"></div></div>
+<style>.gsec{padding:34px 0 8px}.gsec h2{font-size:clamp(26px,4vw,34px);margin-bottom:4px}.gsec>p{color:var(--muted);margin:0 0 6px}.gsec+.gsec{border-top:1px solid var(--line);margin-top:34px}</style>
+<div class="wrap"><div class="page-head"><span class="eyebrow">GALLERY</span><h1>갤러리</h1><p>연습실과 무대, 그 사이의 시간들. 얼로그와 활동 사진을 모아 둔다.</p><div class="staff"></div></div>
+<section class="gsec" aria-labelledby="g-vlog"><h2 id="g-vlog">얼로그</h2><p>노래얼의 일상을 담은 브이로그.</p><div id="vlog-list" style="padding:16px 0 20px"></div></section>
+<section class="gsec" aria-labelledby="g-photo"><h2 id="g-photo">활동 사진</h2><div id="photo-grid"></div></section>
+<div style="height:56px"></div></div>
 </div>
 
 <!-- ───────── 관리자 ───────── -->
@@ -288,7 +285,6 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <div class="row"><div><label for="bk-url">구글 폼 주소 (https://로 시작)</label><input type="url" id="bk-url" placeholder="https://forms.gle/..."></div><button class="b" id="bk-save" type="button">예매 링크 저장</button></div></section>
 
 <section class="card"><h2>공연</h2><p class="hint">날짜가 오늘이거나 그 뒤인 공연은 자동으로 다가오는 공연이 되고, 날짜가 지나면 이전 공연으로 넘어간다. 다가오는 공연이 여럿이면 정기공연이 첫 화면에 걸리고 나머지는 그 아래에 나온다.</p>
-<ul class="items" id="adm-perfs"></ul>
 <div class="row"><button class="b" id="pf-new" type="button" style="flex:0 0 auto">새 공연 추가</button><button class="b" id="yt-all" type="button" style="flex:0 0 auto">유튜브 플레이리스트 전부 가져오기</button><button class="b ghost" id="yt-load" type="button" style="flex:0 0 auto">플레이리스트 골라서 가져오기</button></div>
 <p class="hint" style="margin:10px 0 0">‘전부 가져오기’는 채널의 플레이리스트마다 공연을 하나씩 만든다. 이미 등록된 플레이리스트는 건너뛴다. 포스터는 목록의 ‘포스터 올리기’로 나중에 붙일 수 있다. 영상은 플레이리스트의 역순(맨 아래 영상이 첫 곡)으로 들어오고, 공연 날짜와 장소는 영상 설명란에서 읽어 온다. 순서가 반대인 공연은 목록의 ‘순서 뒤집기’로 바로잡는다.</p>
 <div class="row" style="margin-top:10px"><div><label for="yt-url">또는 플레이리스트 주소를 직접 붙여 넣기</label><input type="url" id="yt-url" placeholder="https://www.youtube.com/playlist?list=..."></div><button class="b ghost" id="yt-one" type="button">이 플레이리스트로 공연 만들기</button></div>
@@ -313,7 +309,9 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <label for="f-playlist">유튜브 플레이리스트 링크</label><input type="url" id="f-playlist" placeholder="https://www.youtube.com/playlist?list=...">
 <label class="chk" for="f-upcoming"><input type="checkbox" id="f-upcoming">날짜가 아직 없지만 다가오는 공연으로 표시</label>
 <div class="row" style="margin-top:16px"><button class="b" type="submit" id="pf-save" style="flex:0 0 auto">공연 저장</button><button class="b ghost" type="button" id="pf-cancel" style="flex:0 0 auto">취소</button></div>
-</form></section>
+</form>
+<h3 style="font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--muted);margin:26px 0 0">등록된 공연</h3>
+<ul class="items" id="adm-perfs" style="margin-top:8px"></ul></section>
 
 <section class="card"><h2>활동 사진</h2><p class="hint">여러 장을 한 번에 올릴 수 있다. 설명은 선택 사항이며 함께 올린 사진 모두에 붙는다.</p>
 <div class="row"><div><label for="ph-files">사진 선택</label><input type="file" id="ph-files" accept="image/*" multiple></div><div><label for="ph-cap">설명</label><input type="text" id="ph-cap" placeholder="예: 2026 가을 정기공연 리허설"></div><button class="b" id="ph-add" type="button">사진 올리기</button></div>
@@ -524,7 +522,7 @@ function renderVlog(){const box=$('vlog-list'),list=(C.vlogs||[]).filter(v=>ytId
  const ord=list.map((v,i)=>({v,i})).sort((a,b)=>String(a.v.date||'9999').localeCompare(String(b.v.date||'9999'))||a.i-b.i);
  box.replaceChildren(el('ul',{class:'vids big'},ord.map((o,n)=>videoCard({u:o.v.u,t:'얼로그 '+(n+1)+(o.v.t?' · '+o.v.t:'')},'',0,false))))}
 function renderPhotos(){const box=$('photo-grid'),list=C.photos.filter(p=>imgSrc(p.src));
- if(!list.length){box.replaceChildren(el('div',{class:'empty',style:'margin:36px 0 64px'},el('b',{text:'아직 올라온 사진이 없다'}),'관리자 모드에서 활동 사진을 올리면 이 자리에 모인다.'));return}
+ if(!list.length){box.replaceChildren(el('div',{class:'empty',style:'margin:16px 0 20px'},el('b',{text:'아직 올라온 사진이 없다'}),'관리자 모드에서 활동 사진을 올리면 이 자리에 모인다.'));return}
  box.replaceChildren(el('div',{class:'grid'},list.map(p=>el('figure',{},el('button',{type:'button','aria-label':'사진 크게 보기',onclick:()=>openLb(p.src,p.cap)},el('img',{src:p.src,alt:p.cap||'노래얼 활동 사진',loading:'lazy'})),p.cap?el('figcaption',{text:p.cap}):null))))}
 
 /* ── 저장 ── */
@@ -646,8 +644,8 @@ $('logout').onclick=logout;
 
 /* ── 화면 전환 · 스크롤 · 테마 ── */
 function render(){buildPeople();renderHome();renderArchive();renderDetail();renderPhotos();renderVlog();renderAdmin()}
-const VIEWS=['home','archive','photos','vlog','admin'];
-function route(){const h=location.hash.slice(1),sid=h.startsWith('show-')?h.slice(5):'',v=sid?'archive':VIEWS.includes(h)?h:'home',prev=showId;showId=sid;
+const VIEWS=['home','archive','gallery','admin'];
+function route(){const h=location.hash.slice(1),sid=h.startsWith('show-')?h.slice(5):'',v=sid?'archive':(h==='photos'||h==='vlog')?'gallery':VIEWS.includes(h)?h:'home',prev=showId;showId=sid;
  VIEWS.forEach(x=>$('view-'+x).hidden=x!==v);renderDetail();
  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(route.last!==undefined&&(route.last!==v||prev!==sid))window.scrollTo(0,(v==='archive'&&!sid&&prev)?galleryY:0);route.last=v;onScroll()}
