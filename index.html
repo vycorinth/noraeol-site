@@ -295,6 +295,8 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <div id="yt-fix" style="margin-top:12px"></div>
 <div class="row" style="margin-top:12px"><div><label for="bp-files">포스터 한꺼번에 올리기 — 파일 이름이 공연 이름과 같은 이미지를 여러 장 고른다</label><input type="file" id="bp-files" accept="image/*" multiple></div><button class="b" id="bp-go" type="button">포스터 올리기</button></div>
 <p class="hint" id="bp-out" style="margin:8px 0 0" role="status"></p>
+<div class="row" style="margin-top:12px"><button class="b ghost" id="ig-go" type="button" style="flex:0 0 auto">인스타그램 공지에서 장소·소개 글 채우기</button></div>
+<p class="hint" id="ig-out" style="margin:8px 0 0" role="status">인스타그램 공연 공지 34건에서 뽑아 둔 장소(주소)와 소개 글을 같은 이름의 공연에 넣는다. 장소는 바꿔 쓰고, 소개 글은 비어 있는 공연에만 넣는다.</p>
 <ul class="items" id="yt-list" hidden></ul>
 <form id="pf-form" hidden style="margin-top:18px;border-top:1px solid var(--ink);padding-top:6px">
 <div class="two"><div><label for="f-title">공연명</label><input type="text" id="f-title" required></div><div><label for="f-venue">장소</label><input type="text" id="f-venue"></div>
@@ -558,6 +560,15 @@ $('bp-go').onclick=async e=>{const fs=[...$('bp-files').files],b=e.currentTarget
  b.disabled=false;b.textContent='포스터 올리기';$('bp-files').value='';
  $('bp-out').textContent='붙인 포스터 '+ok+'장'+(miss.length?' · 맞는 공연을 찾지 못한 파일 '+miss.length+'개: '+miss.join(', '):'')+(fail.length?' · 올리지 못한 파일 '+fail.length+'개: '+fail.join(', '):'');
  if(ok)await save('포스터 '+ok+'장을 붙였다')};
+/* 인스타그램 공지에서 미리 뽑아 둔 장소와 소개 글(ig-info.json)을 같은 이름의 공연에 넣는다 */
+$('ig-go').onclick=async e=>{const b=e.currentTarget;b.disabled=true;
+ try{const r=await fetch('ig-info.json',{cache:'no-store'});if(!r.ok||!(r.headers.get('content-type')||'').includes('json'))throw new Error('자료 파일을 찾지 못했다(배포된 사이트에서만 쓸 수 있다)');
+  const info=await r.json(),byKey=new Map();C.performances.forEach(p=>byKey.set(nameKey(p.title),p));let nv=0,nd=0;const miss=[];
+  Object.keys(info).forEach(t=>{const p=byKey.get(nameKey(t)),x=info[t];if(!p){miss.push(t);return}
+   if(x.venue&&p.venue!==x.venue){p.venue=x.venue;nv++}if(x.desc&&!p.desc){p.desc=x.desc;nd++}});
+  $('ig-out').textContent='장소 '+nv+'건, 소개 글 '+nd+'건을 넣었다.'+(miss.length?' 이름이 맞는 공연이 없어 건너뛴 것 '+miss.length+'건: '+miss.join(', '):'');
+  if(nv||nd)await save('장소 '+nv+'건, 소개 글 '+nd+'건을 채웠다');else toast('새로 넣을 내용이 없다')}
+ catch(err){toast('채우지 못했다: '+err.message)}b.disabled=false};
 function pickPoster(id){const inp=el('input',{type:'file',accept:'image/*'});inp.onchange=async()=>{const f=inp.files[0],p=C.performances.find(x=>x.id===id);if(!f||!p)return;
  toast('포스터를 올리는 중');try{p.poster=await storeImage(f);await save('포스터를 올렸다')}catch(err){toast('포스터를 올리지 못했다: '+(err&&err.message||''))}};inp.click()}
 const toLines=(a,f)=>(a||[]).map(f).join('\n');
