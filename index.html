@@ -338,12 +338,14 @@ footer{background:var(--paper2);color:var(--muted);border-top:1px solid var(--li
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
 footer svg{width:84px;height:84px;color:var(--ink)}footer p{margin:0;font-size:14px}footer strong{font-family:var(--display);font-weight:400;font-size:20px;color:var(--ink);display:block}
 footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 18px}footer a{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+footer nav.fnav{flex-direction:column;align-items:flex-end;gap:0}footer nav.fnav small{font-size:11px;color:var(--muted);opacity:.8}
+@media(max-width:560px){footer nav.fnav{margin-left:0;align-items:flex-start}}
 footer a.adm-link{color:var(--muted);font-size:13px}
 </style>
 <footer><div class="wrap">
 <svg aria-hidden="true"><use href="#logo"/></svg>
 <p><strong>고려대학교 중앙노래패 노래얼</strong></p>
-<nav aria-label="관리"><a class="adm-link" href="#admin">관리자</a></nav>
+<nav aria-label="관리" class="fnav"><a class="adm-link" href="#admin">관리자</a><small>사이트 제작: 25기수 홍보부장 이승학</small></nav>
 </div></footer>
 
 <dialog class="lb" id="lb"><button type="button" id="lb-x" aria-label="닫기">✕</button><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
