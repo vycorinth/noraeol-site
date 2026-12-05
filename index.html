@@ -56,7 +56,7 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <header class="top"><div class="wrap">
 <a class="brand" href="#home" aria-label="노래얼 첫 화면"><svg><use href="#logo"/></svg><b>노래얼</b></a>
-<nav aria-label="주 메뉴"><a href="#archive" data-nav="archive">이전 공연</a><a href="#gallery" data-nav="gallery">갤러리</a><a class="go" id="nav-book" target="_blank" rel="noopener" hidden>예매</a><button class="tbtn" id="theme" type="button" aria-label="밝은 화면과 어두운 화면 전환" title="밝은/어두운 화면 전환">◐</button></nav>
+<nav aria-label="주 메뉴"><a href="#archive" data-nav="archive">이전 공연</a><a href="#gallery" data-nav="gallery">갤러리</a><a class="go" id="nav-apply" target="_blank" rel="noopener" hidden>지원</a><a class="go" id="nav-book" target="_blank" rel="noopener" hidden>예매</a><button class="tbtn" id="theme" type="button" aria-label="밝은 화면과 어두운 화면 전환" title="밝은/어두운 화면 전환">◐</button></nav>
 </div></header>
 
 <main>
@@ -146,7 +146,7 @@ button,input,textarea{font:inherit;color:inherit}
 .intro iframe{width:100%;height:100%;border:0;display:block}
 .intro p{margin:22px 0 0;color:#a29e96;font-size:14px;letter-spacing:.14em}
 </style>
-<section class="more" id="more" hidden><div class="wrap"><span class="eyebrow">함께 다가오는 공연</span><div id="more-list"></div></div></section>
+<section class="more" id="more" hidden><div class="wrap"><span class="eyebrow" id="more-eb">함께 다가오는 공연</span><div id="more-list"></div></div></section>
 <section class="intro" id="intro" hidden><div class="wrap"><span class="eyebrow">고려대학교 중앙노래패</span><h2>노래얼</h2><div class="screen" id="intro-screen"></div><p>소개 영상</p></div></section>
 <style>
 .social{background:#0c0b0b;color:#f1efe9;padding:0 0 clamp(64px,10vw,120px)}
@@ -311,6 +311,15 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <section class="card"><h2>예매 링크</h2><p class="hint">구글 폼 주소를 붙여 넣고 저장하면 첫 화면과 상단의 예매 버튼이 바로 바뀐다. 비우고 저장하면 버튼이 ‘예매 준비 중’으로 바뀐다.</p>
 <div class="row"><div><label for="bk-url">구글 폼 주소 (https://로 시작)</label><input type="url" id="bk-url" placeholder="https://forms.gle/..."></div><button class="b" id="bk-save" type="button">예매 링크 저장</button></div></section>
 
+<section class="card"><h2>신입생 모집 모드</h2><p class="hint">켜면 첫 화면 맨 위가 공연 대신 신입생 모집 안내로 바뀌고, 상단에 ‘지원’ 버튼이 생긴다. 다가오는 공연은 그 아래에 나온다. 끄면 원래대로 돌아가고, 적어 둔 내용은 다음 해에 다시 쓸 수 있게 남는다.</p>
+<div class="state" id="rc-state" style="margin:0 0 4px"></div>
+<label class="chk" for="rc-on"><input type="checkbox" id="rc-on">신입생 모집 모드 켜기</label>
+<div class="two"><div><label for="rc-title">제목</label><input type="text" id="rc-title" placeholder="예: 2027 노래얼 신입생 모집"></div><div><label for="rc-period">모집 기간 (보이는 그대로 적는다)</label><input type="text" id="rc-period" placeholder="예: 2027. 2. 1. ~ 3. 10."></div>
+<div><label for="rc-url">지원 폼 주소 (https://로 시작)</label><input type="url" id="rc-url" placeholder="https://forms.gle/..."></div><div><label for="rc-end">마감일 (선택) — 이 날이 지나면 자동으로 꺼진다</label><input type="date" id="rc-end"></div></div>
+<label for="rc-desc">모집 안내 글</label><textarea id="rc-desc" style="min-height:130px" placeholder="모집 대상, 활동 소개, 지원 방법, 문의처 등"></textarea>
+<label for="rc-poster">모집 포스터</label><input type="file" id="rc-poster" accept="image/*"><p class="hint" id="rc-poster-now" style="margin:4px 0 0"></p>
+<div class="row" style="margin-top:16px"><button class="b" id="rc-save" type="button" style="flex:0 0 auto">신입생 모집 저장</button><button class="b ghost" id="rc-noposter" type="button" style="flex:0 0 auto">포스터 빼기</button></div></section>
+
 <section class="card"><h2>공연</h2><p class="hint">날짜가 오늘이거나 그 뒤인 공연은 자동으로 다가오는 공연이 되고, 날짜가 지나면 이전 공연으로 넘어간다. 다가오는 공연이 여럿이면 정기공연이 첫 화면에 걸리고 나머지는 그 아래에 나온다.</p>
 <div class="row"><button class="b" id="pf-new" type="button" style="flex:0 0 auto">새 공연 추가</button><button class="b" id="yt-all" type="button" style="flex:0 0 auto">유튜브 플레이리스트 전부 가져오기</button><button class="b ghost" id="yt-load" type="button" style="flex:0 0 auto">플레이리스트 골라서 가져오기</button></div>
 <p class="hint" style="margin:10px 0 0">‘전부 가져오기’는 채널의 플레이리스트마다 공연을 하나씩 만든다. 이미 등록된 플레이리스트는 건너뛴다. 포스터는 목록의 ‘포스터 올리기’로 나중에 붙일 수 있다. 영상은 플레이리스트의 역순(맨 아래 영상이 첫 곡)으로 들어오고, 공연 날짜와 장소는 영상 설명란에서 읽어 온다. 순서가 반대인 공연은 목록의 ‘순서 뒤집기’로 바로잡는다.</p>
@@ -382,10 +391,11 @@ footer a.adm-link{color:var(--muted);font-size:13px}
 const $=id=>document.getElementById(id);
 const KEY='noraeol-content';
 const DEF={booking:{url:''},links:{insta:'https://www.instagram.com/no.raeol/',youtube:'https://www.youtube.com/@noraeol'},performances:[],photos:[],
+ recruit:{on:false,title:'',period:'',end:'',url:'',desc:'',poster:''},
  intro:'https://youtu.be/xyZh-I4FPmQ',
  vlogs:['TrtRTHDu2nc','hgeyX9er59I','I9oN45pBn8c','vBkST2PfEAw','6HdtUqUkleM','wLcHc3X8Uws'].map(id=>({t:'',u:'https://youtu.be/'+id}))};
 const clone=o=>JSON.parse(JSON.stringify(o));
-const norm=o=>({booking:{url:(o&&o.booking&&o.booking.url)||''},links:Object.assign({},DEF.links,o&&o.links),performances:Array.isArray(o&&o.performances)?o.performances:[],photos:Array.isArray(o&&o.photos)?o.photos:[],intro:(o&&typeof o.intro==='string')?o.intro:DEF.intro,vlogs:Array.isArray(o&&o.vlogs)?o.vlogs:clone(DEF.vlogs)});
+const norm=o=>({booking:{url:(o&&o.booking&&o.booking.url)||''},links:Object.assign({},DEF.links,o&&o.links),performances:Array.isArray(o&&o.performances)?o.performances:[],photos:Array.isArray(o&&o.photos)?o.photos:[],recruit:Object.assign({},DEF.recruit,o&&o.recruit),intro:(o&&typeof o.intro==='string')?o.intro:DEF.intro,vlogs:Array.isArray(o&&o.vlogs)?o.vlogs:clone(DEF.vlogs)});
 /* mode: 'local' = 미리보기(서버 없음, 이 기기에만 저장) · 'api' = Vercel 배포(서버 저장) */
 let C=clone(DEF),mode='local',apiErr='',token='',authed=false,editId=null,editPoster='',editVideos=[],editRev=false,editTidy=false,editDate='';
 try{const s=localStorage.getItem(KEY);if(s)C=norm(JSON.parse(s))}catch(e){}
@@ -404,6 +414,8 @@ function fmtDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return d||'';const t=n
 const today=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 const isUp=p=>p.date?p.date>=today():!!p.upcoming;
 const upcoming=()=>C.performances.filter(isUp).sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999')));
+/* 신입생 모집 모드: 켜져 있고 마감일이 지나지 않았을 때만 첫 화면에 걸린다 */
+const recruitOn=()=>{const r=C.recruit||{};return !!r.on&&(!r.end||r.end>=today())};
 const kindLabel=p=>p.kind==='joint'?'연합공연':p.kind==='regular'?'정기공연':'';
 /* ── 유튜브 설명란·제목 해석 ──
    설명란은 해마다 형식이 달라서("V이승학 G강동훈", "보컬 - 정진호", "G1 : 노래얼 23 권민석", "보컬 : 김연우(노래얼 22)" 등)
@@ -477,7 +489,7 @@ function videoCard(v,fallback,year,hit){const id=ytId(v.u),li=el('li',{class:hit
  const a=el('a',{class:'thumb',href:v.u,target:'_blank',rel:'noopener','aria-label':name+' 재생',onclick:e=>{if(mode!=='api'||!id)return;e.preventDefault();a.replaceWith(frame('https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1',name))}},
   id?el('img',{src:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',alt:'',loading:'lazy',onerror:e=>e.currentTarget.remove()}):null);
  li.append(a,el('p',{class:'vt',text:name}));const sb=year?sessBlock(v,year):null;if(sb)li.append(sb);return li}
-function perfArticle(p,withBook){const src=imgSrc(p.poster),sl=setlistEl(p.setlist),ss=sessionsEl(p.sessions),vl=videosEl(p,''),bk=withBook&&url(p.book);
+function perfArticle(p,withBook,fallback){const src=imgSrc(p.poster),sl=setlistEl(p.setlist),ss=sessionsEl(p.sessions),vl=videosEl(p,''),bk=withBook&&(url(p.book)||url(fallback));
  return el('article',{class:src?'perf':'perf noposter'},
   src?el('button',{class:'poster',type:'button','aria-label':p.title+' 포스터 크게 보기',onclick:()=>openLb(src,p.title)},el('img',{src,alt:p.title+' 포스터',loading:'lazy'})):null,
   el('div',{},el('span',{class:'when',text:[fmtDate(p.date),kindLabel(p)].filter(Boolean).join(' · ')}),el('h3',{text:p.title}),el('p',{class:'where',text:[p.time,p.venue].filter(Boolean).join(' · ')}),
@@ -487,28 +499,37 @@ function perfArticle(p,withBook){const src=imgSrc(p.poster),sl=setlistEl(p.setli
 
 /* ── 첫 화면 ── */
 function renderHome(){
- const ups=upcoming(),up=ups.find(p=>p.kind!=='joint')||ups[0]||null,others=ups.filter(p=>p!==up),feat=up||sorted().filter(p=>!isUp(p))[0]||null,src=feat?imgSrc(feat.poster):'';
- const upName=up?'다가오는 '+(kindLabel(up)||'공연'):'';
- document.querySelectorAll('#stage .face').forEach(f=>{f.replaceChildren(src?el('img',{src,alt:feat.title+' 포스터'}):el('div',{class:'ph'},logoSvg(),el('span',{text:feat?'포스터 준비 중':'포스터 공개 예정'})))});
+ const rec=recruitOn()?C.recruit:null,ups=upcoming(),main=ups.find(p=>p.kind!=='joint')||ups[0]||null;
+ /* 모집 모드에서는 모집 안내가 맨 위 자리를 차지하고, 다가오는 공연은 모두 아래 목록으로 내려간다 */
+ const up=rec?null:main,others=rec?ups:ups.filter(p=>p!==up),feat=rec?null:(up||sorted().filter(p=>!isUp(p))[0]||null),src=rec?imgSrc(rec.poster):feat?imgSrc(feat.poster):'';
+ const upName=up?'다가오는 '+(kindLabel(up)||'공연'):'',recTitle=rec?(rec.title||'신입생 모집'):'';
+ document.querySelectorAll('#stage .face').forEach(f=>{f.replaceChildren(src?el('img',{src,alt:(rec?recTitle:feat.title)+' 포스터'}):el('div',{class:'ph'},logoSvg(),el('span',{text:rec?'신입생 모집':feat?'포스터 준비 중':'포스터 공개 예정'})))});
  if(src){const im=new Image();im.onload=()=>$('stage').style.setProperty('--ar',Math.min(1.25,Math.max(.6,im.naturalWidth/im.naturalHeight)).toFixed(3));im.src=src}else $('stage').style.removeProperty('--ar');
- $('h-title').textContent=feat?feat.title:'다음 무대를 준비하고 있다';
- $('h-meta').replaceChildren(el('span',{class:'eyebrow',text:up?upName:feat?'가장 최근 공연':'고려대학교 중앙노래패'}),el('strong',{text:feat?fmtDate(feat.date):'노래얼'}),el('span',{text:feat?[feat.time,feat.venue].filter(Boolean).join(' · '):'다가오는 공연 소식은 곧 올라온다'}));
+ $('h-title').textContent=rec?recTitle:feat?feat.title:'다음 무대를 준비하고 있다';
+ if(rec)$('h-meta').replaceChildren(el('span',{class:'eyebrow',text:'신입생 모집'}),el('strong',{text:rec.period||'노래얼과 함께할 사람을 찾는다'}),el('span',{text:'고려대학교 중앙노래패 노래얼'}));
+ else $('h-meta').replaceChildren(el('span',{class:'eyebrow',text:up?upName:feat?'가장 최근 공연':'고려대학교 중앙노래패'}),el('strong',{text:feat?fmtDate(feat.date):'노래얼'}),el('span',{text:feat?[feat.time,feat.venue].filter(Boolean).join(' · '):'다가오는 공연 소식은 곧 올라온다'}));
  const info=$('info');
- if(up){const facts=[['일시',fmtDate(up.date)],['시간',up.time],['장소',up.venue]].filter(f=>f[1]);const sl=setlistEl(up.setlist),ss=sessionsEl(up.sessions);
+ if(rec)info.replaceChildren(...[el('span',{class:'eyebrow',text:'신입생 모집'}),el('h2',{text:recTitle}),
+  rec.period?el('dl',{class:'facts'},el('div',{},el('dt',{text:'모집 기간'}),el('dd',{text:rec.period}))):null,
+  rec.desc?el('p',{class:'desc',text:rec.desc}):null].filter(Boolean));
+ else if(up){const facts=[['일시',fmtDate(up.date)],['시간',up.time],['장소',up.venue]].filter(f=>f[1]);const sl=setlistEl(up.setlist),ss=sessionsEl(up.sessions);
   info.replaceChildren(el('span',{class:'eyebrow',text:upName}),el('h2',{text:up.title}),
    facts.length?el('dl',{class:'facts'},facts.map(f=>el('div',{},el('dt',{text:f[0]}),el('dd',{text:f[1]})))):'',
    up.desc?el('p',{class:'desc',text:up.desc}):'',
    (sl||ss)?el('div',{class:'cols'},sl?el('div',{},el('h3',{text:'셋리스트'}),sl):null,ss?el('div',{},el('h3',{text:'세션'}),ss):null):'')}
  else info.replaceChildren(el('span',{class:'eyebrow',text:'다가오는 공연'}),el('h2',{text:'공연 소식을 준비하고 있다'}),
   el('div',{class:'empty'},el('b',{text:'아직 공개된 다음 공연이 없다'}),'일정이 정해지면 이 자리에 일시와 장소, 셋리스트, 세션이 올라온다. 그동안의 무대는 ',el('a',{href:'#archive',text:'이전 공연'}),'에서, 새 소식은 ',el('a',{href:url(C.links.insta)||DEF.links.insta,target:'_blank',rel:'noopener',text:'인스타그램'}),'에서 볼 수 있다.'));
- const b=up?(url(up.book)||url(C.booking.url)):'',btn=$('btn-book'),nb=$('nav-book');$('book').hidden=!up;
- if(b){btn.href=b;btn.setAttribute('aria-disabled','false');btn.textContent='예매하러 가기 →';nb.href=b;nb.hidden=false}
+ const b=up?(url(up.book)||url(C.booking.url)):'',btn=$('btn-book'),nb=$('nav-book'),na=$('nav-apply'),ru=rec?url(rec.url):'';$('book').hidden=!(up||rec);
+ na.hidden=!ru;if(ru)na.href=ru;
+ if(rec){if(ru){btn.href=ru;btn.setAttribute('aria-disabled','false');btn.textContent='지원하러 가기 →'}else{btn.removeAttribute('href');btn.setAttribute('aria-disabled','true');btn.textContent='지원 준비 중'}
+  const mb=main?(url(main.book)||url(C.booking.url)):'';nb.hidden=!mb;if(mb)nb.href=mb}
+ else if(b){btn.href=b;btn.setAttribute('aria-disabled','false');btn.textContent='예매하러 가기 →';nb.href=b;nb.hidden=false}
  else{btn.removeAttribute('href');btn.setAttribute('aria-disabled','true');btn.textContent='예매 준비 중';nb.hidden=true}
- $('book-msg').firstChild.textContent=up?up.title+' 예매':'공연 예매';
- $('more').hidden=!others.length;$('more-list').replaceChildren(...others.map(p=>perfArticle(p,true)));
+ $('book-msg').firstChild.textContent=rec?'신입생 지원':up?up.title+' 예매':'공연 예매';$('book-msg').querySelector('small').textContent=rec?'지원서는 구글 폼에서 작성한다':'예매는 구글 폼에서 진행된다';
+ $('more').hidden=!others.length;$('more-eb').textContent=rec?'다가오는 공연':'함께 다가오는 공연';$('more-list').replaceChildren(...others.map(p=>perfArticle(p,true,rec&&p===main?C.booking.url:'')));
  /* 다가오는 공연이 없으면 소개(영상·소개 글·SNS)를 맨 위에 두고, 그 아래에 가장 최근 공연을 둔다 */
- const iv=ytId(C.intro),intro=$('intro'),soc=$('social');intro.hidden=!iv;if(up)$('more').after(intro);else $('hero').before(intro);intro.after(soc);
- const sl=$('stage-link');sl.hidden=!(feat&&!up);if(feat&&!up){sl.href='#show-'+feat.id;sl.setAttribute('aria-label',feat.title+' 공연 페이지로 가기')}soc.classList.toggle('alone',!iv);
+ const iv=ytId(C.intro),intro=$('intro'),soc=$('social');intro.hidden=!iv;if(up||rec)$('more').after(intro);else $('hero').before(intro);intro.after(soc);
+ const sl=$('stage-link');sl.hidden=!(feat&&!up&&!rec);if(feat&&!up&&!rec){sl.href='#show-'+feat.id;sl.setAttribute('aria-label',feat.title+' 공연 페이지로 가기')}soc.classList.toggle('alone',!iv);
  const handle=u=>{const m=/([^\/?#]+)\/?(?:[?#].*)?$/.exec(u||'');return m?(m[1][0]==='@'?m[1]:'@'+m[1]):''};
  const li=url(C.links.insta)||DEF.links.insta,ly=url(C.links.youtube)||DEF.links.youtube;$('so-insta').href=li;$('so-yt').href=ly;$('so-insta-h').textContent=handle(li);$('so-yt-h').textContent=handle(ly);
  if(iv&&intro.dataset.v!==iv+mode){intro.dataset.v=iv+mode;const href='https://www.youtube.com/watch?v='+iv;
@@ -577,6 +598,9 @@ function renderAdmin(){$('adm-login').hidden=authed;$('adm-panel').hidden=!authe
   el('button',{class:'b ghost',type:'button',text:'수정',onclick:()=>openForm(C.performances.find(x=>x.id===p.id))}),
   el('button',{class:'b warn',type:'button',text:'삭제',onclick:e=>armDelete(e.currentTarget,()=>{C.performances=C.performances.filter(x=>x.id!==p.id);save('공연을 삭제했다')})}))):[el('li',{},el('span',{class:'nm',style:'color:var(--muted)',text:'등록된 공연이 없다. 아래에서 유튜브 플레이리스트를 불러오거나 새 공연을 추가한다.'}))]));
  const old=needTidy();$('yt-fix').replaceChildren(...(old.length?[el('button',{class:'b',type:'button',text:'가져온 공연 '+old.length+'개 정리하기 (곡 순서 · 공연 날짜 · 장소)',onclick:()=>{const n=needTidy();n.forEach(tidy);save('공연 '+n.length+'개를 정리했다')}})]:[]));
+ const rc=C.recruit||{},ae=document.activeElement;$('rc-state').textContent=recruitOn()?'지금 켜져 있다. 첫 화면 맨 위에 신입생 모집 안내가 걸려 있다.':(rc.on&&rc.end&&rc.end<today())?'마감일이 지나 자동으로 꺼진 상태다. 다시 쓰려면 마감일을 고치고 저장한다.':'지금 꺼져 있다.';
+ if(!$('view-admin').contains(ae)||!/^rc-/.test(ae.id||'')){$('rc-on').checked=!!rc.on;$('rc-title').value=rc.title||'';$('rc-period').value=rc.period||'';$('rc-url').value=rc.url||'';$('rc-end').value=rc.end||'';$('rc-desc').value=rc.desc||''}
+ $('rc-poster-now').textContent=imgSrc(rc.poster)?'포스터가 등록되어 있다. 새 파일을 고르면 교체된다.':'등록된 포스터가 없다. 없으면 로고가 대신 나온다.';$('rc-noposter').hidden=!imgSrc(rc.poster);
  if(document.activeElement!==$('in-url'))$('in-url').value=C.intro||'';
  if(document.activeElement!==$('vl-text'))$('vl-text').value=(C.vlogs||[]).map(v=>v.t?v.t+' | '+v.u:v.u).join('\n');
  $('adm-photos').replaceChildren(...C.photos.map(p=>el('div',{},el('img',{src:imgSrc(p.src),alt:p.cap||''}),el('button',{class:'b warn',type:'button',text:'삭제',onclick:e=>armDelete(e.currentTarget,()=>{C.photos=C.photos.filter(x=>x.id!==p.id);save('사진을 삭제했다')})}))))}
@@ -624,6 +648,14 @@ $('pf-form').addEventListener('submit',async e=>{e.preventDefault();const title=
  btn.disabled=false;btn.textContent='공연 저장'});
 $('bk-save').onclick=()=>{const v=$('bk-url').value.trim();if(v&&!url(v)){toast('https://로 시작하는 주소를 넣어 달라');return}C.booking.url=v;$('bk-url').blur();save(v?'예매 링크를 바꿨다':'예매 링크를 비웠다')};
 $('ln-save').onclick=()=>{const a=$('ln-insta').value.trim(),b=$('ln-yt').value.trim();if((a&&!url(a))||(b&&!url(b))){toast('https://로 시작하는 주소를 넣어 달라');return}C.links={insta:a,youtube:b};save('SNS 링크를 저장했다')};
+$('rc-save').onclick=async e=>{const b=e.currentTarget,u=$('rc-url').value.trim();if(u&&!url(u)){toast('지원 폼 주소는 https://로 시작해야 한다');return}
+ b.disabled=true;b.textContent='저장 중';
+ try{let poster=(C.recruit||{}).poster||'';const f=$('rc-poster').files[0];if(f)poster=await storeImage(f);
+  C.recruit={on:$('rc-on').checked,title:$('rc-title').value.trim(),period:$('rc-period').value.trim(),end:$('rc-end').value,url:u,desc:$('rc-desc').value.trim(),poster};
+  $('rc-poster').value='';if(document.activeElement)document.activeElement.blur();await save(C.recruit.on?'신입생 모집 모드를 켰다':'신입생 모집 모드를 껐다')}
+ catch(err){toast('저장하지 못했다: '+(err&&err.message||''))}
+ b.disabled=false;b.textContent='신입생 모집 저장'};
+$('rc-noposter').onclick=()=>{C.recruit=Object.assign({},C.recruit,{poster:''});save('모집 포스터를 뺐다')};
 $('in-save').onclick=()=>{const v=$('in-url').value.trim();if(v&&!ytId(v)){toast('유튜브 영상 주소를 넣어 달라');return}C.intro=v;$('in-url').blur();save(v?'소개 영상을 바꿨다':'소개 영상을 내렸다')};
 $('vl-save').onclick=async e=>{const b=e.currentTarget,bad=[];
  const list=lines($('vl-text').value).map(l=>{const i=l.lastIndexOf('|'),u=(i<0?l:l.slice(i+1)).trim(),id=ytId(u);if(!id){bad.push(l);return null}const o=(C.vlogs||[]).find(x=>ytId(x.u)===id);return{t:i<0?'':l.slice(0,i).trim(),u:'https://youtu.be/'+id,date:(o&&o.date)||''}}).filter(Boolean);
