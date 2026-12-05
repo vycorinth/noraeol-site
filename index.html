@@ -293,6 +293,8 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <p class="hint" style="margin:10px 0 0">‘전부 가져오기’는 채널의 플레이리스트마다 공연을 하나씩 만든다. 이미 등록된 플레이리스트는 건너뛴다. 포스터는 목록의 ‘포스터 올리기’로 나중에 붙일 수 있다. 영상은 플레이리스트의 역순(맨 아래 영상이 첫 곡)으로 들어오고, 공연 날짜와 장소는 영상 설명란에서 읽어 온다. 순서가 반대인 공연은 목록의 ‘순서 뒤집기’로 바로잡는다.</p>
 <div class="row" style="margin-top:10px"><div><label for="yt-url">또는 플레이리스트 주소를 직접 붙여 넣기</label><input type="url" id="yt-url" placeholder="https://www.youtube.com/playlist?list=..."></div><button class="b ghost" id="yt-one" type="button">이 플레이리스트로 공연 만들기</button></div>
 <div id="yt-fix" style="margin-top:12px"></div>
+<div class="row" style="margin-top:12px"><div><label for="bp-files">포스터 한꺼번에 올리기 — 파일 이름이 공연 이름과 같은 이미지를 여러 장 고른다</label><input type="file" id="bp-files" accept="image/*" multiple></div><button class="b" id="bp-go" type="button">포스터 올리기</button></div>
+<p class="hint" id="bp-out" style="margin:8px 0 0" role="status"></p>
 <ul class="items" id="yt-list" hidden></ul>
 <form id="pf-form" hidden style="margin-top:18px;border-top:1px solid var(--ink);padding-top:6px">
 <div class="two"><div><label for="f-title">공연명</label><input type="text" id="f-title" required></div><div><label for="f-venue">장소</label><input type="text" id="f-venue"></div>
@@ -547,6 +549,15 @@ function renderAdmin(){$('adm-login').hidden=authed;$('adm-panel').hidden=!authe
  if(document.activeElement!==$('in-url'))$('in-url').value=C.intro||'';
  if(document.activeElement!==$('vl-text'))$('vl-text').value=(C.vlogs||[]).map(v=>v.t?v.t+' | '+v.u:v.u).join('\n');
  $('adm-photos').replaceChildren(...C.photos.map(p=>el('div',{},el('img',{src:imgSrc(p.src),alt:p.cap||''}),el('button',{class:'b warn',type:'button',text:'삭제',onclick:e=>armDelete(e.currentTarget,()=>{C.photos=C.photos.filter(x=>x.id!==p.id);save('사진을 삭제했다')})}))))}
+/* 포스터 한꺼번에 올리기: 파일 이름(확장자 제외)과 공연 이름에서 글자·숫자만 남겨 비교한다. 맥에서 풀어 쓴 한글(NFD)도 맞춘다. */
+const nameKey=s=>String(s||'').normalize('NFC').replace(/\.[A-Za-z0-9]+$/,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
+$('bp-go').onclick=async e=>{const fs=[...$('bp-files').files],b=e.currentTarget;if(!fs.length){toast('올릴 포스터 파일을 먼저 골라 달라');return}
+ const byKey=new Map();C.performances.forEach(p=>byKey.set(nameKey(p.title),p));b.disabled=true;let ok=0;const miss=[],fail=[];
+ for(const f of fs){const p=byKey.get(nameKey(f.name));if(!p){miss.push(f.name);continue}b.textContent='올리는 중 '+(ok+fail.length+1)+'/'+fs.length;
+  try{p.poster=await storeImage(f);ok++}catch(err){fail.push(f.name)}}
+ b.disabled=false;b.textContent='포스터 올리기';$('bp-files').value='';
+ $('bp-out').textContent='붙인 포스터 '+ok+'장'+(miss.length?' · 맞는 공연을 찾지 못한 파일 '+miss.length+'개: '+miss.join(', '):'')+(fail.length?' · 올리지 못한 파일 '+fail.length+'개: '+fail.join(', '):'');
+ if(ok)await save('포스터 '+ok+'장을 붙였다')};
 function pickPoster(id){const inp=el('input',{type:'file',accept:'image/*'});inp.onchange=async()=>{const f=inp.files[0],p=C.performances.find(x=>x.id===id);if(!f||!p)return;
  toast('포스터를 올리는 중');try{p.poster=await storeImage(f);await save('포스터를 올렸다')}catch(err){toast('포스터를 올리지 못했다: '+(err&&err.message||''))}};inp.click()}
 const toLines=(a,f)=>(a||[]).map(f).join('\n');
