@@ -217,7 +217,12 @@ button,input,textarea{font:inherit;color:inherit}
 .tools>div{flex:1 1 220px;min-width:0}.tools label{display:block;font-size:13px;color:var(--muted);letter-spacing:.08em;margin-bottom:4px}
 .tools input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:0;font:inherit;color:inherit}
 .count{flex:1 1 100%;margin:0;font-size:14px;color:var(--muted)}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 18px;padding:22px 0 72px}
+.years{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.years button{min-height:40px;padding:6px 12px;border:1px solid var(--line);background:none;font:inherit;font-variant-numeric:tabular-nums;color:inherit;cursor:pointer}.years button:hover{background:var(--paper2);border-color:var(--ink)}
+.ysec{scroll-margin-top:calc(var(--hh) + 10px)}.ysec:last-child{padding-bottom:52px}
+.yhead{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding:34px 0 8px}
+.yhead h2{font-size:clamp(30px,4.4vw,42px);font-variant-numeric:tabular-nums}.yhead span{color:var(--muted);font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 18px;padding:20px 0 14px}
 @media(max-width:480px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
 .gcard{display:block;text-decoration:none;min-width:0}
 .gcard .img{aspect-ratio:4/5;background:var(--paper2);position:relative;overflow:hidden;display:grid;place-items:center}
@@ -553,9 +558,13 @@ function renderArchive(){const all=sorted().filter(p=>!isUp(p)),box=$('archive-l
  const rows=all.map(p=>{let why='';
   if(qq&&!(p.title||'').toLowerCase().includes(qq)){const hit=perfSongs(p).filter(s=>s.toLowerCase().includes(qq));if(!hit.length)return null;why=hit.slice(0,2).join(', ')+(hit.length>2?' 외 '+(hit.length-2)+'곡':'')}
   if(ww){const y=perfYear(p),n=(p.videos||[]).filter(v=>playsIn(v,y,ww)).length,manual=(p.sessions||[]).some(s=>String(s.names||'').toLowerCase().includes(ww));if(!n&&!manual)return null;if(n)why=(why?why+' · ':'')+n+'곡 참여'}
-  return galleryCard(p,why)}).filter(Boolean);
+  return{y:perfYear(p)||'',card:galleryCard(p,why)}}).filter(Boolean);
  $('arch-count').textContent=(qq||ww)?'찾은 공연 '+rows.length+'개 (전체 '+all.length+'개)':'공연 '+all.length+'개';
- box.replaceChildren(rows.length?el('div',{class:'gal'},rows):el('div',{class:'empty',style:'margin:28px 0 64px'},el('b',{text:'조건에 맞는 공연이 없다'}),'검색어를 줄이거나 다른 이름으로 찾아 본다.'))}
+ if(!rows.length){box.replaceChildren(el('div',{class:'empty',style:'margin:28px 0 64px'},el('b',{text:'조건에 맞는 공연이 없다'}),'검색어를 줄이거나 다른 이름으로 찾아 본다.'));return}
+ /* 연도별로 묶는다(공연 이름 앞의 연도 기준, 없으면 날짜의 연도). 위쪽 연도 버튼을 누르면 그 해로 내려간다. */
+ const by=new Map();rows.forEach(r=>{if(!by.has(r.y))by.set(r.y,[]);by.get(r.y).push(r.card)});
+ const years=[...by.keys()].sort((a,b)=>(b||0)-(a||0)),secs=years.map(y=>el('section',{class:'ysec'},el('div',{class:'yhead'},el('h2',{text:y?String(y):'연도 미정'}),el('span',{text:by.get(y).length+'개'})),el('div',{class:'gal'},by.get(y))));
+ box.replaceChildren(years.length>1?el('div',{class:'years','aria-label':'연도로 이동'},years.map((y,i)=>el('button',{type:'button',text:y?String(y):'연도 미정',onclick:()=>secs[i].scrollIntoView({behavior:'smooth',block:'start'})}))):'',...secs)}
 function renderDetail(){const p=C.performances.find(x=>x.id===showId),box=$('arch-detail');$('arch-main').hidden=!!p;box.hidden=!p;if(!p){box.replaceChildren();return}
  const src=imgSrc(p.poster),ww=who.trim().toLowerCase(),vl=videosEl(p,ww),ss=sessionsEl(p.sessions),urls=new Set((p.videos||[]).map(v=>v.u));
  const own=(p.setlist||[]).some(s=>s.h!=null||!urls.has(s.u)),sl=own?setlistEl(p.setlist):null;
