@@ -284,8 +284,28 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 .adm input[type=text],.adm input[type=url],.adm input[type=password],.adm input[type=date],.adm textarea{width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--paper);border-radius:0;min-height:44px}
 .adm select{width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--paper);border-radius:0;min-height:44px;font:inherit;color:inherit}
 .adm textarea{min-height:120px;resize:vertical;line-height:1.5}
-.adm details.txg{border-top:1px solid var(--line)}.adm details.txg:last-child{border-bottom:1px solid var(--line)}.adm details.txg summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}.adm details.txg[open]{padding-bottom:14px}
-.adm .txf small{display:none;color:var(--muted);font-size:13px;margin-top:4px;white-space:pre-line}.adm .txf.changed small{display:block}.adm .txf.changed label::after{content:" · 바꿈";color:var(--crimson-hi)}.adm .txf.changed input,.adm .txf.changed textarea{border-color:var(--crimson-hi)}
+.m-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.m-tabs .b[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.mini{border:1px solid var(--ink);background:var(--paper);margin-top:10px;font-size:14px;line-height:1.45}
+.m-chrome{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 12px;background:var(--paper2);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.m-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--ink)}.m-top>div{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.m-logo svg{width:34px;height:34px;display:block}
+.m-sec{padding:16px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}.m-sec.band{background:var(--paper2)}.m-sec.dark{background:#121110;color:#ecebe6}
+.m-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.m-row>*{flex:1 1 170px;min-width:0}.m-col{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.m-ph{border:1px solid var(--line);background:var(--paper2);min-height:96px;display:flex;flex-direction:column;gap:6px;justify-content:center;padding:10px;font-size:12px;color:var(--muted)}.m-ph>span:first-child{text-align:center}
+.m-auto{align-self:flex-start;color:var(--muted);font-size:12px;border:1px solid var(--line);background:var(--paper2);padding:3px 7px}.m-sec.dark .m-auto{background:#2a2826;border-color:#4a4743;color:#a29e96}
+.m-when{font-size:12px;font-weight:600;color:var(--crimson-hi);margin:6px 0 0}.m-when:first-child{margin-top:0}
+.m-totop{display:flex;justify-content:flex-end;padding:10px 12px;border-bottom:1px solid var(--line)}
+.m-foot{padding:14px 12px;display:flex;flex-direction:column;gap:2px;align-items:center;color:var(--muted);font-size:12px}.m-foot b{color:var(--ink)}.m-foot em{font-style:normal;margin-top:6px}
+.adm .mini .txf{min-width:0}.adm .mini .txf .tn{font-size:11px;font-weight:400;color:var(--muted);margin:0 0 2px}.m-sec.dark .txf .tn{color:#a29e96}
+.adm .mini .txf input[type=text],.adm .mini .txf textarea{border:1px dashed var(--muted);background:transparent;color:inherit;padding:6px 8px;min-height:38px;font-size:14px;display:block}
+.adm .mini .txf.fit{flex:0 0 auto}.adm .mini .txf.fit input[type=text]{max-width:100%}
+.adm .mini .txf.big input[type=text],.adm .mini .txf.big textarea{font-family:var(--display);font-size:19px}
+.adm .mini .txf.eb input[type=text]{font-size:12px;letter-spacing:.1em;color:var(--crimson-hi)}.m-sec.dark .txf.eb input[type=text]{color:#e8708d}
+.adm .mini .txf.c input[type=text]{text-align:center}
+.adm .mini .txf.btn input[type=text]{background:var(--ink);color:var(--paper);text-align:center;border-style:solid;border-color:var(--ink)}
+.adm .mini .txf.inp input[type=text]{border-style:solid;color:var(--muted)}
+.adm .mini .txf.hit input[type=text],.adm .mini .txf.hit textarea{outline:3px solid var(--crimson-hi);outline-offset:1px}
+.adm .txf small{display:none;color:var(--muted);font-size:12px;margin-top:3px;white-space:pre-line}.adm .txf.changed small{display:block}.adm .mini .txf.changed input[type=text],.adm .mini .txf.changed textarea{border:1px solid var(--crimson-hi)}.m-sec.dark .txf small{color:#a29e96}
 .adm .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.adm .row>div{flex:1 1 200px;min-width:0}
 .adm .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
 .b{min-height:44px;padding:9px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
@@ -365,9 +385,9 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <div class="two"><div><label for="ln-insta">인스타그램</label><input type="url" id="ln-insta"></div><div><label for="ln-yt">유튜브</label><input type="url" id="ln-yt"></div></div>
 <div style="margin-top:14px"><button class="b" id="ln-save" type="button">SNS 링크 저장</button></div></section>
 
-<section class="card"><h2>사이트 문구</h2><p class="hint">방문자 화면에 나오는 글자를 고친다. 묶음을 눌러 펼치고, 고친 뒤 맨 아래 ‘문구 저장’을 누른다. 칸을 비우고 저장하면 기본 문구로 돌아가고, ‘-’ 하나만 넣으면 그 글자가 화면에서 빠진다. {공연명}처럼 중괄호로 묶인 말은 자리 표시라서 그대로 두어야 그 자리에 실제 내용이 들어간다.</p>
-<label for="tx-find">문구 찾기</label><input type="text" id="tx-find" placeholder="화면에서 본 글자를 넣으면 그 칸만 남는다" autocomplete="off">
-<div id="tx-box" style="margin-top:14px"></div>
+<section class="card"><h2>사이트 문구</h2><p class="hint">아래는 사이트를 줄여 놓은 모양이다. 화면을 고르고, 글자가 실제로 놓이는 자리의 점선 칸을 고친 뒤 ‘문구 저장’을 누른다. 회색 칸은 공연 이름이나 날짜처럼 자동으로 들어가는 내용이라 여기서 고치지 않는다. 칸을 비우고 저장하면 기본 문구로 돌아가고, ‘-’ 하나만 넣으면 그 글자가 화면에서 빠진다. {공연명}처럼 중괄호로 묶인 말은 그대로 두어야 그 자리에 실제 내용이 들어간다.</p>
+<label for="tx-find">문구 찾기</label><input type="text" id="tx-find" placeholder="화면에서 본 글자를 넣으면 그 칸을 찾아 준다" autocomplete="off"><p class="hint" id="tx-found" role="status" style="margin:6px 0 0"></p>
+<div id="tx-box"></div>
 <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="b" id="tx-save" type="button">문구 저장</button><button class="b ghost" id="tx-reset" type="button">모두 기본 문구로</button></div></section>
 
 <section class="card"><h2>신입생 모집 모드</h2><p class="hint">켜면 첫 화면 맨 위가 공연 대신 신입생 모집 안내로 바뀌고, 상단에 ‘지원’ 버튼이 생긴다. 다가오는 공연은 그 아래에 나온다. 끄면 원래대로 돌아가고, 적어 둔 내용은 다음 해에 다시 쓸 수 있게 남는다.</p>
@@ -394,8 +414,8 @@ footer a.adm-link{color:var(--muted);font-size:13px}
 </style>
 <footer><div class="wrap">
 <svg aria-hidden="true"><use href="#logo"/></svg>
-<p><strong data-t="ft.name">고려대학교 중앙노래패 노래얼</strong></p>
-<nav aria-label="관리" class="fnav"><a class="adm-link" href="#admin" data-t="ft.admin">관리자</a><small data-t="ft.credit">사이트 제작: 25기수 홍보부장 이승학</small></nav>
+<p><strong>고려대학교 중앙노래패 노래얼</strong></p>
+<nav aria-label="관리" class="fnav"><a class="adm-link" href="#admin">관리자</a><small>사이트 제작: 25기수 홍보부장 이승학</small></nav>
 </div></footer>
 
 <dialog class="lb" id="lb"><button type="button" id="lb-x" aria-label="닫기">✕</button><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
@@ -429,7 +449,7 @@ const ytId=u=>{const m=/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w
 const ytList=u=>{const m=/[?&]list=([\w-]+)/.exec(u||'');return m?m[1]:''};
 const logoSvg=()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#logo');s.setAttribute('aria-hidden','true');s.append(u);return s};
 /* ── 문구: 화면에 나오는 글자의 기본값. 관리자 모드에서 바꾼 것만 C.text에 들어간다. '-' 하나만 넣으면 그 글자를 비운다 ── */
-const TX=[["상단 메뉴·하단","site.title","브라우저 탭 제목","노래얼 공연 안내"],["상단 메뉴·하단","brand","왼쪽 위 이름","노래얼"],["상단 메뉴·하단","nav.archive","메뉴: 공연 아카이브","공연 아카이브"],["상단 메뉴·하단","nav.gallery","메뉴: 갤러리","갤러리"],["상단 메뉴·하단","nav.apply","메뉴: 지원 버튼","지원"],["상단 메뉴·하단","nav.book","메뉴: 예매 버튼","예매"],["상단 메뉴·하단","ft.name","하단: 동아리 이름","고려대학교 중앙노래패 노래얼"],["상단 메뉴·하단","ft.admin","하단: 관리자 링크","관리자"],["상단 메뉴·하단","ft.credit","하단: 제작 표시","사이트 제작: 25기수 홍보부장 이승학"],["상단 메뉴·하단","totop","맨 위로 버튼","↑ 맨 위로"],["첫 화면","hero.none","큰 제목 (등록된 공연이 하나도 없을 때)","다음 무대를 준비하고 있다"],["첫 화면","hero.org","포스터 옆 작은 글자 (공연이 없을 때)","고려대학교 중앙노래패"],["첫 화면","hero.name","포스터 옆 큰 글자 (공연이 없을 때)","노래얼"],["첫 화면","hero.soon","포스터 옆 설명 (공연이 없을 때)","다가오는 공연 소식은 곧 올라온다"],["첫 화면","hero.up","포스터 옆 작은 글자 (다가오는 공연). {종류}에 정기공연/연합공연이 들어간다","다가오는 {종류}"],["첫 화면","hero.recent","포스터 옆 작은 글자 (지난 공연을 보여 줄 때)","가장 최근 공연"],["첫 화면","hero.hint","포스터 아래 안내","아래로 내리면 포스터가 맞춰진다 ↓"],["첫 화면","ph.wait","포스터 자리 글자 (포스터가 없는 공연)","포스터 준비 중"],["첫 화면","ph.soon","포스터 자리 글자 (공연이 없을 때)","포스터 공개 예정"],["첫 화면","none.eb","공연 정보 칸 작은 글자 (다가오는 공연이 없을 때)","다가오는 공연"],["첫 화면","none.h","공연 정보 칸 제목 (다가오는 공연이 없을 때)","공연 소식을 준비하고 있다"],["첫 화면","none.b","공연 정보 칸 굵은 안내","아직 공개된 다음 공연이 없다"],["첫 화면","none.t","공연 정보 칸 안내 글. {아카이브}와 {인스타그램} 자리에 링크가 들어간다","일정이 정해지면 이 자리에 일시와 장소, 셋리스트, 세션이 올라온다. 그동안의 무대는 {아카이브}에서, 새 소식은 {인스타그램}에서 볼 수 있다.",3],["첫 화면","more.with","아래 목록 제목 (공연이 여러 개일 때)","함께 다가오는 공연"],["첫 화면","intro.cap","소개 영상 아래 글자","소개 영상"],["첫 화면","so.insta","인스타그램 버튼","인스타그램"],["첫 화면","so.yt","유튜브 버튼","유튜브"],["첫 화면: 신입생 모집 모드","rc.eyebrow","작은 글자, 그리고 제목을 비웠을 때의 제목","신입생 모집"],["첫 화면: 신입생 모집 모드","rc.find","포스터 옆 큰 글자 (모집 기간을 비웠을 때)","노래얼과 함께할 사람을 찾는다"],["첫 화면: 신입생 모집 모드","rc.org","포스터 옆 설명","고려대학교 중앙노래패 노래얼"],["첫 화면: 신입생 모집 모드","rc.period","모집 기간 이름표","모집 기간"],["첫 화면: 신입생 모집 모드","more.rec","아래 공연 목록 제목","다가오는 공연"],["예매·지원 띠","bk.title","띠 제목 (공연). {공연명}에 공연 이름이 들어간다","{공연명} 예매"],["예매·지원 띠","bk.sub","띠 설명 (공연)","예매는 구글 폼에서 진행된다"],["예매·지원 띠","bk.go","예매 버튼","예매하러 가기 →"],["예매·지원 띠","bk.wait","예매 버튼 (링크가 없을 때)","예매 준비 중"],["예매·지원 띠","ap.title","띠 제목 (신입생 모집)","신입생 지원"],["예매·지원 띠","ap.sub","띠 설명 (신입생 모집)","지원서는 구글 폼에서 작성한다"],["예매·지원 띠","ap.go","지원 버튼","지원하러 가기 →"],["예매·지원 띠","ap.wait","지원 버튼 (링크가 없을 때)","지원 준비 중"],["노래얼 소개","ab.title","작은 제목","노래얼 소개"],["노래얼 소개","ab.lead","첫 문단 (큰 글씨)","노래얼은 1979년 11월에 시작한 고려대학교 중앙노래패다. 고려대학교의 노래 동아리 가운데 가장 오래 이어져 왔다.",3],["노래얼 소개","ab.body","본문. 줄을 바꾸면 문단이 나뉜다","통기타 하나로 민중가요를 부르던 노래패는 일렉트릭 기타와 신디사이저, 드럼을 들이며 소리를 넓혔고, 지금은 다양한 장르의 대중음악을 연주하는 록밴드로 무대에 선다. 부르는 노래는 달라졌지만, 민중가요를 부르던 선배 세대와의 교류는 지금도 활발하다.",6],["노래얼 소개","ab.note","덧붙임 (작은 글씨)","국립중앙도서관에는 대학 노래패가 펴낸 노래집 가운데 유일하게 『노래얼 4집』이 소장되어 있다.",2],["노래얼 소개","ab.tl","연혁. 한 줄에 하나씩 ‘시기 | 내용 | 덧붙임’ 순서로 쓴다(덧붙임은 없어도 된다). 줄을 더하거나 지울 수 있다","1979. 11. | ‘석화회(石花會)’라는 이름으로 창립\n1981 | 민중가요를 부르는 동아리로 정체성을 세움\n1984 | 지금의 이름 ‘노래얼’로 바꿈\n1980년대 후반 | 일렉트릭 기타, 신디사이저, 드럼을 도입 | 슬라이드 환등기를 쓰고 공연 전체를 하나의 이야기로 엮었다. 대학 노래패 가운데 첫 시도였다.\n지금 | 다양한 장르의 대중음악을 연주하는 록밴드",8],["공연 정보(공통)","k.regular","공연 종류: 정기공연","정기공연"],["공연 정보(공통)","k.joint","공연 종류: 연합공연","연합공연"],["공연 정보(공통)","w.show","공연 종류를 정하지 않았을 때 부르는 말","공연"],["공연 정보(공통)","f.date","이름표: 일시","일시"],["공연 정보(공통)","f.time","이름표: 시간","시간"],["공연 정보(공통)","f.venue","이름표: 장소","장소"],["공연 정보(공통)","h.videos","소제목: 공연 영상","공연 영상"],["공연 정보(공통)","h.setlist","소제목: 셋리스트","셋리스트"],["공연 정보(공통)","h.sessions","소제목: 세션","세션"],["공연 정보(공통)","sl.listen","셋리스트 오른쪽 글자 (영상 링크가 있을 때)","듣기 ↗"],["공연 정보(공통)","sl.search","셋리스트 오른쪽 글자 (링크가 없을 때)","검색 ↗"],["공연 정보(공통)","v.open","플레이리스트 링크","▶ 유튜브에서 플레이리스트 열기"],["공연 아카이브","ar.eb","작은 영문 제목","ARCHIVE"],["공연 아카이브","ar.h","제목","공연 아카이브"],["공연 아카이브","ar.p","설명","지금까지 노래얼이 올린 무대. 공연을 누르면 영상과 세션을 볼 수 있다.",2],["공연 아카이브","ar.q","검색 칸 이름표","공연·노래 검색"],["공연 아카이브","ar.qp","검색 칸 안내 글자","공연 이름이나 노래 제목"],["공연 아카이브","ar.who","세션 칸 이름표","세션 이름으로 찾기"],["공연 아카이브","ar.whop","세션 칸 안내 글자","이름"],["공연 아카이브","ar.count","공연 개수. {수}에 숫자가 들어간다","공연 {수}개"],["공연 아카이브","ar.found","찾은 개수. {수}와 {전체}에 숫자가 들어간다","찾은 공연 {수}개 (전체 {전체}개)"],["공연 아카이브","ar.more","노래로 찾았을 때 ‘외 몇 곡’","외 {수}곡"],["공연 아카이브","ar.plays","세션으로 찾았을 때 참여 곡 수","{수}곡 참여"],["공연 아카이브","ar.noyear","연도를 알 수 없는 공연 묶음","연도 미정"],["공연 아카이브","ar.none.b","공연이 하나도 없을 때 굵은 안내","아직 등록된 공연이 없다"],["공연 아카이브","ar.none.t","공연이 하나도 없을 때 안내 글","관리자 모드에서 유튜브 플레이리스트를 불러오거나 공연을 직접 추가하면 이 자리에 쌓인다.",2],["공연 아카이브","ar.miss.b","검색 결과가 없을 때 굵은 안내","조건에 맞는 공연이 없다"],["공연 아카이브","ar.miss.t","검색 결과가 없을 때 안내 글","검색어를 줄이거나 다른 이름으로 찾아 본다."],["공연 아카이브","ar.back","공연 페이지: 돌아가기","← 공연 아카이브"],["공연 아카이브","ar.mark","공연 페이지: 세션 표시 안내. {이름}에 찾은 이름이 들어간다","‘{이름}’이(가) 참여한 곡에 ● 표시가 붙는다."],["공연 아카이브","ar.nov.b","공연 페이지: 영상이 없을 때 굵은 안내","등록된 영상이 없다"],["공연 아카이브","ar.nov.t","공연 페이지: 영상이 없을 때 안내 글","관리자 모드에서 영상을 추가할 수 있다."],["갤러리","ga.eb","작은 영문 제목","GALLERY"],["갤러리","ga.h","제목","갤러리"],["갤러리","ga.p","설명","연습실과 무대, 그 사이의 시간들. 얼로그와 활동 사진을 모아 둔다.",2],["갤러리","vl.h","얼로그 제목","얼로그"],["갤러리","vl.p","얼로그 설명","노래얼의 일상을 담은 브이로그."],["갤러리","vl.item","영상 이름 앞머리. {번호}에 순번이 들어간다","얼로그 {번호}"],["갤러리","vl.none.b","얼로그가 없을 때 굵은 안내","아직 올라온 얼로그가 없다"],["갤러리","vl.none.t","얼로그가 없을 때 안내 글","관리자 모드에서 유튜브 주소를 넣으면 이 자리에 모인다."],["갤러리","ph.h","활동 사진 제목","활동 사진"],["갤러리","ph.none.b","사진이 없을 때 굵은 안내","아직 올라온 사진이 없다"],["갤러리","ph.none.t","사진이 없을 때 안내 글","관리자 모드에서 활동 사진을 올리면 이 자리에 모인다."]];
+const TX=[["상단 메뉴·하단","site.title","브라우저 탭 제목","노래얼 공연 안내"],["상단 메뉴·하단","brand","왼쪽 위 이름","노래얼"],["상단 메뉴·하단","nav.archive","메뉴: 공연 아카이브","공연 아카이브"],["상단 메뉴·하단","nav.gallery","메뉴: 갤러리","갤러리"],["상단 메뉴·하단","nav.apply","메뉴: 지원 버튼","지원"],["상단 메뉴·하단","nav.book","메뉴: 예매 버튼","예매"],["상단 메뉴·하단","totop","맨 위로 버튼","↑ 맨 위로"],["첫 화면","hero.none","큰 제목 (등록된 공연이 하나도 없을 때)","다음 무대를 준비하고 있다"],["첫 화면","hero.org","포스터 옆 작은 글자 (공연이 없을 때)","고려대학교 중앙노래패"],["첫 화면","hero.name","포스터 옆 큰 글자 (공연이 없을 때)","노래얼"],["첫 화면","hero.soon","포스터 옆 설명 (공연이 없을 때)","다가오는 공연 소식은 곧 올라온다"],["첫 화면","hero.up","포스터 옆 작은 글자 (다가오는 공연). {종류}에 정기공연/연합공연이 들어간다","다가오는 {종류}"],["첫 화면","hero.recent","포스터 옆 작은 글자 (지난 공연을 보여 줄 때)","가장 최근 공연"],["첫 화면","hero.hint","포스터 아래 안내","아래로 내리면 포스터가 맞춰진다 ↓"],["첫 화면","ph.wait","포스터 자리 글자 (포스터가 없는 공연)","포스터 준비 중"],["첫 화면","ph.soon","포스터 자리 글자 (공연이 없을 때)","포스터 공개 예정"],["첫 화면","none.eb","공연 정보 칸 작은 글자 (다가오는 공연이 없을 때)","다가오는 공연"],["첫 화면","none.h","공연 정보 칸 제목 (다가오는 공연이 없을 때)","공연 소식을 준비하고 있다"],["첫 화면","none.b","공연 정보 칸 굵은 안내","아직 공개된 다음 공연이 없다"],["첫 화면","none.t","공연 정보 칸 안내 글. {아카이브}와 {인스타그램} 자리에 링크가 들어간다","일정이 정해지면 이 자리에 일시와 장소, 셋리스트, 세션이 올라온다. 그동안의 무대는 {아카이브}에서, 새 소식은 {인스타그램}에서 볼 수 있다.",3],["첫 화면","more.with","아래 목록 제목 (공연이 여러 개일 때)","함께 다가오는 공연"],["첫 화면","intro.cap","소개 영상 아래 글자","소개 영상"],["첫 화면","so.insta","인스타그램 버튼","인스타그램"],["첫 화면","so.yt","유튜브 버튼","유튜브"],["첫 화면: 신입생 모집 모드","rc.eyebrow","작은 글자, 그리고 제목을 비웠을 때의 제목","신입생 모집"],["첫 화면: 신입생 모집 모드","rc.find","포스터 옆 큰 글자 (모집 기간을 비웠을 때)","노래얼과 함께할 사람을 찾는다"],["첫 화면: 신입생 모집 모드","rc.org","포스터 옆 설명","고려대학교 중앙노래패 노래얼"],["첫 화면: 신입생 모집 모드","rc.period","모집 기간 이름표","모집 기간"],["첫 화면: 신입생 모집 모드","more.rec","아래 공연 목록 제목","다가오는 공연"],["예매·지원 띠","bk.title","띠 제목 (공연). {공연명}에 공연 이름이 들어간다","{공연명} 예매"],["예매·지원 띠","bk.sub","띠 설명 (공연)","예매는 구글 폼에서 진행된다"],["예매·지원 띠","bk.go","예매 버튼","예매하러 가기 →"],["예매·지원 띠","bk.wait","예매 버튼 (링크가 없을 때)","예매 준비 중"],["예매·지원 띠","ap.title","띠 제목 (신입생 모집)","신입생 지원"],["예매·지원 띠","ap.sub","띠 설명 (신입생 모집)","지원서는 구글 폼에서 작성한다"],["예매·지원 띠","ap.go","지원 버튼","지원하러 가기 →"],["예매·지원 띠","ap.wait","지원 버튼 (링크가 없을 때)","지원 준비 중"],["노래얼 소개","ab.title","작은 제목","노래얼 소개"],["노래얼 소개","ab.lead","첫 문단 (큰 글씨)","노래얼은 1979년 11월에 시작한 고려대학교 중앙노래패다. 고려대학교의 노래 동아리 가운데 가장 오래 이어져 왔다.",3],["노래얼 소개","ab.body","본문. 줄을 바꾸면 문단이 나뉜다","통기타 하나로 민중가요를 부르던 노래패는 일렉트릭 기타와 신디사이저, 드럼을 들이며 소리를 넓혔고, 지금은 다양한 장르의 대중음악을 연주하는 록밴드로 무대에 선다. 부르는 노래는 달라졌지만, 민중가요를 부르던 선배 세대와의 교류는 지금도 활발하다.",6],["노래얼 소개","ab.note","덧붙임 (작은 글씨)","국립중앙도서관에는 대학 노래패가 펴낸 노래집 가운데 유일하게 『노래얼 4집』이 소장되어 있다.",2],["노래얼 소개","ab.tl","연혁. 한 줄에 하나씩 ‘시기 | 내용 | 덧붙임’ 순서로 쓴다(덧붙임은 없어도 된다). 줄을 더하거나 지울 수 있다","1979. 11. | ‘석화회(石花會)’라는 이름으로 창립\n1981 | 민중가요를 부르는 동아리로 정체성을 세움\n1984 | 지금의 이름 ‘노래얼’로 바꿈\n1980년대 후반 | 일렉트릭 기타, 신디사이저, 드럼을 도입 | 슬라이드 환등기를 쓰고 공연 전체를 하나의 이야기로 엮었다. 대학 노래패 가운데 첫 시도였다.\n지금 | 다양한 장르의 대중음악을 연주하는 록밴드",8],["공연 정보(공통)","k.regular","공연 종류: 정기공연","정기공연"],["공연 정보(공통)","k.joint","공연 종류: 연합공연","연합공연"],["공연 정보(공통)","w.show","공연 종류를 정하지 않았을 때 부르는 말","공연"],["공연 정보(공통)","f.date","이름표: 일시","일시"],["공연 정보(공통)","f.time","이름표: 시간","시간"],["공연 정보(공통)","f.venue","이름표: 장소","장소"],["공연 정보(공통)","h.videos","소제목: 공연 영상","공연 영상"],["공연 정보(공통)","h.setlist","소제목: 셋리스트","셋리스트"],["공연 정보(공통)","h.sessions","소제목: 세션","세션"],["공연 정보(공통)","sl.listen","셋리스트 오른쪽 글자 (영상 링크가 있을 때)","듣기 ↗"],["공연 정보(공통)","sl.search","셋리스트 오른쪽 글자 (링크가 없을 때)","검색 ↗"],["공연 정보(공통)","v.open","플레이리스트 링크","▶ 유튜브에서 플레이리스트 열기"],["공연 아카이브","ar.eb","작은 영문 제목","ARCHIVE"],["공연 아카이브","ar.h","제목","공연 아카이브"],["공연 아카이브","ar.p","설명","지금까지 노래얼이 올린 무대. 공연을 누르면 영상과 세션을 볼 수 있다.",2],["공연 아카이브","ar.q","검색 칸 이름표","공연·노래 검색"],["공연 아카이브","ar.qp","검색 칸 안내 글자","공연 이름이나 노래 제목"],["공연 아카이브","ar.who","세션 칸 이름표","세션 이름으로 찾기"],["공연 아카이브","ar.whop","세션 칸 안내 글자","이름"],["공연 아카이브","ar.count","공연 개수. {수}에 숫자가 들어간다","공연 {수}개"],["공연 아카이브","ar.found","찾은 개수. {수}와 {전체}에 숫자가 들어간다","찾은 공연 {수}개 (전체 {전체}개)"],["공연 아카이브","ar.more","노래로 찾았을 때 ‘외 몇 곡’","외 {수}곡"],["공연 아카이브","ar.plays","세션으로 찾았을 때 참여 곡 수","{수}곡 참여"],["공연 아카이브","ar.noyear","연도를 알 수 없는 공연 묶음","연도 미정"],["공연 아카이브","ar.none.b","공연이 하나도 없을 때 굵은 안내","아직 등록된 공연이 없다"],["공연 아카이브","ar.none.t","공연이 하나도 없을 때 안내 글","관리자 모드에서 유튜브 플레이리스트를 불러오거나 공연을 직접 추가하면 이 자리에 쌓인다.",2],["공연 아카이브","ar.miss.b","검색 결과가 없을 때 굵은 안내","조건에 맞는 공연이 없다"],["공연 아카이브","ar.miss.t","검색 결과가 없을 때 안내 글","검색어를 줄이거나 다른 이름으로 찾아 본다."],["공연 아카이브","ar.back","공연 페이지: 돌아가기","← 공연 아카이브"],["공연 아카이브","ar.mark","공연 페이지: 세션 표시 안내. {이름}에 찾은 이름이 들어간다","‘{이름}’이(가) 참여한 곡에 ● 표시가 붙는다."],["공연 아카이브","ar.nov.b","공연 페이지: 영상이 없을 때 굵은 안내","등록된 영상이 없다"],["공연 아카이브","ar.nov.t","공연 페이지: 영상이 없을 때 안내 글","관리자 모드에서 영상을 추가할 수 있다."],["갤러리","ga.eb","작은 영문 제목","GALLERY"],["갤러리","ga.h","제목","갤러리"],["갤러리","ga.p","설명","연습실과 무대, 그 사이의 시간들. 얼로그와 활동 사진을 모아 둔다.",2],["갤러리","vl.h","얼로그 제목","얼로그"],["갤러리","vl.p","얼로그 설명","노래얼의 일상을 담은 브이로그."],["갤러리","vl.item","영상 이름 앞머리. {번호}에 순번이 들어간다","얼로그 {번호}"],["갤러리","vl.none.b","얼로그가 없을 때 굵은 안내","아직 올라온 얼로그가 없다"],["갤러리","vl.none.t","얼로그가 없을 때 안내 글","관리자 모드에서 유튜브 주소를 넣으면 이 자리에 모인다."],["갤러리","ph.h","활동 사진 제목","활동 사진"],["갤러리","ph.none.b","사진이 없을 때 굵은 안내","아직 올라온 사진이 없다"],["갤러리","ph.none.t","사진이 없을 때 안내 글","관리자 모드에서 활동 사진을 올리면 이 자리에 모인다."]];
 const TXD={};TX.forEach(r=>TXD[r[1]]=r[3]);
 const T=(k,vars)=>{const o=C.text&&C.text[k];let s=(typeof o==='string'&&o.trim())?o.trim():TXD[k]||'';if(s==='-')s='';if(vars)for(const v in vars)s=s.split('{'+v+'}').join(vars[v]);return s};
 const rich=(s,map)=>s.split(/(\{[^}]+\})/).map(x=>{const m=/^\{(.+)\}$/.exec(x);return m&&map[m[1]]?map[m[1]]():x});
@@ -740,12 +760,60 @@ $('logout').onclick=logout;
 /* 사이트 문구 편집: 칸을 한 번만 만들고, 고치는 중에는 값을 덮어쓰지 않는다 */
 let txDirty=false;const txF=new Map();
 function txMark(k){const x=txF.get(k),v=x.f.value.replace(/\r/g,'').trim();x.w.classList.toggle('changed',!!v&&v!==TXD[k])}
-function fillTx(){if(!txF.size){const gs=[...new Set(TX.map(r=>r[0]))];
-  $('tx-box').replaceChildren(...gs.map(g=>el('details',{class:'txg'},el('summary',{text:g+' ('+TX.filter(r=>r[0]===g).length+')'}),TX.filter(r=>r[0]===g).map(r=>{const id='tx-'+r[1].replace(/\W/g,'-'),f=r[4]?el('textarea',{id,rows:r[4],style:'min-height:'+(r[4]*26+22)+'px'}):el('input',{type:'text',id});
-   f.addEventListener('input',()=>{txDirty=true;txMark(r[1])});const w=el('div',{class:'txf'},el('label',{for:id,text:r[2]}),f,el('small',{text:'기본 문구: '+r[3]}));txF.set(r[1],{f,w,r});return w}))))}
- if(txDirty)return;txF.forEach((x,k)=>{const o=C.text&&C.text[k];x.f.value=(typeof o==='string'&&o.trim())?o:TXD[k];txMark(k)})}
-$('tx-find').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();txF.forEach(x=>{x.w.hidden=!!q&&!(x.r[2]+'\n'+x.r[3]+'\n'+x.f.value).toLowerCase().includes(q)});
- document.querySelectorAll('#tx-box details').forEach(d=>{const any=[...d.querySelectorAll('.txf')].some(w=>!w.hidden);d.hidden=!any;d.open=!!q&&any})});
+const vlen=v=>[...v].reduce((n,ch)=>n+(ch.charCodeAt(0)>255?2:1.1),0);
+function txFit(k){const x=txF.get(k);if(x.w.classList.contains('fit'))x.f.style.width=Math.min(40,Math.max(5,vlen(x.f.value)+3))+'ch'}
+function txField(k,note,cls){const r=TX.find(x=>x[1]===k),id='tx-'+k.replace(/\W/g,'-'),f=r[4]?el('textarea',{id,rows:r[4],'aria-label':r[2],title:r[2],style:'min-height:'+(r[4]*24+14)+'px'}):el('input',{type:'text',id,'aria-label':r[2],title:r[2]});
+ f.addEventListener('input',()=>{txDirty=true;txMark(k);txFit(k)});const w=el('div',{class:'txf'+(cls?' '+cls:'')},note?el('label',{for:id,class:'tn',text:note}):null,f,el('small',{text:'기본: '+r[3]}));txF.set(k,{f,w,r});return w}
+/* 문구 편집 화면은 사이트를 줄여 놓은 모양이다. 점선 칸이 고칠 수 있는 글자, 회색 칸은 공연 이름·날짜처럼 자동으로 들어가는 내용이다. */
+function txScreens(){const F=txField,A=t=>el('span',{class:'m-auto',text:t}),W=t=>el('p',{class:'m-when',text:t}),S=(c,...k)=>el('div',{class:'m-sec'+(c?' '+c:'')},k),R=(...k)=>el('div',{class:'m-row'},k),L=(...k)=>el('div',{class:'m-col'},k),P=(t,...k)=>el('div',{class:'m-ph'},el('span',{text:t}),k);
+ return[
+ ['첫 화면',[
+  S('',W('맨 위: 대표 공연'),F('hero.none','큰 제목 · 등록된 공연이 없을 때 (있으면 공연 이름이 나온다)','big c'),
+   R(P('포스터 자리',F('ph.wait','포스터가 없는 공연일 때'),F('ph.soon','공연이 없을 때')),
+     L(F('hero.up','작은 글자 · 다가오는 공연일 때','eb'),F('w.show','위 {종류}에 들어갈 말 · 정기/연합을 정하지 않은 공연'),F('hero.recent','작은 글자 · 지난 공연을 보여 줄 때','eb'),F('hero.org','작은 글자 · 공연이 없을 때','eb'),F('hero.name','큰 글자 · 공연이 없을 때 (있으면 날짜)','big'),F('hero.soon','설명 · 공연이 없을 때 (있으면 시간과 장소)'))),
+   F('hero.hint','','c')),
+  S('',W('공연 정보: 다가오는 공연이 있을 때'),L(A('다가오는 정기공연'),A('공연 이름')),R(L(F('f.date'),A('2026.09.19 (토)')),L(F('f.time'),A('오후 7시')),L(F('f.venue'),A('공연 장소'))),
+   W('공연 정보: 다가오는 공연이 없을 때'),F('none.eb','','eb'),F('none.h','','big'),F('none.b'),F('none.t')),
+  S('band',W('예매 띠'),R(L(F('bk.title','','big'),F('bk.sub')),L(F('bk.go','예매 링크가 있을 때','btn'),F('bk.wait','예매 링크가 없을 때','btn')))),
+  S('',W('다가오는 공연이 여러 개일 때 아래 목록'),F('more.with','','eb'),A('나머지 공연들')),
+  S('',P('소개 영상'),F('intro.cap','','c')),
+  S('dark',R(L(F('so.insta'),A('@no.raeol')),L(F('so.yt'),A('@noraeol'))),
+   R(L(F('ab.title','','eb'),F('ab.lead','','big'),F('ab.body','본문 · 줄을 바꾸면 문단이 나뉜다'),F('ab.note','덧붙임')),L(F('ab.tl','연혁 · 한 줄에 ‘시기 | 내용 | 덧붙임’. 줄을 더하거나 지울 수 있다'))))]],
+ ['신입생 모집',[
+  S('',W('모집 모드를 켰을 때 맨 위'),A('모집 제목 (신입생 모집 칸에서 입력)'),R(P('모집 포스터'),L(F('rc.eyebrow','작은 글자 · 모집 제목을 비우면 제목으로도 쓰인다','eb'),A('모집 기간 (신입생 모집 칸에서 입력)'),F('rc.find','큰 글자 · 모집 기간을 비웠을 때','big'),F('rc.org')))),
+  S('',R(L(F('rc.period'),A('3월 2일 ~ 3월 15일')),L())),
+  S('band',W('지원 띠'),R(L(F('ap.title','','big'),F('ap.sub')),L(F('ap.go','지원 링크가 있을 때','btn'),F('ap.wait','지원 링크가 없을 때','btn')))),
+  S('',F('more.rec','아래 공연 목록의 제목','eb'),A('다가오는 공연들'))]],
+ ['공연 아카이브',[
+  S('',F('ar.eb','','eb'),F('ar.h','','big'),F('ar.p')),
+  S('',R(L(F('ar.q'),F('ar.qp','검색 칸 안의 안내 글자','inp')),L(F('ar.who'),F('ar.whop','칸 안의 안내 글자','inp'))),R(F('ar.count','공연 개수 · 평소'),F('ar.found','공연 개수 · 검색했을 때'))),
+  S('',R(L(A('2026')),L(A('2025')),F('ar.noyear','연도를 모르는 공연 묶음')),
+   R(P('공연 카드',A('2026.09 ·'),F('k.regular'),A('공연 이름')),P('공연 카드',A('2026.05 ·'),F('k.joint'),A('공연 이름')),P('검색했을 때 카드에 붙는 말',A('노래 제목, 노래 제목'),F('ar.more'),F('ar.plays')))),
+  S('',W('검색 결과가 없을 때'),F('ar.miss.b'),F('ar.miss.t'),W('등록된 공연이 하나도 없을 때'),F('ar.none.b'),F('ar.none.t'))]],
+ ['공연 페이지',[
+  S('',F('ar.back','','fit'),R(P('포스터'),L(A('2026.09.19 (토) · 정기공연'),A('공연 이름'),A('시간 · 장소'),A('공연 소개 글')))),
+  S('',W('아래 소제목 셋은 첫 화면의 공연 정보에도 똑같이 쓰인다'),F('h.videos','','big'),F('v.open'),R(P('영상'),P('영상'),P('영상')),F('ar.mark','세션 이름으로 찾아 들어왔을 때 나오는 안내'),W('영상이 없을 때'),F('ar.nov.b'),F('ar.nov.t')),
+  S('',F('h.setlist','','big'),R(L(A('01  곡 제목')),F('sl.listen','영상 링크가 있을 때'),F('sl.search','링크가 없을 때'))),
+  S('',F('h.sessions','','big'),A('보컬 이름 · 기타 이름 · 드럼 이름'))]],
+ ['갤러리',[
+  S('',F('ga.eb','','eb'),F('ga.h','','big'),F('ga.p')),
+  S('',F('vl.h','','big'),F('vl.p'),R(P('영상',F('vl.item'),A('· 영상 제목')),P('영상'),P('영상')),W('얼로그가 없을 때'),F('vl.none.b'),F('vl.none.t')),
+  S('',F('ph.h','','big'),R(P('사진'),P('사진'),P('사진')),W('사진이 없을 때'),F('ph.none.b'),F('ph.none.t'))]]]}
+function txShow(i){document.querySelectorAll('#tx-box .m-tabs button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i?'true':'false'));document.querySelectorAll('#tx-box .m-scr').forEach((p,n)=>{p.hidden=n!==i})}
+function fillTx(){if(!txF.size){const F=txField,sc=txScreens();
+  $('tx-box').replaceChildren(
+   el('div',{class:'m-tabs',role:'group','aria-label':'고칠 화면 고르기'},sc.map((x,i)=>el('button',{class:'b ghost',type:'button',text:x[0],onclick:()=>txShow(i)}))),
+   el('div',{class:'mini'},
+    el('div',{class:'m-chrome'},el('span',{text:'브라우저 탭'}),F('site.title','','fit')),
+    el('div',{class:'m-top'},el('div',{},el('span',{class:'m-logo','aria-hidden':'true'},logoSvg()),F('brand','','fit big')),el('div',{},F('nav.archive','','fit'),F('nav.gallery','','fit'),F('nav.apply','모집 중에만','fit btn'),F('nav.book','예매 중에만','fit btn'),el('span',{text:'◐','aria-hidden':'true'}))),
+    sc.map(x=>el('div',{class:'m-scr'},x[1])),
+    el('div',{class:'m-totop'},F('totop','스크롤을 내리면 뜨는 버튼','fit')),
+    el('div',{class:'m-foot'},el('b',{text:'고려대학교 중앙노래패 노래얼'}),el('span',{text:'관리자'}),el('span',{text:'사이트 제작: 25기수 홍보부장 이승학'}),el('em',{text:'하단 세 줄은 고정이라 바꿀 수 없다'}))));
+  txShow(0)}
+ if(txDirty)return;txF.forEach((x,k)=>{const o=C.text&&C.text[k];x.f.value=(typeof o==='string'&&o.trim())?o:TXD[k];txMark(k);txFit(k)})}
+$('tx-find').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let first=null,n=0;txF.forEach(x=>{const hit=!!q&&(x.r[2]+'\n'+x.r[3]+'\n'+x.f.value).toLowerCase().includes(q);x.w.classList.toggle('hit',hit);if(hit){n++;if(!first)first=x.w}});
+ if(first){const scr=first.closest('.m-scr');if(scr)txShow([...document.querySelectorAll('#tx-box .m-scr')].indexOf(scr))}
+ $('tx-found').textContent=q?(n?'찾은 칸 '+n+'개에 굵은 테두리를 둘렀다. 다른 화면에도 있으면 화면 버튼을 눌러 본다.':'맞는 칸이 없다.'):''});
 $('tx-save').onclick=()=>{const o={};txF.forEach((x,k)=>{const v=x.f.value.replace(/\r/g,'').trim();if(v&&v!==TXD[k])o[k]=v.slice(0,3000)});C.text=o;txDirty=false;if(document.activeElement)document.activeElement.blur();save('문구를 저장했다')};
 $('tx-reset').onclick=e=>armDelete(e.currentTarget,()=>{C.text={};txDirty=false;save('모든 문구를 기본으로 되돌렸다')});
 
