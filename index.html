@@ -207,7 +207,7 @@ button,input,textarea{font:inherit;color:inherit}
 .perf h4{margin-top:26px}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px 16px;list-style:none;margin:14px 0 0;padding:0}
 .vid .thumb{display:block;position:relative;aspect-ratio:16/9;background:#1a1918;color:#fff;overflow:hidden}
-.vid .thumb img{width:100%;height:100%;object-fit:cover}
+.vid .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vid .thumb svg{position:absolute;inset:0;margin:auto;height:62%;width:auto;aspect-ratio:1;opacity:.3}
 .vid .thumb::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:30px;text-shadow:0 2px 14px #000}
 .vid iframe,.plist iframe{width:100%;aspect-ratio:16/9;border:0;display:block}.plist{max-width:640px;margin-bottom:6px}
 .vid .vt{font-size:15px;margin:6px 0 0;overflow-wrap:anywhere}
@@ -230,7 +230,7 @@ button,input,textarea{font:inherit;color:inherit}
 @media(max-width:480px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
 .gcard{display:block;text-decoration:none;min-width:0}
 .gcard .img{aspect-ratio:4/5;background:var(--paper2);position:relative;overflow:hidden;display:grid;place-items:center}
-.gcard .img .yr{font-family:var(--display);font-size:clamp(34px,5vw,46px);color:var(--muted);opacity:.55}
+.gcard .img svg{width:58%;height:auto;aspect-ratio:1;color:var(--muted);opacity:.6}
 .gcard .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
 .gcard:hover .img img,.gcard:focus-visible .img img{transform:scale(1.05)}
 .gcard .when{display:block;margin-top:10px;font-size:13px;color:var(--crimson-hi);font-variant-numeric:tabular-nums;letter-spacing:.05em}
@@ -534,9 +534,11 @@ function videosEl(p,ww){const out=[],vids=(p.videos||[]).filter(v=>url(v.u)),y=p
  if(url(p.playlist))out.push(el('ul',{class:'links'},el('li',{},el('a',{class:'pl',href:url(p.playlist),target:'_blank',rel:'noopener',text:T('v.open')}))));
  if(vids.length)out.push(el('ul',{class:'vids'},vids.map(v=>videoCard(v,T('h.videos'),y,playsIn(v,y,ww)))));
  return out.length?out:null}
+/* 유튜브는 없는 썸네일 주소에도 회색 바탕에 점 세 개가 찍힌 120×90 그림을 돌려준다. 그 그림이 오면 다음 크기를 시도하고, 끝까지 없으면 그림을 지워 뒤에 깔린 로고가 보이게 한다. */
+function ytImg(id,sizes){const im=el('img',{alt:'',loading:'lazy'});let i=0;const next=()=>{if(i<sizes.length)im.src='https://i.ytimg.com/vi/'+id+'/'+sizes[i++]+'.jpg';else im.remove()};im.onerror=next;im.onload=()=>{if(im.naturalWidth<=120)next()};next();return im}
 function videoCard(v,fallback,year,hit){const id=ytId(v.u),li=el('li',{class:hit?'vid hit':'vid'}),name=(year?songTitle(v.t):v.t)||fallback;
  const a=el('a',{class:'thumb',href:v.u,target:'_blank',rel:'noopener','aria-label':name+' 재생',onclick:e=>{if(mode!=='api'||!id)return;e.preventDefault();a.replaceWith(frame('https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1',name))}},
-  id?el('img',{src:'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',alt:'',loading:'lazy',onerror:e=>e.currentTarget.remove()}):null);
+  logoSvg(),id?ytImg(id,['hqdefault']):null);
  li.append(a,el('p',{class:'vt',text:name}));const sb=year?sessBlock(v,year):null;if(sb)li.append(sb);return li}
 function perfArticle(p,withBook,fallback){const src=imgSrc(p.poster),sl=setlistEl(p.setlist),ss=sessionsEl(p.sessions),vl=videosEl(p,''),bk=withBook&&(url(p.book)||url(fallback));
  return el('article',{class:src?'perf':'perf noposter'},
@@ -583,7 +585,7 @@ function renderHome(){
  const li=url(C.links.insta)||DEF.links.insta,ly=url(C.links.youtube)||DEF.links.youtube;$('so-insta').href=li;$('so-yt').href=ly;$('so-insta-h').textContent=handle(li);$('so-yt-h').textContent=handle(ly);
  if(iv&&intro.dataset.v!==iv+mode){intro.dataset.v=iv+mode;const href='https://www.youtube.com/watch?v='+iv;
   const a=el('a',{href,target:'_blank',rel:'noopener','aria-label':'노래얼 소개 영상 재생',onclick:e=>{if(mode!=='api')return;e.preventDefault();a.replaceWith(frame('https://www.youtube-nocookie.com/embed/'+iv+'?autoplay=1','노래얼 소개 영상'))}},
-   el('img',{src:'https://i.ytimg.com/vi/'+iv+'/maxresdefault.jpg',alt:'',loading:'lazy',onerror:e=>{const im=e.currentTarget;if(im.dataset.f)im.remove();else{im.dataset.f=1;im.src='https://i.ytimg.com/vi/'+iv+'/hqdefault.jpg'}}}));
+   ytImg(iv,['maxresdefault','hqdefault']));
   $('intro-screen').replaceChildren(a)}
 }
 
@@ -592,8 +594,8 @@ let q='',who='',showId='',galleryY=0;
 const perfSongs=p=>[...new Set((p.videos||[]).map(v=>songTitle(v.t)).concat((p.setlist||[]).filter(s=>s.h==null).map(s=>(songTitle(s.t)+' '+(s.a||'')).trim())))];
 function galleryCard(p,why){const src=imgSrc(p.poster),id=ytId(((p.videos||[])[0]||{}).u),y=perfYear(p);
  return el('a',{class:'gcard',href:'#show-'+p.id,onclick:()=>{galleryY=scrollY}},
-  el('span',{class:'img'},el('span',{class:'yr',text:y||''}),
-   src?el('img',{src,alt:'',loading:'lazy'}):id?el('img',{src:'https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg',alt:'',loading:'lazy',onerror:e=>{const im=e.currentTarget;if(im.dataset.f)im.remove();else{im.dataset.f=1;im.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'}}}):null),
+  el('span',{class:'img'},logoSvg(),
+   src?el('img',{src,alt:'',loading:'lazy'}):id?ytImg(id,['maxresdefault','hqdefault']):null),
   el('span',{class:'when',text:[fmtMonth(p.date),kindLabel(p)].filter(Boolean).join(' · ')}),el('b',{text:p.title}),why?el('small',{text:why}):null)}
 function renderArchive(){const all=sorted().filter(p=>!isUp(p)),box=$('archive-list'),qq=q.trim().toLowerCase(),ww=who.trim().toLowerCase();
  const labels=[];people.forEach((st,name)=>{if(st.length<2)labels.push(name);else st.forEach(s=>labels.push(String(s).slice(2)+' '+name))});
