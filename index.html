@@ -314,7 +314,18 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <style>
 .adm{padding:48px 0 72px}.adm h1{font-size:34px;margin-bottom:6px}
 .adm .card{border:1px solid var(--line);background:var(--card);padding:22px;margin-top:20px}
-.adm .card h2{font-size:22px;margin-bottom:4px}.adm .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.adm .card h2{font-size:22px;margin-bottom:4px}
+.adm-grid{display:grid;grid-template-columns:188px minmax(0,1fr);gap:26px;align-items:start}
+.adm-toc{position:sticky;top:calc(var(--hh) + 16px);margin-top:20px;font-size:15px;max-height:calc(100vh - var(--hh) - 32px);overflow:auto}
+.adm-toc>b{display:block;font-size:13px;letter-spacing:.14em;color:var(--muted);font-weight:500;margin-bottom:8px}
+.adm-toc ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}.adm-toc a{display:flex;align-items:center;padding:6px 12px;min-height:40px;text-decoration:none;color:var(--ink)}.adm-toc a:hover,.adm-toc a:focus-visible{background:var(--paper2)}
+.tocb{display:flex;flex-direction:column;gap:6px;margin-top:14px}.tocb .b{min-height:38px;padding:6px 10px;font-size:14px}
+.adm .card{scroll-margin-top:calc(var(--hh) + 14px)}.adm .card.shut{padding-top:10px;padding-bottom:10px}.adm .card.shut h2{margin-bottom:0}
+.chead{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:44px}
+.chead::after{content:"접기";font-family:var(--body);font-size:13px;color:var(--muted);flex:none}.card.shut .chead::after{content:"펼치기"}.chead:focus-visible{outline:3px solid var(--crimson-hi);outline-offset:4px}
+@media(max-width:900px){.adm-grid{grid-template-columns:minmax(0,1fr);gap:0}.adm-toc{top:var(--hh);z-index:5;background:var(--paper);margin:14px 0 0;padding:8px 0;border-bottom:1px solid var(--line);max-height:none;overflow:visible}.adm-toc>b{display:none}
+.adm-toc ul{display:flex;gap:6px;overflow-x:auto;border-left:0;padding-bottom:4px}.adm-toc li{flex:none}.adm-toc a{border:1px solid var(--line);white-space:nowrap;font-size:14px}
+.tocb{flex-direction:row;margin-top:6px}.tocb .b{min-height:34px;font-size:13px}.adm .card{scroll-margin-top:calc(var(--hh) + 118px)}}.adm .hint{color:var(--muted);font-size:14px;margin:0 0 14px}
 .adm label{display:block;font-size:14px;font-weight:500;margin:12px 0 4px}
 .adm input[type=text],.adm input[type=url],.adm input[type=password],.adm input[type=date],.adm textarea{width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--paper);border-radius:0;min-height:44px}
 .adm select{width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--paper);border-radius:0;min-height:44px;font:inherit;color:inherit}
@@ -951,6 +962,15 @@ $('login-form').addEventListener('submit',async e=>{e.preventDefault();let ok=fa
  else{token='preview';ok=true}
  $('lg-err').hidden=ok;if(ok){authed=true;try{sessionStorage.setItem('noraeol-token',token)}catch(e){}$('lg-pw').value='';renderAdmin()}});
 $('logout').onclick=logout;
+/* 관리자 칸: 제목을 누르면 접히고 펼쳐진다(접은 상태는 이 기기에 기억). 옆 목차를 누르면 그 칸을 펼치고 그리로 간다. */
+(()=>{const panel=$('adm-panel'),cards=[...panel.querySelectorAll(':scope>section.card')],main=el('div',{class:'adm-main'}),KC='noraeol-adm-closed';let closed=[];try{closed=JSON.parse(localStorage.getItem(KC)||'[]')}catch(e){}
+ const set=(c,open,keep)=>{c.classList.toggle('shut',!open);c._b.setAttribute('aria-expanded',open?'true':'false');c._body.hidden=!open;if(!keep){try{localStorage.setItem(KC,JSON.stringify(cards.filter(x=>x.classList.contains('shut')).map(x=>x.dataset.name)))}catch(e){}}};
+ const ul=el('ul',{});
+ cards.forEach((c,i)=>{const h=c.querySelector('h2'),name=h.textContent.trim(),body=el('div',{class:'cbody',id:'adm-b'+i});c.id='adm-s'+i;c.dataset.name=name;while(h.nextSibling)body.append(h.nextSibling);c.append(body);
+  const b=el('button',{type:'button',class:'chead','aria-controls':'adm-b'+i},name);h.textContent='';h.append(b);c._b=b;c._body=body;b.onclick=()=>set(c,c.classList.contains('shut'));set(c,!closed.includes(name),true);
+  ul.append(el('li',{},el('a',{href:'#adm-s'+i,text:name,onclick:e=>{e.preventDefault();set(c,true);c.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});b.focus({preventScroll:true})}})))});
+ const toc=el('nav',{class:'adm-toc','aria-label':'관리자 칸 바로가기'},el('b',{text:'바로가기'}),ul,el('div',{class:'tocb'},el('button',{class:'b ghost',type:'button',text:'모두 접기',onclick:()=>cards.forEach(c=>set(c,false))}),el('button',{class:'b ghost',type:'button',text:'모두 펼치기',onclick:()=>cards.forEach(c=>set(c,true))})));
+ const grid=el('div',{class:'adm-grid'});cards[0].before(grid);cards.forEach(c=>main.append(c));grid.append(toc,main)})();
 /* 사이트 문구 편집: 칸을 한 번만 만들고, 고치는 중에는 값을 덮어쓰지 않는다 */
 let txDirty=false;const txF=new Map();
 function txMark(k){const x=txF.get(k),v=x.f.value.replace(/\r/g,'').trim();x.w.classList.toggle('changed',!!v&&v!==TXD[k])}
