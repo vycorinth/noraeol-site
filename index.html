@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Brush+Script&family=Song+Myung&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Brush+Script&family=Song+Myung&display=swap" rel="stylesheet">
 <style>
 /* 먹과 종이: 종이 바탕에 먹색 로고와 글씨(어두운 화면에서는 뒤집힘). 오선(五線)을 구분선과 셋리스트의 뼈대로 쓴다. 강조색은 크림슨 하나. */
 :root{--ink:#121110;--paper:#eeedea;--paper2:#e2e1dc;--card:#f6f5f2;--line:#c6c4bd;--muted:#66635d;--crimson:#8b0029;--crimson-hi:#8b0029;
@@ -79,6 +79,39 @@ button,input,textarea{font:inherit;color:inherit}
 .stage-link{position:absolute;inset:0;z-index:2;cursor:pointer}.stage-link:focus-visible{outline:3px solid var(--crimson-hi);outline-offset:6px}
 .stage::after{content:"";position:absolute;inset:-10px;border:1px solid var(--crimson-hi);opacity:calc((var(--p) - .85)*6.6);pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translateY(46px)}}
+/* 다가오는 공연: 계절 장면과 여는 연출 */
+.h-bg,#fx,#h-fuse{position:absolute;inset:0;pointer-events:none}.h-bg{opacity:0;transition:opacity .8s}.hero.lit .h-bg{opacity:1}#fx{width:100%;height:100%;z-index:1}#h-fuse{z-index:3}
+.hero:not([data-season]) .h-bg,.hero:not([data-season]) #fx,.hero:not([data-season]) #h-fuse{display:none}
+.hero[data-season]{--paper2:#0b0a0a;--ink:#f1efe9;--muted:#b9b4aa;--line:#3b3936;--card:#1d1c1a;--crimson-hi:#e8708d;background:#0b0a0a;color:var(--ink)}
+.hero[data-season] .h-title,.hero[data-season] .stage,.hero[data-season] .h-meta{position:relative;z-index:2}.hero[data-season] .h-hint{z-index:2}
+.hero[data-season] .h-title,.hero[data-season] .h-meta,.hero[data-season] .h-hint{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.hero.lit[data-season^=winter]{--ink:#f2f6fc;--muted:#c3d0e6;--crimson-hi:#a8d8ff;--line:#40557c;--card:#14264a}
+.hero[data-season^=winter] .h-bg{background:linear-gradient(#060e26,#11224a 45%,#2a4069 80%,#4b628b)}
+.hero.lit[data-season=spring-off]{--ink:#14331a;--muted:#356334;--crimson-hi:#c2255c;--line:#9ccb86;--card:#f6fbec}
+.hero[data-season=spring-off] .h-bg{background:linear-gradient(#fffbe6,#eef8d2 48%,#c9e9a8)}
+.hero.lit[data-season=spring-off] .h-title,.hero.lit[data-season=spring-off] .h-meta,.hero.lit[data-season=spring-off] .h-hint,.hero.lit[data-season=spring-off] #h-season{text-shadow:0 1px 10px rgba(255,255,255,.7)}
+.hero.lit[data-season=summer-reg]{--ink:#fffdf0;--muted:#fff3cc;--crimson-hi:#fff27a;--line:rgba(255,255,255,.55);--card:#ffb347}
+.hero[data-season=summer-reg] .h-bg{background:linear-gradient(#d92c0b,#f85a14 28%,#ff8f24 50%,#ffc95a 66%,#0b8dbd 66%)}
+.hero.lit[data-season=summer-reg] .h-title,.hero.lit[data-season=summer-reg] .h-meta,.hero.lit[data-season=summer-reg] .h-hint{text-shadow:0 1px 14px rgba(110,30,0,.6)}
+.hero.lit[data-season=fall-off]{--ink:#fff3df;--muted:#f2d2a3;--crimson-hi:#ffc247;--line:#8a4a22;--card:#3a1a0c}
+.hero[data-season=fall-off] .h-bg{background:linear-gradient(#1c0b05,#58200c 40%,#b04f18 76%,#e09638)}
+.hero.lit[data-season=joint]{--ink:#f4f1ea;--muted:#c2bcb1;--crimson-hi:#ff5c88;--line:#4a2a33;--card:#1d1215}
+.hero[data-season=joint] .h-bg{background:radial-gradient(circle at 50% 50%,#4d0b24,#18080e 55%,#060505)}
+#h-season{position:absolute;z-index:4;left:24px;top:22px;margin:0;font-family:'Anton','Impact','Haettenschweiler','IBM Plex Sans KR',sans-serif;font-weight:400;font-size:48px;line-height:1;letter-spacing:.012em;text-transform:uppercase;color:var(--ink);transform-origin:0 0;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-start;gap:.05em;text-shadow:0 2px 20px rgba(0,0,0,.35);pointer-events:none}
+#h-season[hidden]{display:none}#h-season .l1,#h-season .l2{display:block;min-height:1em}#h-season .l2{color:var(--crimson-hi)}#h-season .l2:empty{display:none}.hero[data-season=joint] #h-season .l2{white-space:normal;word-break:keep-all;line-height:1.06}
+#h-season span.roll{opacity:.7}#h-season .kr,.mz .kr{font-family:var(--body);font-weight:600;font-size:.8em;letter-spacing:-.01em}.mz{position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font-family:'Anton','Impact','Haettenschweiler','IBM Plex Sans KR',sans-serif;font-size:48px;letter-spacing:.012em;text-transform:uppercase;pointer-events:none}
+.hero.opening #h-season{will-change:transform}.hero.opening #h-season:not(.in){opacity:0}
+#h-season.in .l1,#h-season.in .l2{animation:sin .6s cubic-bezier(.2,.8,.2,1) both}#h-season.in .l2{animation-delay:.13s}@keyframes sin{from{opacity:0;transform:translateY(.6em)}}
+.h-bands{display:flex;flex-wrap:wrap;gap:.16em;margin-top:.24em;align-items:center}.h-bands:empty{display:none}
+.chip{width:.96em;height:.96em;flex:none;border-radius:50%;background:#fff;color:#121110;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.3),0 6px 26px rgba(255,60,110,.5);font-style:normal;text-shadow:none}
+.chip img{width:100%;height:100%;object-fit:contain;padding:9%}.chip svg{width:84%;height:84%}.chip b{font-family:var(--body);font-weight:600;font-size:.2em;line-height:1.08;letter-spacing:0;text-align:center;padding:0 .3em;white-space:normal;word-break:keep-all;text-transform:none}
+#h-fuse .chip{position:absolute;left:0;top:0;width:var(--cs);height:var(--cs);font-size:var(--cs);will-change:transform}
+.hero.opening:not(.lit) .h-bands{visibility:hidden}.hero.lit .h-bands .chip{animation:pop .55s cubic-bezier(.2,1.7,.4,1) calc(.25s + var(--k)*80ms) backwards}@keyframes pop{from{transform:scale(0) rotate(-140deg);opacity:0}}
+.hero.opening .h-title,.hero.opening .h-meta,.hero.opening .h-hint,.hero.opening .pvid{opacity:0}.hero.opening .strip{animation:none;opacity:0}.hero.opening .stage::after{opacity:0}
+.hero.opened .h-title,.hero.opened .h-meta,.hero.opened .h-hint{animation:hin .8s .25s backwards}@keyframes hin{from{opacity:0;transform:translateY(18px)}}
+.pvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card);box-shadow:0 0 0 1px var(--line)}.stage.hasv .strip{display:none}.hero.opened .pvid{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+#demo-bar{position:fixed;left:16px;bottom:16px;z-index:60;background:#121110;color:#f1efe9;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;max-width:calc(100vw - 32px);box-shadow:0 6px 24px rgba(0,0,0,.35)}#demo-bar[hidden]{display:none}#demo-bar .b{border-color:#f1efe9;background:transparent;color:#f1efe9;min-height:38px;padding:6px 12px}
+@media(max-width:760px){#h-season{left:16px;top:12px}.hero[data-season] .hero-in{padding-top:108px}.hero[data-season] .stage{width:min(62vw,calc(44svh * var(--ar)))}}
 .h-title{word-break:keep-all;justify-self:end;writing-mode:vertical-rl;font-family:var(--brush);font-size:clamp(44px,6.4vw,84px);line-height:1.05;max-height:74svh;opacity:calc(.25 + .75*var(--p))}
 .h-meta{align-self:end;padding-bottom:6svh;display:flex;flex-direction:column;gap:6px;opacity:calc((var(--p) - .5)*2)}
 .h-meta .eyebrow{color:var(--crimson-hi)}.h-meta strong{font-family:var(--display);font-weight:400;font-size:clamp(18px,2vw,24px)}.h-meta span{color:var(--muted);font-size:15px}
@@ -89,6 +122,8 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <section class="hero first" id="hero" aria-label="대표 공연">
 <div class="hero-in">
+<div class="h-bg" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas><div id="h-fuse" aria-hidden="true"></div>
+<p id="h-season" hidden><span class="l1" aria-hidden="true"></span><span class="l2" aria-hidden="true"></span><span class="h-bands" aria-hidden="true"></span></p>
 <h1 class="h-title" id="h-title">다음 무대를 준비하고 있다</h1>
 <div class="stage" id="stage">
 <div class="strip" style="--i:0;--o:-15%"><div class="strip-in"><div class="face"></div></div></div>
@@ -315,6 +350,7 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 .adm ul.items li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .adm ul.items .nm{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.adm ul.items small{color:var(--muted);display:block}
 .pill{font-size:12px;background:var(--crimson);color:#fff;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.bandrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.adm .bandrow input[type=text]{flex:1 1 160px;width:auto}.bandrow input[type=file]{flex:1 1 200px;min-width:0}.bandrow img,.bandrow .nologo{width:44px;height:44px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}.bandrow .nologo{display:grid;place-items:center;font-size:10px;color:#66635d;text-align:center;line-height:1.1}
 .adm .chk{display:flex;align-items:center;gap:8px;margin-top:14px}.adm .chk input{width:20px;height:20px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
 .thumbs div{position:relative}.thumbs img{aspect-ratio:1;object-fit:cover;width:100%}.thumbs .b{width:100%;margin-top:4px;padding:6px;min-height:36px;font-size:13px}
@@ -353,10 +389,13 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <ul class="items" id="yt-list" hidden></ul>
 <form id="pf-form" hidden style="margin-top:18px;border-top:1px solid var(--ink);padding-top:6px">
 <div class="two"><div><label for="f-title">공연명</label><input type="text" id="f-title" required></div><div><label for="f-venue">장소</label><input type="text" id="f-venue"></div>
-<div><label for="f-kind">공연 종류</label><select id="f-kind"><option value="regular">정기공연</option><option value="joint">연합공연</option></select></div><div><label for="f-book">이 공연 전용 예매 링크 (선택)</label><input type="url" id="f-book" placeholder="비우면 위의 예매 링크를 쓴다"></div>
+<div><label for="f-kind">공연 종류</label><select id="f-kind"><option value="">자동 (공연명과 날짜로 판단)</option><option value="winter-off">겨울 비정기공연</option><option value="spring-off">봄 비정기공연</option><option value="summer-reg">여름 정기공연</option><option value="fall-off">가을 비정기공연</option><option value="winter-reg">겨울 정기공연</option><option value="joint">연합공연</option><option value="regular">정기공연 (계절은 자동)</option></select></div><div><label for="f-book">이 공연 전용 예매 링크 (선택)</label><input type="url" id="f-book" placeholder="비우면 위의 예매 링크를 쓴다"></div>
 <div><label for="f-date">날짜</label><input type="date" id="f-date"></div><div><label for="f-time">시간 (예: 오후 7시, 입장 6시 30분)</label><input type="text" id="f-time"></div></div>
 <label for="f-desc">소개글</label><textarea id="f-desc" style="min-height:80px"></textarea>
 <label for="f-poster">포스터 이미지</label><input type="file" id="f-poster" accept="image/*"><p class="hint" id="f-poster-now" style="margin:4px 0 0"></p>
+<label for="f-pv">포스터 영상 (선택) — 움직이는 포스터. 다가오는 공연일 때 첫 화면에서 스크롤에 맞춰 재생된다</label><input type="file" id="f-pv" accept="video/mp4,video/webm"><p class="hint" id="f-pv-now" style="margin:4px 0 0"></p>
+<label class="chk" id="f-pv-delw" hidden><input type="checkbox" id="f-pv-del"> 등록된 포스터 영상 빼기</label>
+<label>연합공연 참가 밴드 — 연합공연일 때만 쓰인다. 노래얼은 자동으로 들어가므로 함께하는 밴드만 넣는다</label><div id="f-bands"></div><button class="b ghost" type="button" id="f-band-add" style="margin-top:8px">밴드 추가</button>
 <label for="f-setlist">셋리스트 — 한 줄에 한 곡: 곡명 | 가수 | 유튜브 링크</label>
 <textarea id="f-setlist" placeholder="# 1부&#10;곡명 | 가수 | https://youtu.be/...&#10;곡명 | 가수"></textarea>
 <p class="hint" style="margin:4px 0 0">링크를 비우면 유튜브 검색으로 연결된다. ‘# 1부’처럼 #으로 시작하는 줄은 구분 제목이 된다.</p>
@@ -389,6 +428,10 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <label for="tx-find">문구 찾기</label><input type="text" id="tx-find" placeholder="화면에서 본 글자를 넣으면 그 칸을 찾아 준다" autocomplete="off"><p class="hint" id="tx-found" role="status" style="margin:6px 0 0"></p>
 <div id="tx-box"></div>
 <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="b" id="tx-save" type="button">문구 저장</button><button class="b ghost" id="tx-reset" type="button">모두 기본 문구로</button></div></section>
+
+<section class="card"><h2>테스트</h2><p class="hint">다가오는 공연이 있을 때의 첫 화면을 공연 종류별로 미리 본다. 예시 공연은 저장되지 않고 지금 이 브라우저에서만 보이므로 방문자에게는 영향이 없다. 미리보기 화면 왼쪽 아래의 ‘끝내기’를 누르면 여기로 돌아온다.</p>
+<label>예시 공연으로 보기</label><div id="ts-list" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<div class="row" style="margin-top:6px"><div><label for="ts-perf">등록된 공연으로 보기 — 그 공연의 포스터·영상·밴드가 그대로 나온다</label><select id="ts-perf"></select></div><button class="b" id="ts-go" type="button">이 공연으로 미리보기</button></div></section>
 
 <section class="card"><h2>신입생 모집 모드</h2><p class="hint">켜면 첫 화면 맨 위가 공연 대신 신입생 모집 안내로 바뀌고, 상단에 ‘지원’ 버튼이 생긴다. 다가오는 공연은 그 아래에 나온다. 끄면 원래대로 돌아가고, 적어 둔 내용은 다음 해에 다시 쓸 수 있게 남는다.</p>
 <div class="state" id="rc-state" style="margin:0 0 4px"></div>
@@ -424,6 +467,7 @@ footer a.adm-link{color:var(--muted);font-size:13px}
 .totop:hover{background:var(--ink);color:var(--paper)}.totop.off{opacity:0;transform:translateY(10px);pointer-events:none}
 </style>
 <button class="totop off" id="totop" type="button" aria-label="맨 위로 올라가기" data-t="totop">↑ 맨 위로</button>
+<div id="demo-bar" hidden><span id="demo-name"></span><button class="b" id="demo-again" type="button">다시 재생</button><button class="b" id="demo-end" type="button">끝내기</button></div>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -449,7 +493,7 @@ const ytId=u=>{const m=/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w
 const ytList=u=>{const m=/[?&]list=([\w-]+)/.exec(u||'');return m?m[1]:''};
 const logoSvg=()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#logo');s.setAttribute('aria-hidden','true');s.append(u);return s};
 /* ── 문구: 화면에 나오는 글자의 기본값. 관리자 모드에서 바꾼 것만 C.text에 들어간다. '-' 하나만 넣으면 그 글자를 비운다 ── */
-const TX=[["상단 메뉴·하단","site.title","브라우저 탭 제목","고려대학교 중앙노래패 노래얼"],["상단 메뉴·하단","brand","왼쪽 위 이름","노래얼"],["상단 메뉴·하단","nav.archive","메뉴: 공연 아카이브","공연 아카이브"],["상단 메뉴·하단","nav.gallery","메뉴: 갤러리","갤러리"],["상단 메뉴·하단","nav.apply","메뉴: 지원 버튼","지원"],["상단 메뉴·하단","nav.book","메뉴: 예매 버튼","예매"],["상단 메뉴·하단","totop","맨 위로 버튼","↑ 맨 위로"],["첫 화면","hero.none","큰 제목 (등록된 공연이 하나도 없을 때)","다음 무대를 준비하고 있다"],["첫 화면","hero.org","포스터 옆 작은 글자 (공연이 없을 때)","고려대학교 중앙노래패"],["첫 화면","hero.name","포스터 옆 큰 글자 (공연이 없을 때)","노래얼"],["첫 화면","hero.soon","포스터 옆 설명 (공연이 없을 때)","다가오는 공연 소식은 곧 올라온다"],["첫 화면","hero.up","포스터 옆 작은 글자 (다가오는 공연). {종류}에 정기공연/연합공연이 들어간다","다가오는 {종류}"],["첫 화면","hero.recent","포스터 옆 작은 글자 (지난 공연을 보여 줄 때)","가장 최근 공연"],["첫 화면","hero.hint","포스터 아래 안내","아래로 내리면 포스터가 맞춰진다 ↓"],["첫 화면","ph.wait","포스터 자리 글자 (포스터가 없는 공연)","포스터 준비 중"],["첫 화면","ph.soon","포스터 자리 글자 (공연이 없을 때)","포스터 공개 예정"],["첫 화면","none.eb","공연 정보 칸 작은 글자 (다가오는 공연이 없을 때)","다가오는 공연"],["첫 화면","none.h","공연 정보 칸 제목 (다가오는 공연이 없을 때)","공연 소식을 준비하고 있다"],["첫 화면","none.b","공연 정보 칸 굵은 안내","아직 공개된 다음 공연이 없다"],["첫 화면","none.t","공연 정보 칸 안내 글. {아카이브}와 {인스타그램} 자리에 링크가 들어간다","일정이 정해지면 이 자리에 일시와 장소, 셋리스트, 세션이 올라온다. 그동안의 무대는 {아카이브}에서, 새 소식은 {인스타그램}에서 볼 수 있다.",3],["첫 화면","more.with","아래 목록 제목 (공연이 여러 개일 때)","함께 다가오는 공연"],["첫 화면","intro.cap","소개 영상 아래 글자","소개 영상"],["첫 화면","so.insta","인스타그램 버튼","인스타그램"],["첫 화면","so.yt","유튜브 버튼","유튜브"],["첫 화면: 신입생 모집 모드","rc.eyebrow","작은 글자, 그리고 제목을 비웠을 때의 제목","신입생 모집"],["첫 화면: 신입생 모집 모드","rc.find","포스터 옆 큰 글자 (모집 기간을 비웠을 때)","노래얼과 함께할 사람을 찾는다"],["첫 화면: 신입생 모집 모드","rc.org","포스터 옆 설명","고려대학교 중앙노래패 노래얼"],["첫 화면: 신입생 모집 모드","rc.period","모집 기간 이름표","모집 기간"],["첫 화면: 신입생 모집 모드","more.rec","아래 공연 목록 제목","다가오는 공연"],["예매·지원 띠","bk.title","띠 제목 (공연). {공연명}에 공연 이름이 들어간다","{공연명} 예매"],["예매·지원 띠","bk.sub","띠 설명 (공연)","예매는 구글 폼에서 진행된다"],["예매·지원 띠","bk.go","예매 버튼","예매하러 가기 →"],["예매·지원 띠","bk.wait","예매 버튼 (링크가 없을 때)","예매 준비 중"],["예매·지원 띠","ap.title","띠 제목 (신입생 모집)","신입생 지원"],["예매·지원 띠","ap.sub","띠 설명 (신입생 모집)","지원서는 구글 폼에서 작성한다"],["예매·지원 띠","ap.go","지원 버튼","지원하러 가기 →"],["예매·지원 띠","ap.wait","지원 버튼 (링크가 없을 때)","지원 준비 중"],["노래얼 소개","ab.title","작은 제목","노래얼 소개"],["노래얼 소개","ab.lead","첫 문단 (큰 글씨)","노래얼은 1979년 11월에 시작한 고려대학교 중앙노래패다. 고려대학교의 노래 동아리 가운데 가장 오래 이어져 왔다.",3],["노래얼 소개","ab.body","본문. 줄을 바꾸면 문단이 나뉜다","통기타 하나로 민중가요를 부르던 노래패는 일렉트릭 기타와 신디사이저, 드럼을 들이며 소리를 넓혔고, 지금은 다양한 장르의 대중음악을 연주하는 록밴드로 무대에 선다. 부르는 노래는 달라졌지만, 민중가요를 부르던 선배 세대와의 교류는 지금도 활발하다.",6],["노래얼 소개","ab.note","덧붙임 (작은 글씨)","국립중앙도서관에는 대학 노래패가 펴낸 노래집 가운데 유일하게 『노래얼 4집』이 소장되어 있다.",2],["노래얼 소개","ab.tl","연혁. 한 줄에 하나씩 ‘시기 | 내용 | 덧붙임’ 순서로 쓴다(덧붙임은 없어도 된다). 줄을 더하거나 지울 수 있다","1979. 11. | ‘석화회(石花會)’라는 이름으로 창립\n1981 | 민중가요를 부르는 동아리로 정체성을 세움\n1984 | 지금의 이름 ‘노래얼’로 바꿈\n1980년대 후반 | 일렉트릭 기타, 신디사이저, 드럼을 도입 | 슬라이드 환등기를 쓰고 공연 전체를 하나의 이야기로 엮었다. 대학 노래패 가운데 첫 시도였다.\n지금 | 다양한 장르의 대중음악을 연주하는 록밴드",8],["공연 정보(공통)","k.regular","공연 종류: 정기공연","정기공연"],["공연 정보(공통)","k.joint","공연 종류: 연합공연","연합공연"],["공연 정보(공통)","w.show","공연 종류를 정하지 않았을 때 부르는 말","공연"],["공연 정보(공통)","f.date","이름표: 일시","일시"],["공연 정보(공통)","f.time","이름표: 시간","시간"],["공연 정보(공통)","f.venue","이름표: 장소","장소"],["공연 정보(공통)","h.videos","소제목: 공연 영상","공연 영상"],["공연 정보(공통)","h.setlist","소제목: 셋리스트","셋리스트"],["공연 정보(공통)","h.sessions","소제목: 세션","세션"],["공연 정보(공통)","sl.listen","셋리스트 오른쪽 글자 (영상 링크가 있을 때)","듣기 ↗"],["공연 정보(공통)","sl.search","셋리스트 오른쪽 글자 (링크가 없을 때)","검색 ↗"],["공연 정보(공통)","v.open","플레이리스트 링크","▶ 유튜브에서 플레이리스트 열기"],["공연 아카이브","ar.eb","작은 영문 제목","ARCHIVE"],["공연 아카이브","ar.h","제목","공연 아카이브"],["공연 아카이브","ar.p","설명","지금까지 노래얼이 올린 무대. 공연을 누르면 영상과 세션을 볼 수 있다.",2],["공연 아카이브","ar.q","검색 칸 이름표","공연·노래 검색"],["공연 아카이브","ar.qp","검색 칸 안내 글자","공연 이름이나 노래 제목"],["공연 아카이브","ar.who","세션 칸 이름표","세션 이름으로 찾기"],["공연 아카이브","ar.whop","세션 칸 안내 글자","이름"],["공연 아카이브","ar.count","공연 개수. {수}에 숫자가 들어간다","공연 {수}개"],["공연 아카이브","ar.found","찾은 개수. {수}와 {전체}에 숫자가 들어간다","찾은 공연 {수}개 (전체 {전체}개)"],["공연 아카이브","ar.more","노래로 찾았을 때 ‘외 몇 곡’","외 {수}곡"],["공연 아카이브","ar.plays","세션으로 찾았을 때 참여 곡 수","{수}곡 참여"],["공연 아카이브","ar.noyear","연도를 알 수 없는 공연 묶음","연도 미정"],["공연 아카이브","ar.none.b","공연이 하나도 없을 때 굵은 안내","아직 등록된 공연이 없다"],["공연 아카이브","ar.none.t","공연이 하나도 없을 때 안내 글","관리자 모드에서 유튜브 플레이리스트를 불러오거나 공연을 직접 추가하면 이 자리에 쌓인다.",2],["공연 아카이브","ar.miss.b","검색 결과가 없을 때 굵은 안내","조건에 맞는 공연이 없다"],["공연 아카이브","ar.miss.t","검색 결과가 없을 때 안내 글","검색어를 줄이거나 다른 이름으로 찾아 본다."],["공연 아카이브","ar.back","공연 페이지: 돌아가기","← 공연 아카이브"],["공연 아카이브","ar.mark","공연 페이지: 세션 표시 안내. {이름}에 찾은 이름이 들어간다","‘{이름}’이(가) 참여한 곡에 ● 표시가 붙는다."],["공연 아카이브","ar.nov.b","공연 페이지: 영상이 없을 때 굵은 안내","등록된 영상이 없다"],["공연 아카이브","ar.nov.t","공연 페이지: 영상이 없을 때 안내 글","관리자 모드에서 영상을 추가할 수 있다."],["갤러리","ga.eb","작은 영문 제목","GALLERY"],["갤러리","ga.h","제목","갤러리"],["갤러리","ga.p","설명","연습실과 무대, 그 사이의 시간들. 얼로그와 활동 사진을 모아 둔다.",2],["갤러리","vl.h","얼로그 제목","얼로그"],["갤러리","vl.p","얼로그 설명","노래얼의 일상을 담은 브이로그."],["갤러리","vl.item","영상 이름 앞머리. {번호}에 순번이 들어간다","얼로그 {번호}"],["갤러리","vl.none.b","얼로그가 없을 때 굵은 안내","아직 올라온 얼로그가 없다"],["갤러리","vl.none.t","얼로그가 없을 때 안내 글","관리자 모드에서 유튜브 주소를 넣으면 이 자리에 모인다."],["갤러리","ph.h","활동 사진 제목","활동 사진"],["갤러리","ph.none.b","사진이 없을 때 굵은 안내","아직 올라온 사진이 없다"],["갤러리","ph.none.t","사진이 없을 때 안내 글","관리자 모드에서 활동 사진을 올리면 이 자리에 모인다."]];
+const TX=[["상단 메뉴·하단","site.title","브라우저 탭 제목","고려대학교 중앙노래패 노래얼"],["상단 메뉴·하단","brand","왼쪽 위 이름","노래얼"],["상단 메뉴·하단","nav.archive","메뉴: 공연 아카이브","공연 아카이브"],["상단 메뉴·하단","nav.gallery","메뉴: 갤러리","갤러리"],["상단 메뉴·하단","nav.apply","메뉴: 지원 버튼","지원"],["상단 메뉴·하단","nav.book","메뉴: 예매 버튼","예매"],["상단 메뉴·하단","totop","맨 위로 버튼","↑ 맨 위로"],["첫 화면","hero.none","큰 제목 (등록된 공연이 하나도 없을 때)","다음 무대를 준비하고 있다"],["첫 화면","hero.org","포스터 옆 작은 글자 (공연이 없을 때)","고려대학교 중앙노래패"],["첫 화면","hero.name","포스터 옆 큰 글자 (공연이 없을 때)","노래얼"],["첫 화면","hero.soon","포스터 옆 설명 (공연이 없을 때)","다가오는 공연 소식은 곧 올라온다"],["첫 화면","hero.up","포스터 옆 작은 글자 (다가오는 공연). {종류}에 정기공연/연합공연이 들어간다","다가오는 {종류}"],["첫 화면","hero.recent","포스터 옆 작은 글자 (지난 공연을 보여 줄 때)","가장 최근 공연"],["첫 화면","hero.hint","포스터 아래 안내","아래로 내리면 포스터가 맞춰진다 ↓"],["첫 화면","ph.wait","포스터 자리 글자 (포스터가 없는 공연)","포스터 준비 중"],["첫 화면","ph.soon","포스터 자리 글자 (공연이 없을 때)","포스터 공개 예정"],["첫 화면","none.eb","공연 정보 칸 작은 글자 (다가오는 공연이 없을 때)","다가오는 공연"],["첫 화면","none.h","공연 정보 칸 제목 (다가오는 공연이 없을 때)","공연 소식을 준비하고 있다"],["첫 화면","none.b","공연 정보 칸 굵은 안내","아직 공개된 다음 공연이 없다"],["첫 화면","none.t","공연 정보 칸 안내 글. {아카이브}와 {인스타그램} 자리에 링크가 들어간다","일정이 정해지면 이 자리에 일시와 장소, 셋리스트, 세션이 올라온다. 그동안의 무대는 {아카이브}에서, 새 소식은 {인스타그램}에서 볼 수 있다.",3],["첫 화면","more.with","아래 목록 제목 (공연이 여러 개일 때)","함께 다가오는 공연"],["첫 화면","intro.cap","소개 영상 아래 글자","소개 영상"],["첫 화면","so.insta","인스타그램 버튼","인스타그램"],["첫 화면","so.yt","유튜브 버튼","유튜브"],["첫 화면: 신입생 모집 모드","rc.eyebrow","작은 글자, 그리고 제목을 비웠을 때의 제목","신입생 모집"],["첫 화면: 신입생 모집 모드","rc.find","포스터 옆 큰 글자 (모집 기간을 비웠을 때)","노래얼과 함께할 사람을 찾는다"],["첫 화면: 신입생 모집 모드","rc.org","포스터 옆 설명","고려대학교 중앙노래패 노래얼"],["첫 화면: 신입생 모집 모드","rc.period","모집 기간 이름표","모집 기간"],["첫 화면: 신입생 모집 모드","more.rec","아래 공연 목록 제목","다가오는 공연"],["예매·지원 띠","bk.title","띠 제목 (공연). {공연명}에 공연 이름이 들어간다","{공연명} 예매"],["예매·지원 띠","bk.sub","띠 설명 (공연)","예매는 구글 폼에서 진행된다"],["예매·지원 띠","bk.go","예매 버튼","예매하러 가기 →"],["예매·지원 띠","bk.wait","예매 버튼 (링크가 없을 때)","예매 준비 중"],["예매·지원 띠","ap.title","띠 제목 (신입생 모집)","신입생 지원"],["예매·지원 띠","ap.sub","띠 설명 (신입생 모집)","지원서는 구글 폼에서 작성한다"],["예매·지원 띠","ap.go","지원 버튼","지원하러 가기 →"],["예매·지원 띠","ap.wait","지원 버튼 (링크가 없을 때)","지원 준비 중"],["노래얼 소개","ab.title","작은 제목","노래얼 소개"],["노래얼 소개","ab.lead","첫 문단 (큰 글씨)","노래얼은 1979년 11월에 시작한 고려대학교 중앙노래패다. 고려대학교의 노래 동아리 가운데 가장 오래 이어져 왔다.",3],["노래얼 소개","ab.body","본문. 줄을 바꾸면 문단이 나뉜다","통기타 하나로 민중가요를 부르던 노래패는 일렉트릭 기타와 신디사이저, 드럼을 들이며 소리를 넓혔고, 지금은 다양한 장르의 대중음악을 연주하는 록밴드로 무대에 선다. 부르는 노래는 달라졌지만, 민중가요를 부르던 선배 세대와의 교류는 지금도 활발하다.",6],["노래얼 소개","ab.note","덧붙임 (작은 글씨)","국립중앙도서관에는 대학 노래패가 펴낸 노래집 가운데 유일하게 『노래얼 4집』이 소장되어 있다.",2],["노래얼 소개","ab.tl","연혁. 한 줄에 하나씩 ‘시기 | 내용 | 덧붙임’ 순서로 쓴다(덧붙임은 없어도 된다). 줄을 더하거나 지울 수 있다","1979. 11. | ‘석화회(石花會)’라는 이름으로 창립\n1981 | 민중가요를 부르는 동아리로 정체성을 세움\n1984 | 지금의 이름 ‘노래얼’로 바꿈\n1980년대 후반 | 일렉트릭 기타, 신디사이저, 드럼을 도입 | 슬라이드 환등기를 쓰고 공연 전체를 하나의 이야기로 엮었다. 대학 노래패 가운데 첫 시도였다.\n지금 | 다양한 장르의 대중음악을 연주하는 록밴드",8],["공연 정보(공통)","k.regular","공연 종류: 정기공연","정기공연"],["공연 정보(공통)","k.joint","공연 종류: 연합공연","연합공연"],["공연 정보(공통)","w.show","공연 종류를 정하지 않았을 때 부르는 말","공연"],["공연 정보(공통)","f.date","이름표: 일시","일시"],["공연 정보(공통)","f.time","이름표: 시간","시간"],["공연 정보(공통)","f.venue","이름표: 장소","장소"],["공연 정보(공통)","h.videos","소제목: 공연 영상","공연 영상"],["공연 정보(공통)","h.setlist","소제목: 셋리스트","셋리스트"],["공연 정보(공통)","h.sessions","소제목: 세션","세션"],["공연 정보(공통)","sl.listen","셋리스트 오른쪽 글자 (영상 링크가 있을 때)","듣기 ↗"],["공연 정보(공통)","sl.search","셋리스트 오른쪽 글자 (링크가 없을 때)","검색 ↗"],["공연 정보(공통)","v.open","플레이리스트 링크","▶ 유튜브에서 플레이리스트 열기"],["공연 아카이브","ar.eb","작은 영문 제목","ARCHIVE"],["공연 아카이브","ar.h","제목","공연 아카이브"],["공연 아카이브","ar.p","설명","지금까지 노래얼이 올린 무대. 공연을 누르면 영상과 세션을 볼 수 있다.",2],["공연 아카이브","ar.q","검색 칸 이름표","공연·노래 검색"],["공연 아카이브","ar.qp","검색 칸 안내 글자","공연 이름이나 노래 제목"],["공연 아카이브","ar.who","세션 칸 이름표","세션 이름으로 찾기"],["공연 아카이브","ar.whop","세션 칸 안내 글자","이름"],["공연 아카이브","ar.count","공연 개수. {수}에 숫자가 들어간다","공연 {수}개"],["공연 아카이브","ar.found","찾은 개수. {수}와 {전체}에 숫자가 들어간다","찾은 공연 {수}개 (전체 {전체}개)"],["공연 아카이브","ar.more","노래로 찾았을 때 ‘외 몇 곡’","외 {수}곡"],["공연 아카이브","ar.plays","세션으로 찾았을 때 참여 곡 수","{수}곡 참여"],["공연 아카이브","ar.noyear","연도를 알 수 없는 공연 묶음","연도 미정"],["공연 아카이브","ar.none.b","공연이 하나도 없을 때 굵은 안내","아직 등록된 공연이 없다"],["공연 아카이브","ar.none.t","공연이 하나도 없을 때 안내 글","관리자 모드에서 유튜브 플레이리스트를 불러오거나 공연을 직접 추가하면 이 자리에 쌓인다.",2],["공연 아카이브","ar.miss.b","검색 결과가 없을 때 굵은 안내","조건에 맞는 공연이 없다"],["공연 아카이브","ar.miss.t","검색 결과가 없을 때 안내 글","검색어를 줄이거나 다른 이름으로 찾아 본다."],["공연 아카이브","ar.back","공연 페이지: 돌아가기","← 공연 아카이브"],["공연 아카이브","ar.mark","공연 페이지: 세션 표시 안내. {이름}에 찾은 이름이 들어간다","‘{이름}’이(가) 참여한 곡에 ● 표시가 붙는다."],["공연 아카이브","ar.nov.b","공연 페이지: 영상이 없을 때 굵은 안내","등록된 영상이 없다"],["공연 아카이브","ar.nov.t","공연 페이지: 영상이 없을 때 안내 글","관리자 모드에서 영상을 추가할 수 있다."],["갤러리","ga.eb","작은 영문 제목","GALLERY"],["갤러리","ga.h","제목","갤러리"],["갤러리","ga.p","설명","연습실과 무대, 그 사이의 시간들. 얼로그와 활동 사진을 모아 둔다.",2],["갤러리","vl.h","얼로그 제목","얼로그"],["갤러리","vl.p","얼로그 설명","노래얼의 일상을 담은 브이로그."],["갤러리","vl.item","영상 이름 앞머리. {번호}에 순번이 들어간다","얼로그 {번호}"],["갤러리","vl.none.b","얼로그가 없을 때 굵은 안내","아직 올라온 얼로그가 없다"],["갤러리","vl.none.t","얼로그가 없을 때 안내 글","관리자 모드에서 유튜브 주소를 넣으면 이 자리에 모인다."],["갤러리","ph.h","활동 사진 제목","활동 사진"],["갤러리","ph.none.b","사진이 없을 때 굵은 안내","아직 올라온 사진이 없다"],["갤러리","ph.none.t","사진이 없을 때 안내 글","관리자 모드에서 활동 사진을 올리면 이 자리에 모인다."],["공연 종류별 화면","s.open","첫 화면이 열릴 때 처음 나오는 영문","NORAEOL / UPCOMING"],["공연 종류별 화면","k.woff","공연 종류: 겨울 비정기","겨울 비정기공연"],["공연 종류별 화면","s.woff","영문 제목: 겨울 비정기","WINTER / OFF-SEASON"],["공연 종류별 화면","k.soff","공연 종류: 봄 비정기","봄 비정기공연"],["공연 종류별 화면","s.soff","영문 제목: 봄 비정기","SPRING / OFF-SEASON"],["공연 종류별 화면","k.sreg","공연 종류: 여름 정기","여름 정기공연"],["공연 종류별 화면","s.sreg","영문 제목: 여름 정기","SUMMER / REGULAR"],["공연 종류별 화면","k.foff","공연 종류: 가을 비정기","가을 비정기공연"],["공연 종류별 화면","s.foff","영문 제목: 가을 비정기","FALL / OFF-SEASON"],["공연 종류별 화면","k.wreg","공연 종류: 겨울 정기","겨울 정기공연"],["공연 종류별 화면","s.wreg","영문 제목: 겨울 정기","WINTER / REGULAR"],["공연 종류별 화면","s.joint","영문 제목: 연합공연. {밴드}에 참가 밴드 이름이 들어간다","JOINT PERFORMANCE / WITH {밴드}"]];
 const TXD={};TX.forEach(r=>TXD[r[1]]=r[3]);
 const T=(k,vars)=>{const o=C.text&&C.text[k];let s=(typeof o==='string'&&o.trim())?o.trim():TXD[k]||'';if(s==='-')s='';if(vars)for(const v in vars)s=s.split('{'+v+'}').join(vars[v]);return s};
 const rich=(s,map)=>s.split(/(\{[^}]+\})/).map(x=>{const m=/^\{(.+)\}$/.exec(x);return m&&map[m[1]]?map[m[1]]():x});
@@ -457,6 +501,138 @@ function applyText(){document.title=T('site.title')||'노래얼';document.queryS
  const lines=k=>T(k).split('\n').map(x=>x.trim()).filter(Boolean);
  $('about-text').replaceChildren(...[T('ab.title')?el('h2',{text:T('ab.title')}):null,T('ab.lead')?el('p',{class:'lead',text:T('ab.lead')}):null,lines('ab.body').map(x=>el('p',{text:x})),T('ab.note')?el('p',{class:'note',text:T('ab.note')}):null].flat().filter(Boolean));
  $('about-tl').replaceChildren(...lines('ab.tl').map(l=>{const c=l.split('|').map(x=>x.trim());return el('div',{},el('dt',{text:c[0]||''}),el('dd',{},c[1]||'',c[2]?el('small',{text:c[2]}):null))}))}
+const hero=$('hero'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ── 다가오는 공연 화면: 여는 연출(NORAEOL UPCOMING → 공연 종류)과 계절 효과 ── */
+const KINDS={'winter-off':{k:'woff',fx:'winter'},'spring-off':{k:'soff',fx:'spring'},'summer-reg':{k:'sreg',fx:'summer'},'fall-off':{k:'foff',fx:'fall'},'winter-reg':{k:'wreg',fx:'winter'},joint:{k:'joint',fx:'joint'}};
+/* 종류를 고르지 않은 공연은 공연명의 계절·정기/비정기 표기와 날짜로 판단한다 */
+function themeOf(p){if(KINDS[p.kind])return p.kind;const t=p.title||'';if(p.kind==='joint'||/연합/.test(t))return'joint';const m=+String(p.date||'').slice(5,7)||0;
+ const s=/겨울/.test(t)?'w':/봄/.test(t)?'s':/여름/.test(t)?'u':/가을/.test(t)?'f':m?(m===12||m<=2?'w':m<=5?'s':m<=8?'u':'f'):'w';
+ return s==='s'?'spring-off':s==='u'?'summer-reg':s==='f'?'fall-off':(/비정기/.test(t)?'winter-off':(/정기/.test(t)||p.kind==='regular')?'winter-reg':'winter-off')}
+const hi=hero.querySelector('.hero-in'),fxC=$('fx'),fxX=fxC.getContext('2d'),seEl=$('h-season'),l1=seEl.querySelector('.l1'),l2=seEl.querySelector('.l2'),bandsEl=seEl.querySelector('.h-bands'),fuseEl=$('h-fuse');
+const rnd=(a,b)=>a+Math.random()*(b-a),c01=x=>x<0?0:x>1?1:x,eBack=x=>{x=c01(x);return 1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2)},eIO=x=>{x=c01(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},pick=a=>a[Math.random()*a.length|0];
+const fx={kind:'',fx:'',w:0,h:0,tLit:-1e9,tOpen:1e12,vel:0,lastY:0,S:null,raf:0,pt:0,gold:false,up:null};
+let heroP=0,played=false,opening=null,armT=0,fuse=[];
+const isVid=s=>typeof s==='string'&&(/^https:\/\//i.test(s)||s.startsWith('blob:'));
+
+function fxSize(){const r=hi.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,innerWidth<760?1.5:2);fx.w=r.width;fx.h=r.height;fxC.width=Math.round(r.width*d);fxC.height=Math.round(r.height*d);fxX.setTransform(d,0,0,d,0,0);fxInit()}
+function fxInit(){const w=fx.w,h=fx.h,S=fx.S={};if(!fx.fx||!w)return;
+ if(fx.fx==='winter'){const sp=document.createElement('canvas');sp.width=sp.height=64;const x=sp.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);S.sp=sp;
+  const n=Math.max(70,Math.min(300,w*h/6500|0));S.fl=[];for(let i=0;i<n;i++){const z=Math.pow(Math.random(),1.6);S.fl.push({x:rnd(0,w),y:rnd(0,h),z:.25+.75*z,r:.9+z*z*z*7,ph:rnd(0,6.3),sp:rnd(.5,1.6)})}
+  S.st=[];for(let i=0;i<46;i++)S.st.push({x:Math.random(),y:Math.random(),r:rnd(1,2.2),f:rnd(.6,2.4),p:rnd(0,6.3)});
+  S.bk=[];for(let i=0;i<18;i++)S.bk.push({x:rnd(0,w),y:rnd(0,h),r:rnd(18,60),vx:rnd(-8,8),vy:rnd(-10,-2),f:rnd(.5,1.6),p:rnd(0,6.3)})}
+ else if(fx.fx==='spring'){const n=Math.max(12,Math.min(52,w/34|0));S.sp=[];for(let i=0;i<n;i++){const back=i%3===0,H=rnd(.12,back?.3:.44)*h;S.sp.push({x:(i+rnd(.1,.9))/n*w,H,lean:rnd(-.22,.22),d:rnd(0,.75),ph:rnd(0,6.3),back,lw:2.2+H/95,col:back?'#6fb35a':pick(['#2f8a3c','#3a9a40','#2a7d3a']),lc:back?'#8fcf74':pick(['#56b34a','#69c452','#48a548']),ls:12+H*.1,lv:[rnd(.3,.45),rnd(.55,.7),rnd(.78,.88)].slice(0,H>h*.25?3:2),fl:Math.random()<.5,fc:pick(['#ff8fb1','#ffffff','#ffc2d6','#ffe37a','#ff6f91']),fs:7+H*.04})}
+  S.sp.sort((a,b)=>b.back-a.back);S.pt=[];const m=Math.max(50,Math.min(110,w/12|0));for(let i=0;i<m;i++)S.pt.push({x:rnd(0,w),y:h+rnd(0,60),vx:rnd(-260,260),vy:-rnd(380,1050)*Math.sqrt(h/800),g:560,d:rnd(0,.55),r:rnd(0,6.3),vr:rnd(-5,5),f:rnd(.8,2.2),ph:rnd(0,6.3),s:rnd(4,9),c:pick(['#ff9dbb','#ffd3e0','#ffffff','#ffb6cc','#fff0a8'])})}
+ else if(fx.fx==='summer'){S.sk=[];for(let i=0;i<60;i++)S.sk.push({x:Math.random(),y:Math.random(),s:rnd(2,6),f:rnd(1.5,4),p:rnd(0,6.3)})}
+ else if(fx.fx==='fall'){S.paths=[new Path2D('M0,-1C.75,-.55 .6,.55 0,1C-.6,.55 -.75,-.55 0,-1Z'),new Path2D('M0,-1L.2,-.5L.62,-.68L.5,-.22L1,-.1L.62,.18L.72,.6L.2,.42L.06,.5L.06,1L-.06,1L-.06,.5L-.2,.42L-.72,.6L-.62,.18L-1,-.1L-.5,-.22L-.62,-.68L-.2,-.5Z'),new Path2D('M0,1L-.1,.2C-.95,.1 -1,-.6 -.55,-.85C-.3,-.95 -.1,-.7 0,-.5C.1,-.7 .3,-.95 .55,-.85C1,-.6 .95,.1 .1,.2Z')];S.vein=new Path2D('M0,-.75L0,.95');
+  const pal=[[['#b8571a','#8a3b12'],['#d9792b','#a85a1c'],['#8a3b12','#63290c']],[['#c92a12','#96200e'],['#e8590c','#b84508'],['#a61e0d','#7a1609']],[['#f2b705','#c79504'],['#f7cf3a','#d1ab22']]];
+  const mk=()=>{const ty=pick([0,1,1,2,2]),c=pick(pal[ty]),z=Math.pow(Math.random(),1.3);return{x:rnd(0,w),y:rnd(-h*.1,h),z:.3+.7*z,s:7+z*z*22,rot:rnd(0,6.3),vr:rnd(-2.2,2.2),fl:rnd(0,6.3),vf:rnd(1.5,5),vy:rnd(36,120)*(.5+z*.6),sa:rnd(20,70),sf:rnd(.6,1.8),ph:rnd(0,6.3),ty,c:c[0],c2:c[1]}};
+  const n=Math.max(46,Math.min(170,w*h/9000|0));S.lf=[];for(let i=0;i<n;i++)S.lf.push(mk());S.lf.sort((a,b)=>a.z-b.z);
+  S.pile=[];for(let i=0;i<90;i++){const l=mk();S.pile.push({x:Math.random(),y:rnd(-4,h*.05*Math.random()+8),rot:rnd(0,6.3),s:rnd(9,22),ty:l.ty,c:l.c})}}
+ else if(fx.fx==='joint'){S.in=[];for(let i=0;i<150;i++)S.in.push({a:rnd(0,6.3),r:rnd(.2,1),v:rnd(.25,.7),w:rnd(.4,1.6)*(Math.random()<.5?-1:1),s:rnd(1,3.2),c:pick(['#ff2e63','#ff7aa0','#ffffff','#ffc247'])});
+  S.or=[];for(let i=0;i<120;i++)S.or.push({a:rnd(0,6.3),r:rnd(.16,.78),w:rnd(.25,1.1)*(Math.random()<.5?-1:1),tl:pick([-.5,.35,1.1,2]),s:rnd(.8,2.6),al:rnd(.25,.9),c:pick(['#ff2e63','#ff7aa0','#ffffff','#ffc247','#ff2e63'])})}}
+
+const SCENES={
+winter(c,t,dt,lit,b){if(lit<0)return;const S=fx.S,w=fx.w,h=fx.h,a=c01(lit/.5),mx=w*.82,my=h*.17;
+ let g=c.createRadialGradient(mx,my,0,mx,my,h*.42);g.addColorStop(0,'rgba(215,232,255,'+.5*a+')');g.addColorStop(.1,'rgba(190,215,255,'+.2*a+')');g.addColorStop(1,'rgba(190,215,255,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.fillStyle='rgba(244,248,255,'+a+')';c.beginPath();c.arc(mx,my,h*.04,0,7);c.fill();
+ c.fillStyle='#fff';S.st.forEach(s=>{c.globalAlpha=a*(.25+.75*Math.abs(Math.sin(t*s.f+s.p)));c.fillRect(s.x*w,s.y*h*.62,s.r,s.r)});
+ if(fx.gold)S.bk.forEach(k=>{k.x+=k.vx*dt;k.y+=k.vy*dt;if(k.y<-k.r)k.y=h+k.r;if(k.x<-k.r)k.x=w+k.r;else if(k.x>w+k.r)k.x=-k.r;const R=k.r*(1+.18*Math.sin(t*k.f+k.p));g=c.createRadialGradient(k.x,k.y,0,k.x,k.y,R);g.addColorStop(0,'rgba(255,206,120,.34)');g.addColorStop(.7,'rgba(255,190,100,.16)');g.addColorStop(1,'rgba(255,190,100,0)');c.globalAlpha=a;c.fillStyle=g;c.fillRect(k.x-R,k.y-R,R*2,R*2)});
+ const wind=Math.sin(t*.23)*30+Math.sin(t*.71)*12+b*b*1700-fx.vel*.06;c.strokeStyle='#fff';c.lineCap='round';
+ S.fl.forEach(f=>{const vy=(24+115*f.z*f.z)*(1+b*2.5),vx=wind*f.z+Math.sin(t*f.sp+f.ph)*16;f.x+=vx*dt;f.y+=vy*dt;if(f.y>h+10){f.y=-10;f.x=Math.random()*w}if(f.x>w+10)f.x-=w+20;else if(f.x<-10)f.x+=w+20;
+  c.globalAlpha=a*(.28+.72*f.z);if(b>.1){c.lineWidth=Math.min(4,f.r);c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.x-vx*.04,f.y-vy*.04);c.stroke()}else c.drawImage(S.sp,f.x-f.r*2,f.y-f.r*2,f.r*4,f.r*4)});
+ const grow=.04+c01(lit/16)*.035+heroP*.05;c.globalAlpha=a;g=c.createLinearGradient(0,h-h*.16,0,h);g.addColorStop(0,'#f6f9ff');g.addColorStop(1,'#c3d3ea');c.fillStyle=g;c.beginPath();c.moveTo(0,h);for(let x=0;x<=w+24;x+=24)c.lineTo(x,h-h*grow*(.72+.3*Math.sin(x*.0057+1.3)+.16*Math.sin(x*.019+t*.05)));c.lineTo(w,h);c.fill();
+ if(b>0){c.globalAlpha=1;c.fillStyle='rgba(238,245,255,'+Math.pow(b,2.1)*.94+')';c.fillRect(0,0,w,h)}c.globalAlpha=1},
+spring(c,t,dt,lit,b){if(lit<0)return;const S=fx.S,w=fx.w,h=fx.h,a=c01(lit/.4),y0=h-h*.018;
+ c.fillStyle='#fffbe0';for(let i=0;i<4;i++){const x=w*(.1+i*.27)+Math.sin(t*.17+i*2)*30,ww=w*(.05+.02*i);c.globalAlpha=.16*a*(.7+.3*Math.sin(t*.5+i));c.beginPath();c.moveTo(x,0);c.lineTo(x+ww,0);c.lineTo(x+ww-h*.42,h);c.lineTo(x-h*.42-ww*.6,h);c.fill()}
+ c.globalAlpha=a;c.fillStyle='#a9da86';c.beginPath();c.moveTo(0,h);for(let x=0;x<=w+30;x+=30)c.lineTo(x,h-h*(.05+.02*Math.sin(x*.004+2)));c.lineTo(w,h);c.fill();c.lineCap='round';
+ S.sp.forEach(s=>{const g0=eBack((lit-s.d)/.95)*(lit>s.d?1:0),g=g0*(.62+.38*heroP);if(g<=0)return;const H=s.H*g,sw=(Math.sin(t*1.25+s.ph)*8-fx.vel*.006)*g,x0=s.x,tx=x0+s.lean*H+sw,ty=y0-H,cx=x0+s.lean*H*.2,cy=y0-H*.55;
+  c.globalAlpha=a*(s.back?.75:1);c.strokeStyle=s.col;c.lineWidth=s.lw;c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(cx,cy,tx,ty);c.stroke();c.fillStyle=s.lc;
+  const leaf=(px,py,ang,L)=>{c.save();c.translate(px,py);c.rotate(ang);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(L*.5,-L*.46,L,0);c.quadraticCurveTo(L*.5,L*.46,0,0);c.fill();c.restore()};
+  s.lv.forEach((u,i)=>{const k=eBack((g0-.28-i*.14)/.5);if(k<=0||g0<.28+i*.14)return;const v=1-u,px=v*v*x0+2*v*u*cx+u*u*tx,py=v*v*y0+2*v*u*cy+u*u*ty,dir=i%2?1:-1,wob=Math.sin(t*1.7+s.ph+i)*.09;leaf(px,py,dir>0?-.55+wob:Math.PI+.55-wob,s.ls*k)});
+  if(s.fl){const k=g0<.72?0:eBack((g0-.72)/.3),fs=s.fs*k;if(fs>0){c.fillStyle=s.fc;for(let j=0;j<5;j++){const an=j*1.2566+t*.25+s.ph;c.beginPath();c.arc(tx+Math.cos(an)*fs*.82,ty+Math.sin(an)*fs*.82,fs*.62,0,7);c.fill()}c.fillStyle='#ffcf3a';c.beginPath();c.arc(tx,ty,fs*.46,0,7);c.fill()}}
+  else if(g0>.5){const k=c01((g0-.5)/.4)*s.ls*.75;leaf(tx,ty,-Math.PI/2-.5,k);leaf(tx,ty,-Math.PI/2+.5,k)}});
+ S.pt.forEach(p=>{if(lit<p.d)return;p.vy+=p.g*dt;p.x+=(p.vx+Math.sin(t*p.f+p.ph)*34)*dt;p.y+=p.vy*dt;p.vx*=1-Math.min(1,dt*.9);p.r+=p.vr*dt;if(p.g&&p.vy>40){p.g=0;p.vy=rnd(24,62)}if(p.y>h+20){p.y=-12;p.x=rnd(0,w);p.g=0;p.vy=rnd(24,62);p.vx=rnd(-12,12)}
+  c.save();c.translate(p.x,p.y);c.rotate(p.r);c.scale(1,.35+.65*Math.abs(Math.cos(p.r*1.7)));c.globalAlpha=a*.92;c.fillStyle=p.c;c.beginPath();c.ellipse(0,0,p.s,p.s*.62,0,0,7);c.fill();c.restore()});
+ c.globalAlpha=a;c.fillStyle='#74bd57';c.beginPath();c.moveTo(0,h);for(let x=0;x<=w+30;x+=30)c.lineTo(x,h-h*(.022+.012*Math.sin(x*.007)));c.lineTo(w,h);c.fill();
+ if(b>0){c.globalAlpha=1;c.fillStyle='rgba(255,255,236,'+Math.pow(b,2.4)*.8+')';c.fillRect(0,0,w,h)}c.globalAlpha=1},
+summer(c,t,dt,lit,b){if(lit<0)return;const S=fx.S,w=fx.w,h=fx.h,a=c01(lit/.4),y0=h*.66,R=Math.min(w,h)*.4,s=eBack(lit/1.5),cx=w*.5,cy=y0+R*1.15*(1-s)-R*.2*s+heroP*R*.14,L=Math.hypot(w,h);
+ c.save();c.beginPath();c.rect(0,0,w,y0);c.clip();c.fillStyle='#fff3b0';
+ for(let i=0;i<24;i++){const an=t*.075+i*Math.PI/12,wd=i%2?.05:.09;c.globalAlpha=(i%2?.08:.15)*a*(.78+.22*Math.sin(t*1.7+i));c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(an-wd)*L,cy+Math.sin(an-wd)*L);c.lineTo(cx+Math.cos(an+wd)*L,cy+Math.sin(an+wd)*L);c.fill()}
+ c.globalAlpha=a;let g=c.createRadialGradient(cx,cy,R*.8,cx,cy,R*2.2);g.addColorStop(0,'rgba(255,246,176,.9)');g.addColorStop(.3,'rgba(255,214,96,.42)');g.addColorStop(1,'rgba(255,180,60,0)');c.fillStyle=g;c.fillRect(0,0,w,y0);
+ c.strokeStyle='#fff8d0';for(let i=0;i<3;i++){const q=(t*.22+i/3)%1;c.globalAlpha=(1-q)*.4*a;c.lineWidth=2+7*(1-q);c.beginPath();c.arc(cx,cy,R*(1+q*.95),0,7);c.stroke()}
+ c.globalAlpha=a;g=c.createRadialGradient(cx,cy-R*.2,R*.1,cx,cy,R*1.06);g.addColorStop(0,'#fffce6');g.addColorStop(.55,'#ffe15e');g.addColorStop(1,'#ff9516');c.fillStyle=g;c.beginPath();for(let i=0;i<=140;i++){const an=i/140*6.2832,rr=R*(1+.02*Math.sin(an*11+t*3.1)+.013*Math.sin(an*23-t*4.3)+.035*Math.pow(Math.max(0,Math.sin(an*7+t*1.4)),3));c.lineTo(cx+Math.cos(an)*rr,cy+Math.sin(an)*rr)}c.fill();c.restore();
+ c.globalAlpha=a;g=c.createLinearGradient(0,y0,0,h);g.addColorStop(0,'#22cbd2');g.addColorStop(.4,'#0b8dbd');g.addColorStop(1,'#064a86');c.fillStyle=g;c.fillRect(0,y0,w,h-y0);
+ for(let i=0;i<30;i++){const y=y0+1+i*(h-y0)*.031,ww=R*(1.7-i*.035)*(.5+.5*Math.sin(t*2.6+i*1.9));c.globalAlpha=a*Math.max(0,.75-i*.022);c.fillStyle=i%3?'#ffe27a':'#fff8d6';c.fillRect(cx-ww/2+Math.sin(t*1.7+i*.8)*12,y,ww,2+i*.24)}
+ for(let k=0;k<5;k++){const by=y0+(h-y0)*(.1+k*.15);c.beginPath();for(let x=0;x<=w+16;x+=16){const y=by+Math.sin(x*.011*(1+k*.25)+t*(1.5-k*.15)+k*2)*(3+k*2.6)+Math.sin(x*.027+t*.9+k)*(1.5+k);x?c.lineTo(x,y):c.moveTo(x,y)}c.globalAlpha=a*(.3+k*.1);c.strokeStyle='#effffe';c.lineWidth=1.2+k*.7;c.stroke();c.lineTo(w,h);c.lineTo(0,h);c.closePath();c.globalAlpha=a*.1;c.fillStyle='#04396b';c.fill()}
+ c.fillStyle='#fff';S.sk.forEach(k=>{const tw=Math.sin(t*k.f+k.p);if(tw>.6){c.globalAlpha=a*(tw-.6)*2.5;const x=k.x*w,y=y0+6+k.y*(h-y0)*.72,z=k.s;c.fillRect(x-z,y-.6,z*2,1.2);c.fillRect(x-.6,y-z,1.2,z*2)}});
+ const wash=Math.sin(t*.75)*h*.016,edge=x=>h*.918+Math.sin(x*.0045+.8)*h*.022+Math.sin(x*.013)*h*.006,band=(col,off,al)=>{c.globalAlpha=a*al;c.fillStyle=col;c.beginPath();c.moveTo(0,h);for(let x=0;x<=w+20;x+=20)c.lineTo(x,edge(x)+off(x));c.lineTo(w,h);c.fill()};
+ band('#ffffff',x=>-h*.014+wash+Math.sin(x*.05+t*2)*2.2,.9);band('#cfa967',()=>wash*.35,1);band('#f6dfa8',()=>h*.018,1);
+ if(b>0){c.globalAlpha=1;g=c.createRadialGradient(cx,cy,0,cx,cy,L*.8);g.addColorStop(0,'rgba(255,252,220,'+Math.pow(b,1.6)*.95+')');g.addColorStop(1,'rgba(255,236,150,'+Math.pow(b,2.4)*.7+')');c.fillStyle=g;c.fillRect(0,0,w,h)}c.globalAlpha=1},
+fall(c,t,dt,lit,b){if(lit<0)return;const S=fx.S,w=fx.w,h=fx.h,a=c01(lit/.4);
+ let g=c.createRadialGradient(w*.16,h*.3,0,w*.16,h*.3,h*.8);g.addColorStop(0,'rgba(255,206,120,'+.5*a+')');g.addColorStop(.25,'rgba(255,170,80,'+.2*a+')');g.addColorStop(1,'rgba(255,170,80,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
+ const gust=b*b*2100+Math.max(0,Math.sin(t*.37))*70-fx.vel*.14;c.lineWidth=.07;c.strokeStyle='rgba(50,18,4,.4)';
+ const pk=c01((lit-.5)/5)*.65+heroP*.35;S.pile.forEach((l,i)=>{if(i/S.pile.length>pk)return;c.save();c.translate(l.x*w,h-l.y);c.rotate(l.rot);c.scale(l.s,l.s*.6);c.globalAlpha=a;c.fillStyle=l.c;c.fill(S.paths[l.ty]);c.restore()});
+ S.lf.forEach(l=>{l.x+=(36*l.z+gust*(.45+.55*l.z)+Math.sin(t*l.sf+l.ph)*l.sa)*dt;l.y+=(l.vy*(1+b*.5)+Math.cos(t*l.sf*1.3+l.ph)*16)*dt;l.rot+=l.vr*(1+b*3.5)*dt;l.fl+=l.vf*dt;
+  if(l.y>h+34){l.y=-34;l.x=rnd(-.25*w,w)}if(l.x>w+44){l.x=-44;l.y=rnd(-.1*h,h*.9)}else if(l.x<-w*1.3)l.x=w+40;
+  const f=Math.cos(l.fl);c.save();c.translate(l.x,l.y);c.rotate(l.rot);c.scale(l.s*(Math.abs(f)*.86+.14),l.s);c.globalAlpha=a*(.5+.5*l.z);c.fillStyle=f>0?l.c:l.c2;c.fill(S.paths[l.ty]);c.stroke(S.vein);c.restore()});
+ if(b>0){c.globalAlpha=1;c.fillStyle='rgba(255,200,116,'+Math.pow(b,2.6)*.6+')';c.fillRect(0,0,w,h)}c.globalAlpha=1},
+joint(c,t,dt,lit,b){const S=fx.S,w=fx.w,h=fx.h,cx=w/2,cy=h/2,m=Math.min(w,h),L=Math.hypot(w,h);c.globalCompositeOperation='lighter';c.lineCap='round';
+ if(lit<0){const o=t-fx.tOpen;if(o>0){const k=c01(o/1.45);
+   S.in.forEach(p=>{p.r-=p.v*(.25+k*k*3.2)*dt;p.a+=p.w*dt*(1+k*5);if(p.r<.03)p.r=rnd(.6,1.05);const x=cx+Math.cos(p.a)*p.r*m*1.15,y=cy+Math.sin(p.a)*p.r*m*.8,r2=p.r+.02+k*.07,a2=p.a-p.w*(.03+k*.1);c.globalAlpha=.2+.7*k;c.strokeStyle=p.c;c.lineWidth=p.s;c.beginPath();c.moveTo(cx+Math.cos(a2)*r2*m*1.15,cy+Math.sin(a2)*r2*m*.8);c.lineTo(x,y);c.stroke()});
+   const g=c.createRadialGradient(cx,cy,0,cx,cy,m*(.06+.3*k*k));g.addColorStop(0,'rgba(255,255,255,'+k+')');g.addColorStop(.3,'rgba(255,70,120,'+.8*k+')');g.addColorStop(1,'rgba(255,40,100,0)');c.globalAlpha=1;c.fillStyle=g;c.fillRect(0,0,w,h)}}
+ else{const a=c01(lit/.3);c.fillStyle='#ff2e63';for(let i=0;i<8;i++){const an=t*.11+i*Math.PI/4,wd=.11;c.globalAlpha=.075*a*(.7+.3*Math.sin(t*1.3+i*2));c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(an-wd)*L,cy+Math.sin(an-wd)*L);c.lineTo(cx+Math.cos(an+wd)*L,cy+Math.sin(an+wd)*L);c.fill()}
+  const gr=m*(.34+.03*Math.sin(t*2.1))+b*m*.5,g=c.createRadialGradient(cx,cy,0,cx,cy,gr);g.addColorStop(0,'rgba(255,90,140,'+(.3+b*.5)+')');g.addColorStop(1,'rgba(255,40,100,0)');c.globalAlpha=a;c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(let i=0;i<4;i++){const q=lit-i*.13;if(q>0&&q<1.6){c.globalAlpha=Math.pow(1-q/1.6,1.5);c.strokeStyle=i%2?'#ff4d7d':'#ffffff';c.lineWidth=7-i*1.4;c.beginPath();c.ellipse(cx,cy,q*L*.62,q*L*.62*.8,0,0,7);c.stroke()}}
+  S.or.forEach(p=>{const w0=p.w*(1+b*7);p.a+=w0*dt;const Rr=p.r*m*(1+b*.5),ct=Math.cos(p.tl),st=Math.sin(p.tl),pt=an=>{const x=Math.cos(an)*Rr*1.35,y=Math.sin(an)*Rr*.48;return[cx+x*ct-y*st,cy+x*st+y*ct]},A=pt(p.a),B=pt(p.a-w0*.09-.02*Math.sign(p.w));c.globalAlpha=a*p.al;c.strokeStyle=p.c;c.lineWidth=p.s;c.beginPath();c.moveTo(B[0],B[1]);c.lineTo(A[0],A[1]);c.stroke()});
+  if(b>0){c.globalAlpha=1;c.fillStyle='rgba(255,255,255,'+Math.pow(b,2.6)+')';c.fillRect(0,0,w,h)}}
+ c.globalAlpha=1;c.globalCompositeOperation='source-over'}};
+
+/* 포스터 영상: 재생하지 않고 스크롤 위치에 맞춰 장면을 옮긴다 */
+function scrubVideo(){const v=$('stage').querySelector('video.pvid');if(!v||v.readyState<1||!isFinite(v.duration)||v.seeking)return;const tg=(still?1:heroP)*Math.max(0,v.duration-.05),d=tg-v.currentTime;if(Math.abs(d)>.02)v.currentTime+=Math.abs(d)>.6?d:d*.4}
+function fuseStep(t){if(!fuse.length)return;const q=c01((t-fx.tOpen-.15)/1.3),n=fuse.length,cs=fuse.cs;fuse.forEach((e,i)=>{const an=i/n*6.2832+q*q*q*15,R=(1-eIO(q))*Math.max(fx.w,fx.h)*.6;e.style.opacity=Math.min(1,q*8);e.style.transform='translate('+(fx.w/2+Math.cos(an)*R-cs/2).toFixed(1)+'px,'+(fx.h/2+Math.sin(an)*R*.72-cs/2).toFixed(1)+'px) scale('+(1.15-.7*q).toFixed(3)+') rotate('+(q*q*720).toFixed(0)+'deg)'})}
+function fxLoop(ms){fx.raf=0;if(!fx.kind||$('view-home').hidden||document.hidden)return;const t=ms/1000,dt=Math.min(.05,fx.pt?t-fx.pt:.016);fx.pt=t;
+ const sy=scrollY;fx.vel+=((sy-fx.lastY)/Math.max(dt,.008)-fx.vel)*.15;fx.lastY=sy;scrubVideo();
+ const r=hi.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&fx.S&&fx.w){fxX.clearRect(0,0,fx.w,fx.h);const lit=t-fx.tLit;SCENES[fx.fx](fxX,t,still?0:dt,still?99:lit,still?0:c01(1-lit/1.6));fuseStep(t)}
+ if(!still)fx.raf=requestAnimationFrame(fxLoop)}
+function fxStart(){if(!fx.raf&&fx.kind){fx.pt=0;fx.raf=requestAnimationFrame(fxLoop)}}
+
+/* 글자가 한 칸씩 돌아가다 다음 글자로 멈춘다 */
+const kr=ch=>ch.charCodeAt(0)>0x2E7F;
+function paint(e,s){if([...s].some(kr))e.replaceChildren(...[...s].map(ch=>{const x=document.createElement('span');x.textContent=ch;if(kr(ch))x.className='kr';return x}));else e.textContent=s}
+function setLine(e,s){e.dataset.txt=s;paint(e,s)}
+function morph(e,to,dur){const from=e.dataset.txt||'',n=Math.max(from.length,to.length,1),A='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',sp=[];e.dataset.txt=to;e.textContent='';
+ for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=(from[i]||'')===' '?' ':(from[i]||'');e.append(s);sp.push(s)}
+ const t0=performance.now(),step=dur*.5/n,roll=dur*.5;(function tick(){const now=performance.now();let left=0;sp.forEach((s,i)=>{if(s._d)return;const a=t0+i*step;if(now<a){left++;return}if(now<a+roll){left++;const k=(now-a)/50|0;if(k!==s._k){s._k=k;s.textContent=A[Math.random()*A.length|0];s.className='roll'}return}s._d=1;const ch=to[i]||'';s.className=ch&&kr(ch)?'kr':'';if(ch)s.textContent=ch===' '?' ':ch;else s.remove()});if(left&&e.dataset.txt===to)requestAnimationFrame(tick);else if(e.dataset.txt===to)paint(e,to)})()}
+function seasonLines(p){const k=themeOf(p),names=(p.bands||[]).map(b=>b.n).filter(Boolean).join(' × '),a=T('s.'+KINDS[k].k).split('/').map(x=>x.trim());let b=a[1]||'';if(b.includes('{밴드}'))b=names?b.split('{밴드}').join(names):'';return[(a[0]||'').toUpperCase(),b.toUpperCase()]}
+const openLines=()=>{const a=T('s.open').split('/').map(x=>x.trim().toUpperCase());return[a[0]||'',a[1]||'']};
+const chipEl=(b,i)=>el('i',{class:'chip',style:'--k:'+i,title:b.n||''},b.self?logoSvg():imgSrc(b.logo)?el('img',{src:b.logo,alt:''}):el('b',{text:(b.n||'?').slice(0,10)}));
+const lineup=p=>themeOf(p)==='joint'?[{self:1,n:'노래얼'}].concat((p.bands||[]).filter(b=>b.n||b.logo).slice(0,9)):[];
+let mz=null;const tw=s=>{if(!mz){mz=el('span',{class:'mz','aria-hidden':'true'});hi.append(mz)}paint(mz,s||'');return mz.getBoundingClientRect().width};
+/* 영문 제목의 크기를 왼쪽 빈 칸에 맞추고, 여는 연출 중에는 화면 가운데에 크게 띄운다 */
+function fitSeason(open){if(seEl.hidden||!fx.up)return;seEl.style.transform='';seEl.style.width='';const hr=hi.getBoundingClientRect(),sr=$('stage').getBoundingClientRect(),mob=innerWidth<=760,L=seasonLines(fx.up),jt=fx.kind==='joint';
+ const tr=$('h-title').getBoundingClientRect(),room=mob?hr.width-32:Math.max(130,Math.min(sr.left,tr.width?tr.left:sr.left)-hr.left-24-22),wf=jt?tw(L[0]):Math.max(tw(L[0]),tw(L[1]),1),F=Math.max(mob?17:20,Math.min(mob?32:64,48*room/Math.max(1,wf)));
+ seEl.style.fontSize=F.toFixed(1)+'px';l2.style.maxWidth=jt?Math.max(room,wf*F/48).toFixed(0)+'px':'';seEl.classList.toggle('wrap',jt);
+ if(open){const O=openLines(),bw=Math.max(tw(O[0]),tw(O[1]),wf)*F/48,bh=F*(jt?2.02+Math.ceil(tw(L[1])*F/48/bw)*1.06-1+1.25:2.02),s=Math.min(hr.width*.86/bw,hr.height*(jt?.6:.4)/bh);seEl.style.width=bw.toFixed(0)+'px';const r=seEl.getBoundingClientRect();
+  seEl.style.transform='translate('+(hr.left+(hr.width-bw*s)/2-r.left).toFixed(1)+'px,'+(hr.top+(hr.height-bh*s)/2-r.top-hr.height*.03).toFixed(1)+'px) scale('+s.toFixed(3)+')'}}
+function clearOpening(){clearTimeout(armT);armT=0;if(opening){opening.forEach(clearTimeout);opening=null}fuse=[];fuseEl.replaceChildren();seEl.classList.remove('in');seEl.style.transition='';seEl.style.transform='';seEl.style.width=''}
+function restSeason(){const up=fx.up;if(!up)return;const L=seasonLines(up);setLine(l1,L[0]);setLine(l2,L[1]);bandsEl.replaceChildren(...lineup(up).map(chipEl));seEl.setAttribute('aria-label',L.filter(Boolean).join(' '));hero.classList.remove('opening');hero.classList.add('lit');if(fx.tLit>1e8)fx.tLit=-1e9;fitSeason()}
+function setSeason(up){const k=up?themeOf(up):'';
+ if(!k){if(hero.dataset.season){clearOpening();delete hero.dataset.season;hero.classList.remove('lit','opening','opened');seEl.hidden=true;fx.kind='';fx.up=null}return}
+ const ch=hero.dataset.season!==k;hero.dataset.season=k;seEl.hidden=false;fx.kind=k;fx.fx=KINDS[k].fx;fx.gold=k==='winter-reg';fx.up=up;if(ch||!fx.S||!fx.w)fxSize();
+ if(!opening&&!armT)restSeason();fxStart();armOpening()}
+function prepOpening(){clearOpening();hero.classList.remove('lit','opened','first');hero.classList.add('opening');fx.tLit=1e12;fx.tOpen=1e12;const O=openLines();setLine(l1,O[0]);setLine(l2,O[1]);bandsEl.replaceChildren(...lineup(fx.up).map(chipEl));fitSeason(true)}
+function armOpening(){if(played||still||opening||armT||!hero.dataset.season||$('view-home').hidden)return;played=true;prepOpening();armT=setTimeout(startOpening,$('loader')?Math.max(60,4050-performance.now()):60)}
+function startOpening(){clearTimeout(armT);armT=0;if(!fx.up)return;const jt=fx.kind==='joint',now=performance.now()/1000,tl=jt?1500:1250;fx.tOpen=now;fxStart();void seEl.offsetWidth;seEl.classList.add('in');
+ if(jt){const cs=Math.max(54,Math.min(112,Math.min(fx.w,fx.h)*.14));fuse=lineup(fx.up).map(chipEl);fuse.cs=cs;fuseEl.style.setProperty('--cs',cs+'px');fuse.forEach(e=>e.style.opacity=0);fuseEl.replaceChildren(...fuse)}
+ opening=[setTimeout(()=>{fx.tLit=performance.now()/1000;hero.classList.add('lit');fuse=[];fuseEl.replaceChildren();if(fx.fx==='fall'&&fx.S.lf)fx.S.lf.forEach(l=>{l.x=rnd(-1.15*fx.w,-20)});const L=seasonLines(fx.up);morph(l1,L[0],850);morph(l2,L[1],1000);seEl.setAttribute('aria-label',L.filter(Boolean).join(' '))},tl),
+  setTimeout(()=>{seEl.style.transition='transform .95s cubic-bezier(.72,0,.18,1)';seEl.style.transform='';hero.classList.remove('opening');hero.classList.add('opened')},tl+1400),
+  setTimeout(()=>{opening=null;seEl.style.transition='';seEl.style.width='';seEl.classList.remove('in');restSeason()},tl+2450)]}
+function skipOpening(){if(!opening&&!armT)return;clearOpening();hero.classList.add('opened');restSeason()}
+hero.addEventListener('click',()=>{if(opening)skipOpening()});
+addEventListener('resize',()=>{if(!fx.kind)return;fxSize();if(opening||armT)skipOpening();else fitSeason()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fxStart()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(fx.kind&&!opening){if(armT)fitSeason(true);else fitSeason()}});
+
 const DAYS='일월화수목금토';
 function fmtDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return d||'';const t=new Date(d+'T00:00:00');return d.replace(/-/g,'.')+' ('+DAYS[t.getDay()]+')'}
 /* 다가오는 공연은 날짜로 자동 판정한다(한국 시간 기준, 공연 당일까지 포함). 날짜가 없으면 체크 표시를 따른다. */
@@ -465,7 +641,7 @@ const isUp=p=>p.date?p.date>=today():!!p.upcoming;
 const upcoming=()=>C.performances.filter(isUp).sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999')));
 /* 신입생 모집 모드: 켜져 있고 마감일이 지나지 않았을 때만 첫 화면에 걸린다 */
 const recruitOn=()=>{const r=C.recruit||{};return !!r.on&&(!r.end||r.end>=today())};
-const kindLabel=p=>p.kind==='joint'?T('k.joint'):p.kind==='regular'?T('k.regular'):'';
+const kindLabel=p=>p.kind==='joint'?T('k.joint'):p.kind==='regular'?T('k.regular'):KINDS[p.kind]?T('k.'+KINDS[p.kind].k):'';
 /* ── 유튜브 설명란·제목 해석 ──
    설명란은 해마다 형식이 달라서("V이승학 G강동훈", "보컬 - 정진호", "G1 : 노래얼 23 권민석", "보컬 : 김연우(노래얼 22)" 등)
    '파트 표시 뒤에 오는 한글 이름'이라는 공통점만으로 읽는다. "~영상입니다." 같은 안내 문장은 버린다. */
@@ -550,10 +726,10 @@ function perfArticle(p,withBook,fallback){const src=imgSrc(p.poster),sl=setlistE
 
 /* ── 첫 화면 ── */
 function renderHome(){
- const rec=recruitOn()?C.recruit:null,ups=upcoming(),main=ups.find(p=>p.kind!=='joint')||ups[0]||null;
+ const rec=demo?null:(recruitOn()?C.recruit:null),ups=demo?[demo]:upcoming(),main=ups.find(p=>themeOf(p)!=='joint')||ups[0]||null;
  /* 모집 모드에서는 모집 안내가 맨 위 자리를 차지하고, 다가오는 공연은 모두 아래 목록으로 내려간다 */
  const up=rec?null:main,others=rec?ups:ups.filter(p=>p!==up),feat=rec?null:(up||sorted().filter(p=>!isUp(p))[0]||null),src=rec?imgSrc(rec.poster):feat?imgSrc(feat.poster):'';
- const upName=up?T('hero.up',{종류:kindLabel(up)||T('w.show')}):'',recTitle=rec?(rec.title||T('rc.eyebrow')):'';
+ const upName=up?T('hero.up',{종류:kindLabel(up)||kindLabel({kind:themeOf(up)})||T('w.show')}):'',recTitle=rec?(rec.title||T('rc.eyebrow')):'';
  document.querySelectorAll('#stage .face').forEach(f=>{f.replaceChildren(src?el('img',{src,alt:(rec?recTitle:feat.title)+' 포스터'}):el('div',{class:'ph'},logoSvg(),el('span',{text:rec?T('rc.eyebrow'):feat?T('ph.wait'):T('ph.soon')})))});
  if(src){const im=new Image();im.onload=()=>$('stage').style.setProperty('--ar',Math.min(1.25,Math.max(.6,im.naturalWidth/im.naturalHeight)).toFixed(3));im.src=src}else $('stage').style.removeProperty('--ar');
  $('h-title').textContent=rec?recTitle:feat?feat.title:T('hero.none');
@@ -587,10 +763,15 @@ function renderHome(){
   const a=el('a',{href,target:'_blank',rel:'noopener','aria-label':'노래얼 소개 영상 재생',onclick:e=>{if(mode!=='api')return;e.preventDefault();a.replaceWith(frame('https://www.youtube-nocookie.com/embed/'+iv+'?autoplay=1','노래얼 소개 영상'))}},
    ytImg(iv,['maxresdefault','hqdefault']));
   $('intro-screen').replaceChildren(a)}
+ /* 포스터 영상이 있으면 조각 대신 영상을 걸고, 스크롤에 맞춰 장면을 옮긴다 */
+ const stg=$('stage'),pv=up&&isVid(up.pv)?up.pv:'';let vd=stg.querySelector('video.pvid');
+ if(pv){if(!vd||vd.dataset.src!==pv){if(vd)vd.remove();vd=el('video',{class:'pvid',playsinline:'',preload:'auto','aria-label':up.title+' 포스터 영상'});vd.muted=true;vd.dataset.src=pv;if(src)vd.poster=src;vd.onloadedmetadata=()=>{if(vd.videoWidth)stg.style.setProperty('--ar',Math.min(1.25,Math.max(.5,vd.videoWidth/vd.videoHeight)).toFixed(3))};vd.onerror=()=>{vd.remove();stg.classList.remove('hasv')};vd.src=pv;stg.prepend(vd)}stg.classList.add('hasv')}
+ else{if(vd)vd.remove();stg.classList.remove('hasv')}
+ setSeason(up);$('demo-bar').hidden=!demo;if(demo)$('demo-name').textContent='테스트 미리보기 · '+demo.title;
 }
 
 /* ── 이전 공연 · 사진 ── */
-let q='',who='',showId='',galleryY=0;
+let q='',who='',showId='',galleryY=0,demo=null;
 const perfSongs=p=>[...new Set((p.videos||[]).map(v=>songTitle(v.t)).concat((p.setlist||[]).filter(s=>s.h==null).map(s=>(songTitle(s.t)+' '+(s.a||'')).trim())))];
 function galleryCard(p,why){const src=imgSrc(p.poster),id=ytId(((p.videos||[])[0]||{}).u),y=perfYear(p);
  return el('a',{class:'gcard',href:'#show-'+p.id,onclick:()=>{galleryY=scrollY}},
@@ -634,15 +815,20 @@ function renderPhotos(){const box=$('photo-grid'),list=C.photos.filter(p=>imgSrc
 /* ── 저장 ── */
 async function save(msg){try{if(mode==='api')await api('/api/content',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(C)});else localStorage.setItem(KEY,JSON.stringify(C));render();toast(msg||'저장했다')}
  catch(e){render();toast(mode==='api'?'저장하지 못했다: '+e.message:'이 기기에 저장하지 못했다. 사진 용량이 큰 경우 장수를 줄여 달라.')}}
-function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('변환 실패')),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('이미지를 읽지 못했다'))};im.src=u})}
-async function storeImage(file){const blob=await shrink(file,mode==='api'?2000:1000);
+function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('변환 실패')),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('이미지를 읽지 못했다'))};im.src=u})}
+async function storeVideo(file){if(!/^video\/(mp4|webm)$/.test(file.type))throw new Error('mp4 또는 webm 영상만 올릴 수 있다');
+ if(mode!=='api')return URL.createObjectURL(file);if(file.size>4300000)throw new Error('포스터 영상이 4.3MB를 넘는다. 길이나 화질을 줄여 달라');
+ return (await api('/api/upload',{method:'POST',headers:{'content-type':file.type},body:file})).url}
+function videoStill(file){return new Promise((res,rej)=>{const v=document.createElement('video'),u=URL.createObjectURL(file);v.muted=true;v.playsInline=true;v.preload='auto';v.onloadedmetadata=()=>{v.currentTime=Math.max(0,(v.duration||1)-.08)};
+ v.onseeked=()=>{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('장면을 뽑지 못했다')),'image/jpeg',.9)};v.onerror=()=>rej(new Error('영상을 읽지 못했다'));v.src=u})}
+async function storeImage(file,max){const blob=await shrink(file,max||(mode==='api'?2000:1000));
  if(mode==='api')return (await api('/api/upload',{method:'POST',headers:{'content-type':'image/jpeg'},body:blob})).url;
  return await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob)})}
 
 /* ── 관리자 ── */
 function logout(){authed=false;token='';try{sessionStorage.removeItem('noraeol-token')}catch(e){}closeForm();renderAdmin()}
 function armDelete(btn,fn){if(btn.dataset.armed){fn();return}btn.dataset.armed='1';const t=btn.textContent;btn.textContent='한 번 더 누르면 삭제';setTimeout(()=>{delete btn.dataset.armed;btn.textContent=t},3000)}
-function renderAdmin(){$('adm-login').hidden=authed;$('adm-panel').hidden=!authed;$('lg-note').hidden=mode==='api';if(!authed)return;fillTx();
+function renderAdmin(){$('adm-login').hidden=authed;$('adm-panel').hidden=!authed;$('lg-note').hidden=mode==='api';if(!authed)return;fillTx();{const ts=$('ts-perf'),cur=ts.value;ts.replaceChildren(el('option',{value:'',text:'공연 고르기'}),...sorted().map(p=>el('option',{value:p.id,text:p.title})));ts.value=cur}
  $('adm-state').textContent=mode==='api'?(apiErr?'서버 저장소 설정이 끝나지 않았다: '+apiErr:'서버 저장소에 연결됨. 저장하면 사이트를 여는 모든 사람에게 반영된다.'):'미리보기 화면이라 이 기기에만 저장된다. Vercel에 배포하면 서버에 저장된다.';
  if(document.activeElement!==$('bk-url'))$('bk-url').value=C.booking.url||'';
  if(document.activeElement!==$('ln-insta'))$('ln-insta').value=C.links.insta||'';if(document.activeElement!==$('ln-yt'))$('ln-yt').value=C.links.youtube||'';
@@ -680,23 +866,29 @@ $('ig-go').onclick=async e=>{const b=e.currentTarget;b.disabled=true;
 function pickPoster(id){const inp=el('input',{type:'file',accept:'image/*'});inp.onchange=async()=>{const f=inp.files[0],p=C.performances.find(x=>x.id===id);if(!f||!p)return;
  toast('포스터를 올리는 중');try{p.poster=await storeImage(f);await save('포스터를 올렸다')}catch(err){toast('포스터를 올리지 못했다: '+(err&&err.message||''))}};inp.click()}
 const toLines=(a,f)=>(a||[]).map(f).join('\n');
-function openForm(p){p=p||{};editId=p.id||null;editPoster=p.poster||'';editVideos=p.videos||[];editRev=!!p.rev;editTidy=!!p.tidy;editDate=p.date||'';
+let editBands=[],editPv='';
+function renderBands(){$('f-bands').replaceChildren(...editBands.map((b,i)=>{const nm=el('input',{type:'text',placeholder:'밴드 이름','aria-label':'밴드 '+(i+1)+' 이름',value:b.n||''});nm.oninput=()=>{b.n=nm.value};const fi=el('input',{type:'file',accept:'image/*','aria-label':'밴드 '+(i+1)+' 로고'});fi.onchange=()=>{b.file=fi.files[0]||null};
+ return el('div',{class:'bandrow'},imgSrc(b.logo)?el('img',{src:b.logo,alt:''}):el('span',{class:'nologo',text:'로고 없음'}),nm,fi,el('button',{class:'b warn',type:'button',text:'빼기',onclick:()=>{editBands.splice(i,1);renderBands()}}))}))}
+$('f-band-add').onclick=()=>{editBands.push({n:'',logo:''});renderBands();const r=$('f-bands').lastChild;if(r)r.querySelector('input').focus()};
+function openForm(p){p=p||{};editId=p.id||null;editBands=(p.bands||[]).map(b=>({n:b.n||'',logo:b.logo||''}));editPv=p.pv||'';renderBands();$('f-pv').value='';$('f-pv-del').checked=false;$('f-pv-delw').hidden=!editPv;$('f-pv-now').textContent=editPv?'포스터 영상이 등록되어 있다. 새 파일을 고르면 교체된다.':'등록된 포스터 영상이 없다. mp4 또는 webm, 4.3MB 이하.';editPoster=p.poster||'';editVideos=p.videos||[];editRev=!!p.rev;editTidy=!!p.tidy;editDate=p.date||'';
  $('f-title').value=p.title||'';$('f-venue').value=p.venue||'';$('f-date').value=/^\d{4}-\d{2}-\d{2}$/.test(p.date||'')?p.date:'';$('f-time').value=p.time||'';$('f-desc').value=p.desc||'';$('f-poster').value='';
  $('f-poster-now').textContent=editPoster?'포스터가 등록되어 있다. 새 파일을 고르면 교체된다.':'아직 포스터가 없다. 인스타그램에 올린 포스터 파일을 여기에 올린다.';
  $('f-setlist').value=toLines(p.setlist,s=>s.h!=null?'# '+s.h:[s.t,s.a,s.u].filter(Boolean).join(' | '));
  $('f-sessions').value=toLines(p.sessions,s=>s.part+' | '+s.names);$('f-videos').value=toLines(p.videos,v=>v.t+' | '+v.u);
- $('f-playlist').value=p.playlist||'';$('f-upcoming').checked=!!p.upcoming;$('f-kind').value=p.kind==='joint'?'joint':'regular';$('f-book').value=p.book||'';$('pf-form').hidden=false;$('f-title').focus();$('pf-form').scrollIntoView({block:'start'})}
+ $('f-playlist').value=p.playlist||'';$('f-upcoming').checked=!!p.upcoming;$('f-kind').value=[...$('f-kind').options].some(o=>o.value===p.kind)?p.kind:'';$('f-book').value=p.book||'';$('pf-form').hidden=false;$('f-title').focus();$('pf-form').scrollIntoView({block:'start'})}
 function closeForm(){$('pf-form').hidden=true;editId=null;editVideos=[]}
 const lines=v=>v.split('\n').map(s=>s.trim()).filter(Boolean);
 $('pf-new').onclick=()=>openForm(null);$('pf-cancel').onclick=closeForm;
 $('pf-form').addEventListener('submit',async e=>{e.preventDefault();const title=$('f-title').value.trim();if(!title){toast('공연명을 입력해 달라');return}
  const btn=$('pf-save');btn.disabled=true;btn.textContent='저장 중';
  try{let poster=editPoster;const f=$('f-poster').files[0];if(f)poster=await storeImage(f);const old=editVideos;
+  let pv=$('f-pv-del').checked?'':editPv;const vf=$('f-pv').files[0];if(vf){pv=await storeVideo(vf);if(!poster){try{poster=await storeImage(await videoStill(vf))}catch(e){}}}
+  const bands=[];for(const b of editBands){const n=(b.n||'').trim();if(!n&&!b.file&&!b.logo)continue;bands.push({n,logo:b.file?await storeImage(b.file,400):b.logo})}
   const p={id:editId||('p'+Date.now().toString(36)),title,venue:$('f-venue').value.trim(),date:$('f-date').value||(/^\d{4}$/.test(editDate)?editDate:''),time:$('f-time').value.trim(),desc:$('f-desc').value.trim(),poster,
    setlist:lines($('f-setlist').value).map(l=>{if(l[0]==='#')return{h:l.slice(1).trim()};const a=l.split('|').map(s=>s.trim());let u=a[2]||'',ar=a[1]||'';if(!u&&/^https?:/i.test(ar)){u=ar;ar=''}return{t:a[0],a:ar,u:url(u)}}),
    sessions:lines($('f-sessions').value).map(l=>{const i=l.indexOf('|');return i<0?{part:'',names:l}:{part:l.slice(0,i).trim(),names:l.slice(i+1).trim()}}),
    videos:lines($('f-videos').value).map(l=>{const i=l.lastIndexOf('|');return i<0?{t:'공연 영상',u:url(l)}:{t:l.slice(0,i).trim(),u:url(l.slice(i+1))}}).filter(v=>v.u).map(v=>{const o=old.find(x=>x.u===v.u);return o&&o.d?Object.assign(v,{d:o.d}):v}),
-   playlist:url($('f-playlist').value),upcoming:$('f-upcoming').checked,kind:$('f-kind').value,book:url($('f-book').value),rev:editRev,tidy:editTidy};
+   playlist:url($('f-playlist').value),upcoming:$('f-upcoming').checked,kind:$('f-kind').value,book:url($('f-book').value),rev:editRev,tidy:editTidy,bands,pv};
   const i=C.performances.findIndex(x=>x.id===p.id);if(i<0)C.performances.push(p);else C.performances[i]=p;
   closeForm();await save('공연을 저장했다')}
  catch(err){toast('저장하지 못했다: '+(err&&err.message||'알 수 없는 오류'))}
@@ -797,6 +989,9 @@ function txScreens(){const F=txField,A=t=>el('span',{class:'m-auto',text:t}),W=t
   S('',W('아래 소제목 셋은 첫 화면의 공연 정보에도 똑같이 쓰인다'),F('h.videos','','big'),F('v.open'),R(P('영상'),P('영상'),P('영상')),F('ar.mark','세션 이름으로 찾아 들어왔을 때 나오는 안내'),W('영상이 없을 때'),F('ar.nov.b'),F('ar.nov.t')),
   S('',F('h.setlist','','big'),R(L(A('01  곡 제목')),F('sl.listen','영상 링크가 있을 때'),F('sl.search','링크가 없을 때'))),
   S('',F('h.sessions','','big'),A('보컬 이름 · 기타 이름 · 드럼 이름'))]],
+ ['공연 종류',[
+  S('',W('첫 화면이 열릴 때 가장 먼저 나오는 영문. 두 줄은 / 로 나눈다'),F('s.open','','big')),
+  S('',W('공연 종류별 이름(왼쪽)과, 여는 영문이 바뀌어 나오는 영문 제목(오른쪽)'),R(F('k.woff'),F('s.woff','','big')),R(F('k.soff'),F('s.soff','','big')),R(F('k.sreg'),F('s.sreg','','big')),R(F('k.foff'),F('s.foff','','big')),R(F('k.wreg'),F('s.wreg','','big')),R(L(A('연합공연 이름은 공연 아카이브 화면에서 고친다')),F('s.joint','{밴드}에 참가 밴드 이름이 들어간다','big')))]],
  ['갤러리',[
   S('',F('ga.eb','','eb'),F('ga.h','','big'),F('ga.p')),
   S('',F('vl.h','','big'),F('vl.p'),R(P('영상',F('vl.item'),A('· 영상 제목')),P('영상'),P('영상')),W('얼로그가 없을 때'),F('vl.none.b'),F('vl.none.t')),
@@ -817,21 +1012,28 @@ $('tx-find').addEventListener('input',e=>{const q=e.target.value.trim().toLowerC
  if(first){const scr=first.closest('.m-scr');if(scr)txShow([...document.querySelectorAll('#tx-box .m-scr')].indexOf(scr))}
  $('tx-found').textContent=q?(n?'찾은 칸 '+n+'개에 굵은 테두리를 둘렀다. 다른 화면에도 있으면 화면 버튼을 눌러 본다.':'맞는 칸이 없다.'):''});
 $('tx-save').onclick=()=>{const o={};txF.forEach((x,k)=>{const v=x.f.value.replace(/\r/g,'').trim();if(v&&v!==TXD[k])o[k]=v.slice(0,3000)});C.text=o;txDirty=false;if(document.activeElement)document.activeElement.blur();save('문구를 저장했다')};
+/* 테스트: 저장하지 않고, 이 브라우저에서만 예시 공연을 다가오는 공연처럼 걸어 본다 */
+const demoPerf=k=>({id:'demo',title:'예시 · '+(k==='joint'?T('k.joint'):T('k.'+KINDS[k].k)),kind:k,date:new Date(Date.now()+39*864e5).toISOString().slice(0,10),time:'오후 7시',venue:'공연 장소 (예시)',desc:'테스트용 예시 공연이다. 저장되지 않으며 이 화면에서만 보인다.',poster:'',
+ setlist:[{h:'1부'},{t:'첫 번째 곡',a:'가수',u:''},{t:'두 번째 곡',a:'가수',u:''},{h:'2부'},{t:'세 번째 곡',a:'가수',u:''}],sessions:[{part:'보컬',names:'이름, 이름'},{part:'기타',names:'이름'},{part:'드럼',names:'이름'}],videos:[],bands:k==='joint'?[{n:'밴드 A'},{n:'밴드 B'},{n:'밴드 C'}]:[]});
+function runDemo(p){demo=p;played=true;if(location.hash!=='#home'){location.hash='#home';route()}render();window.scrollTo(0,0);if(still)return;prepOpening();startOpening()}
+$('ts-list').replaceChildren(...Object.keys(KINDS).map(k=>el('button',{class:'b ghost',type:'button',text:k==='joint'?TXD['k.joint']:TXD['k.'+KINDS[k].k],onclick:()=>runDemo(demoPerf(k))})));
+$('ts-go').onclick=()=>{const p=C.performances.find(x=>x.id===$('ts-perf').value);if(!p){toast('미리 볼 공연을 골라 달라');return}runDemo(Object.assign({},p,{id:'demo'}))};
+$('demo-again').onclick=()=>{if(demo)runDemo(demo)};$('demo-end').onclick=()=>{demo=null;clearOpening();render();location.hash='#admin'};
 $('tx-reset').onclick=e=>armDelete(e.currentTarget,()=>{C.text={};txDirty=false;save('모든 문구를 기본으로 되돌렸다')});
 
 /* ── 화면 전환 · 스크롤 · 테마 ── */
 function render(){applyText();buildPeople();renderHome();renderArchive();renderDetail();renderPhotos();renderVlog();renderAdmin()}
 const VIEWS=['home','archive','gallery','admin'];
 function route(){const h=location.hash.slice(1),sid=h.startsWith('show-')?h.slice(5):'',v=sid?'archive':(h==='photos'||h==='vlog')?'gallery':VIEWS.includes(h)?h:'home',prev=showId;showId=sid;
- VIEWS.forEach(x=>$('view-'+x).hidden=x!==v);renderDetail();
+ VIEWS.forEach(x=>$('view-'+x).hidden=x!==v);renderDetail();if(v==='home'&&fx.kind){if(!fx.w)fxSize();fxStart();armOpening();if(!opening&&!armT)fitSeason()}
  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(route.last!==undefined&&(route.last!==v||prev!==sid))window.scrollTo(0,(v==='archive'&&!sid&&prev)?galleryY:0);route.last=v;onScroll()}
-const hero=$('hero'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let tick=false;
+let tick=false;
 function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;$('totop').classList.toggle('off',scrollY<600);if($('view-home').hidden)return;
- const travel=(hero.offsetHeight-innerHeight)*.82,p=still?1:Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/Math.max(1,travel)));hero.style.setProperty('--p',p.toFixed(4));
+ const travel=(hero.offsetHeight-innerHeight)*.82,p=still?1:Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/Math.max(1,travel)));hero.style.setProperty('--p',p.toFixed(4));heroP=p;
  const it=$('intro');if(!it.hidden){const q=still?1:Math.min(1,Math.max(0,(innerHeight-it.getBoundingClientRect().top)/(innerHeight*.85)));it.style.setProperty('--q',q.toFixed(4))}})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);addEventListener('hashchange',route);
-$('loader').onclick=()=>{$('loader').remove();hero.classList.remove('first')};setTimeout(()=>hero.classList.remove('first'),5600);
+$('loader').onclick=()=>{$('loader').remove();hero.classList.remove('first');if(armT)startOpening()};setTimeout(()=>hero.classList.remove('first'),5600);
 $('totop').onclick=()=>window.scrollTo({top:0,behavior:still?'auto':'smooth'});
 $('theme').onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('noraeol-theme',n)}catch(e){}};
 render();route();
