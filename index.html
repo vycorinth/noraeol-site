@@ -373,6 +373,7 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 .adm ul.items .nm{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.adm ul.items small{color:var(--muted);display:block}
 .pill{font-size:12px;background:var(--crimson);color:#fff;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .fontrow{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}.fontrow b{font-weight:500}.fontrow small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.fontrow input[type=file]{grid-column:1/-1;min-width:0;max-width:100%}.fontrow .smp{grid-column:1/-1;font-size:24px;line-height:1.35;margin:2px 0 0;overflow-wrap:anywhere}.fontrow .b{min-height:38px;padding:6px 12px}.colrow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}.colrow label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400}.colrow input[type=color]{width:44px;height:38px;padding:2px;border:1px solid var(--line);background:var(--paper);cursor:pointer}.colrow small{display:inline}
+.adm ul.items li.ordli{display:block;background:var(--paper);padding:14px;border:1px solid var(--ink)}.ord{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.ord li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);cursor:grab}.ord li.drag{opacity:.4}.ord li.over{box-shadow:0 -3px 0 var(--crimson-hi)}.ord .hd{color:var(--muted)}.ord .no{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}.ord .nm{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.ord .b{min-height:40px;min-width:44px;padding:6px 10px}.ord .b:disabled{opacity:.3;cursor:default}
 .bandrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.adm .bandrow input[type=text]{flex:1 1 160px;width:auto}.bandrow input[type=file]{flex:1 1 200px;min-width:0}.bandrow img,.bandrow .nologo{width:44px;height:44px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}.bandrow .nologo{display:grid;place-items:center;font-size:10px;color:#66635d;text-align:center;line-height:1.1}
 .adm .chk{display:flex;align-items:center;gap:8px;margin-top:14px}.adm .chk input{width:20px;height:20px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
@@ -883,6 +884,7 @@ function renderAdmin(){$('adm-login').hidden=authed;$('adm-panel').hidden=!authe
  $('adm-perfs-n').textContent='등록된 공연 '+C.performances.length+'개 (눌러서 펼치기·접기)';
  const pl=$('adm-perfs');pl.replaceChildren(...(sorted().length?sorted().map(p=>el('li',{},el('span',{class:'nm'},p.title,isUp(p)?el('span',{class:'pill',text:'다가오는 공연'}):null,el('small',{text:[fmtDate(p.date),kindLabel(p),p.venue,imgSrc(p.poster)?'':'포스터 없음'].filter(Boolean).join(' · ')})),
   el('button',{class:'b ghost',type:'button',text:imgSrc(p.poster)?'포스터 교체':'포스터 올리기',onclick:()=>pickPoster(p.id)}),
+  (p.videos||[]).length>1?el('button',{class:'b ghost',type:'button',text:'곡 순서',onclick:e=>openOrder(p.id,e.currentTarget.closest('li'))}):null,
   (p.videos||[]).length>1?el('button',{class:'b ghost',type:'button',text:'순서 뒤집기',onclick:()=>{const x=C.performances.find(y=>y.id===p.id);if(x){flip(x);save('영상과 셋리스트 순서를 뒤집었다')}}}):null,
   el('button',{class:'b ghost',type:'button',text:'수정',onclick:()=>openForm(C.performances.find(x=>x.id===p.id))}),
   el('button',{class:'b warn',type:'button',text:'삭제',onclick:e=>armDelete(e.currentTarget,()=>{C.performances=C.performances.filter(x=>x.id!==p.id);save('공연을 삭제했다')})}))):[el('li',{},el('span',{class:'nm',style:'color:var(--muted)',text:'등록된 공연이 없다. 아래에서 유튜브 플레이리스트를 불러오거나 새 공연을 추가한다.'}))]));
@@ -964,6 +966,17 @@ $('ph-add').onclick=async()=>{const fs=[...$('ph-files').files];if(!fs.length){t
 
 /* 유튜브 불러오기: 플레이리스트 하나가 공연 하나가 된다. 영상 제목은 셋리스트로, 설명란은 영상별 설명으로 들어간다. */
 /* 채널에서 공연 영상을 순서대로 올리면 플레이리스트 맨 위가 마지막 곡이 된다. 그래서 가져올 때 역순으로 뒤집는다. */
+/* 곡 순서 고치기: 화살표나 끌어서 옮기고 저장한다. 셋리스트가 영상 목록과 같은 곡들이면 같은 순서로 따라 바꾼다. */
+function openOrder(id,li){const p=C.performances.find(x=>x.id===id);if(!p||!li)return;document.querySelectorAll('#adm-perfs .ordli').forEach(x=>x.remove());
+ let arr=(p.videos||[]).slice(),drag=-1;const ol=el('ol',{class:'ord'}),box=el('li',{class:'ordli'});
+ const move=(i,j,focus)=>{if(j<0||j>=arr.length||i===j)return;const x=arr.splice(i,1)[0];arr.splice(j,0,x);draw();if(focus){const b=ol.children[j]&&ol.children[j].querySelector(focus);if(b&&!b.disabled)b.focus();else{const o=ol.children[j].querySelector('button:not(:disabled)');if(o)o.focus()}}};
+ const draw=()=>ol.replaceChildren(...arr.map((v,i)=>{const name=songTitle(v.t)||v.t||'제목 없음',r=el('li',{draggable:'true'},el('span',{class:'hd','aria-hidden':'true',text:'⠿'}),el('span',{class:'no',text:String(i+1).padStart(2,'0')}),el('span',{class:'nm',text:name}),
+   el('button',{class:'b ghost up',type:'button','aria-label':name+' 위로',text:'▲',disabled:i===0?'':null,onclick:()=>move(i,i-1,'.up')}),el('button',{class:'b ghost dn',type:'button','aria-label':name+' 아래로',text:'▼',disabled:i===arr.length-1?'':null,onclick:()=>move(i,i+1,'.dn')}),
+   el('button',{class:'b ghost',type:'button','aria-label':name+' 맨 위로',text:'맨 위',disabled:i===0?'':null,onclick:()=>move(i,0)}));
+  r.ondragstart=e=>{drag=i;r.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(i))}catch(x){}};r.ondragend=()=>{drag=-1;r.classList.remove('drag')};r.ondragover=e=>{if(drag>=0){e.preventDefault();r.classList.add('over')}};r.ondragleave=()=>r.classList.remove('over');r.ondrop=e=>{e.preventDefault();const d=drag;drag=-1;if(d>=0)move(d,i)};return r}));
+ box.append(el('p',{class:'hint',style:'margin:0 0 8px',text:'‘'+p.title+'’의 곡 순서. ▲▼를 누르거나 줄을 끌어서 옮긴 뒤 ‘순서 저장’을 누른다.'}),ol,el('div',{style:'display:flex;flex-wrap:wrap;gap:8px;margin-top:10px'},
+  el('button',{class:'b',type:'button',text:'순서 저장',onclick:()=>{const x=C.performances.find(y=>y.id===id);if(!x)return;const sl=x.setlist||[],us=new Set(arr.map(v=>v.u));x.videos=arr;if(sl.length&&!sl.some(q=>q.h!=null)&&sl.every(q=>q.u&&us.has(q.u))){const pos=new Map(arr.map((v,k)=>[v.u,k]));x.setlist=sl.slice().sort((a,b)=>pos.get(a.u)-pos.get(b.u))}save('곡 순서를 바꿨다')}}),
+  el('button',{class:'b ghost',type:'button',text:'취소',onclick:()=>box.remove()})));draw();li.after(box);box.scrollIntoView({block:'nearest'})}
 function flip(p){p.videos=(p.videos||[]).slice().reverse();const s=p.setlist||[];if(s.length&&!s.some(x=>x.h!=null))p.setlist=s.slice().reverse();p.rev=true}
 /* 가져온 공연 정리: 순서를 뒤집고, 설명란의 "2026년 9월 19일 세시봉에서 진행된…"에서 실제 공연 날짜와 장소를 읽는다.
    설명란에 날짜가 없고 올린 해가 제목의 해와 다르면 제목의 해만 남긴다. */
