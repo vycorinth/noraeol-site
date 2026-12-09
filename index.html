@@ -369,7 +369,7 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 .adm ul.items li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .adm ul.items .nm{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.adm ul.items small{color:var(--muted);display:block}
 .pill{font-size:12px;background:var(--crimson);color:#fff;padding:2px 8px;margin-left:6px;vertical-align:middle}
-.fontrow{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}.fontrow b{font-weight:500}.fontrow small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.fontrow input[type=file]{grid-column:1/-1;min-width:0;max-width:100%}.fontrow .smp{grid-column:1/-1;font-size:24px;line-height:1.35;margin:2px 0 0;overflow-wrap:anywhere}.fontrow .b{min-height:38px;padding:6px 12px}
+.fontrow{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}.fontrow b{font-weight:500}.fontrow small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.fontrow input[type=file]{grid-column:1/-1;min-width:0;max-width:100%}.fontrow .smp{grid-column:1/-1;font-size:24px;line-height:1.35;margin:2px 0 0;overflow-wrap:anywhere}.fontrow .b{min-height:38px;padding:6px 12px}.colrow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}.colrow label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400}.colrow input[type=color]{width:44px;height:38px;padding:2px;border:1px solid var(--line);background:var(--paper);cursor:pointer}.colrow small{display:inline}
 .bandrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.adm .bandrow input[type=text]{flex:1 1 160px;width:auto}.bandrow input[type=file]{flex:1 1 200px;min-width:0}.bandrow img,.bandrow .nologo{width:44px;height:44px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}.bandrow .nologo{display:grid;place-items:center;font-size:10px;color:#66635d;text-align:center;line-height:1.1}
 .adm .chk{display:flex;align-items:center;gap:8px;margin-top:14px}.adm .chk input{width:20px;height:20px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
@@ -449,9 +449,9 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <div id="tx-box"></div>
 <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="b" id="tx-save" type="button">문구 저장</button><button class="b ghost" id="tx-reset" type="button">모두 기본 문구로</button></div></section>
 
-<section class="card"><h2>폰트</h2><p class="hint">자리마다 다른 폰트 파일(woff2, woff, ttf, otf)을 올려 글꼴을 바꾼다. 파일을 고르면 저장하기 전에도 지금 이 브라우저에 바로 적용되므로, 사이트를 돌아다니며 어떻게 보이는지 미리 볼 수 있다. 마음에 들면 ‘폰트 저장’을 눌러야 방문자에게 반영된다. 한글 폰트는 용량이 커서 woff2를 권하고, 파일 하나는 4.3MB까지 올릴 수 있다. 사이트에 쓸 권리가 있는 폰트만 올린다.</p>
+<section class="card"><h2>폰트·글자색</h2><p class="hint">자리마다 다른 폰트 파일(woff2, woff, ttf, otf)을 올려 글꼴을 바꾸고, 그 옆에서 글자색도 고른다. 글자색은 밝은 화면용과 어두운 화면용을 따로 정하며, 한쪽만 정하면 다른 쪽은 기본 색이 그대로 쓰인다. 파일을 고르면 저장하기 전에도 지금 이 브라우저에 바로 적용되므로, 사이트를 돌아다니며 어떻게 보이는지 미리 볼 수 있다. 마음에 들면 ‘폰트·색 저장’을 눌러야 방문자에게 반영된다. 한글 폰트는 용량이 커서 woff2를 권하고, 파일 하나는 4.3MB까지 올릴 수 있다. 사이트에 쓸 권리가 있는 폰트만 올린다.</p>
 <div id="ft-list"></div><p class="hint" id="ft-note" role="status" style="margin:10px 0 0"></p>
-<div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="b" id="ft-save" type="button">폰트 저장</button><button class="b ghost" id="ft-view" type="button">사이트에서 미리보기</button><button class="b ghost" id="ft-cancel" type="button">미리보기 취소</button><button class="b ghost" id="ft-reset" type="button">모두 기본 폰트로</button></div></section>
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="b" id="ft-save" type="button">폰트·색 저장</button><button class="b ghost" id="ft-view" type="button">사이트에서 미리보기</button><button class="b ghost" id="ft-cancel" type="button">미리보기 취소</button><button class="b ghost" id="ft-reset" type="button">모두 기본값으로</button></div></section>
 
 <section class="card"><h2>테스트</h2><p class="hint">다가오는 공연이 있을 때의 첫 화면을 공연 종류별로 미리 본다. 예시 공연은 저장되지 않고 지금 이 브라우저에서만 보이므로 방문자에게는 영향이 없다. 미리보기 화면 왼쪽 아래의 ‘끝내기’를 누르면 여기로 돌아온다.</p>
 <label for="ts-pv">포스터 영상을 넣어 보기 (선택) — 고른 영상은 저장되지 않고 아래 예시 공연에만 붙는다</label><input type="file" id="ts-pv" accept="video/mp4,video/webm">
@@ -492,7 +492,7 @@ footer a.adm-link{color:var(--muted);font-size:13px}
 .totop:hover{background:var(--ink);color:var(--paper)}.totop.off{opacity:0;transform:translateY(10px);pointer-events:none}
 </style>
 <button class="totop off" id="totop" type="button" aria-label="맨 위로 올라가기" data-t="totop">↑ 맨 위로</button>
-<div id="font-bar" hidden><span>폰트 미리보기 중 · 아직 저장되지 않았다</span><button class="b" id="font-back" type="button">관리자 모드로</button></div>
+<div id="font-bar" hidden><span>폰트·글자색 미리보기 중 · 아직 저장되지 않았다</span><button class="b" id="font-back" type="button">관리자 모드로</button></div>
 <div id="demo-bar" hidden><span id="demo-name"></span><button class="b" id="demo-again" type="button">다시 재생</button><button class="b" id="demo-end" type="button">끝내기</button></div>
 <div id="toast" role="status" hidden></div>
 
@@ -505,7 +505,7 @@ const DEF={booking:{url:''},links:{insta:'https://www.instagram.com/no.raeol/',y
  intro:'https://youtu.be/xyZh-I4FPmQ',
  vlogs:['TrtRTHDu2nc','hgeyX9er59I','I9oN45pBn8c','vBkST2PfEAw','6HdtUqUkleM','wLcHc3X8Uws'].map(id=>({t:'',u:'https://youtu.be/'+id}))};
 const clone=o=>JSON.parse(JSON.stringify(o));
-const norm=o=>({booking:{url:(o&&o.booking&&o.booking.url)||''},links:Object.assign({},DEF.links,o&&o.links),performances:Array.isArray(o&&o.performances)?o.performances:[],photos:Array.isArray(o&&o.photos)?o.photos:[],recruit:Object.assign({},DEF.recruit,o&&o.recruit),intro:(o&&typeof o.intro==='string')?o.intro:DEF.intro,vlogs:Array.isArray(o&&o.vlogs)?o.vlogs:clone(DEF.vlogs),text:(o&&o.text&&typeof o.text==='object'&&!Array.isArray(o.text))?o.text:{},fonts:(o&&o.fonts&&typeof o.fonts==='object'&&!Array.isArray(o.fonts))?o.fonts:{}});
+const norm=o=>({booking:{url:(o&&o.booking&&o.booking.url)||''},links:Object.assign({},DEF.links,o&&o.links),performances:Array.isArray(o&&o.performances)?o.performances:[],photos:Array.isArray(o&&o.photos)?o.photos:[],recruit:Object.assign({},DEF.recruit,o&&o.recruit),intro:(o&&typeof o.intro==='string')?o.intro:DEF.intro,vlogs:Array.isArray(o&&o.vlogs)?o.vlogs:clone(DEF.vlogs),text:(o&&o.text&&typeof o.text==='object'&&!Array.isArray(o.text))?o.text:{},fonts:(o&&o.fonts&&typeof o.fonts==='object'&&!Array.isArray(o.fonts))?o.fonts:{},colors:(o&&o.colors&&typeof o.colors==='object'&&!Array.isArray(o.colors))?o.colors:{}});
 /* mode: 'local' = 미리보기(서버 없음, 이 기기에만 저장) · 'api' = Vercel 배포(서버 저장) */
 let C=clone(DEF),mode='local',apiErr='',token='',authed=false,editId=null,editPoster='',editVideos=[],editRev=false,editTidy=false,editDate='';
 try{const s=localStorage.getItem(KEY);if(s)C=norm(JSON.parse(s))}catch(e){}
@@ -1068,24 +1068,32 @@ const FDEF={season:"'Anton','Impact','Haettenschweiler','IBM Plex Sans KR',sans-
 const FTYPE={woff2:'font/woff2',woff:'font/woff',ttf:'font/ttf',otf:'font/otf'},fontExt=n=>((/\.([a-z0-9]+)$/i.exec(n||'')||[])[1]||'').toLowerCase();
 let fontDraft={};const fontUrl=u=>(typeof u==='string'&&(/^https:\/\//i.test(u)||u.startsWith('blob:')))?u:'',fhash=u=>{let h=0;for(let i=0;i<u.length;i++)h=(h*31+u.charCodeAt(i))|0;return(h>>>0).toString(36)};
 const fontNow=k=>{const d=fontDraft[k];if(d)return d.reset?null:d;const f=(C.fonts||{})[k];return f&&fontUrl(f.url)?f:null},fontFam=(k,f)=>"'nf-"+k+'-'+fhash(f.url)+"'",fontBase=k=>FDEF[k]||FDEF.body;
-const ftRows=new Map();
+const ftRows=new Map();document.body.append($('font-style'));
+/* 글자색: 자리마다 밝은 화면용과 어두운 화면용을 따로 둔다. 배경이 정해진 자리(영문 제목, 노래얼 소개)는 한 가지만 쓴다. */
+const CSEL={body:'body',display:'h1:not(.h-title),h2,h3,.facts dd,.book p,.empty b,.gcard b,.social b',nav:'.top,.top a,.brand b',brush:'.hero .h-title',season:'#h-season,#h-season .l2',about:'.about,.about p,.about .lead,.about h2,.about dt,.about dd,.about dd small',archive:'#view-archive,#view-archive h1,#view-archive h2,#view-archive p,#view-archive .gcard b',gallery:'#view-gallery,#view-gallery h1,#view-gallery h2,#view-gallery p'},CONE={season:1,about:1};
+let colDraft={};const hex=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v.toLowerCase():'',colNow=k=>{const a=(C.colors||{})[k]||{},d=colDraft[k]||{};return{l:hex('l' in d?d.l:a.l),d:hex('d' in d?d.d:a.d)}};
+const colCss=()=>{let css='';FSLOT.forEach(([k])=>{const c=colNow(k),sel=CSEL[k];if(c.l)css+=sel+'{color:'+c.l+'}';if(c.d&&!CONE[k]){const pre=p=>sel.split(',').map(x=>x==='body'?p+' body':p+' '+x).join(',');css+='@media (prefers-color-scheme:dark){'+pre(':root:not([data-theme="light"])')+'{color:'+c.d+'}}'+pre(':root[data-theme="dark"]')+'{color:'+c.d+'}'}});return css};
 function applyFonts(){let css='';FSLOT.forEach(([k])=>{const f=fontNow(k);if(!f)return;const q=fontFam(k,f);css+='@font-face{font-family:'+q+';src:url("'+f.url.replace(/["\\\n]/g,'')+'");font-display:swap}';
   if(k==='body'||k==='display'||k==='brush')css+=':root{--'+k+':'+q+','+FDEF[k]+'}';else if(k==='season')css+='#h-season,.mz{font-family:'+q+','+FDEF.season+'}';else if(k==='nav')css+='.top,.top a,.brand b{font-family:'+q+',var(--body)}';
   else css+=(k==='about'?'.about':'#view-'+k)+'{--display:'+q+','+FDEF.display+';--body:'+q+','+FDEF.body+';font-family:'+q+','+FDEF.body+'}'});
+ css+=colCss();
  if($('font-style').textContent!==css){$('font-style').textContent=css;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(fx.kind&&!opening)seasonFit()});setTimeout(()=>{if(fx.kind&&!opening)seasonFit()},900)}
- const nd=Object.keys(fontDraft).length;$('font-bar').hidden=!nd||!$('view-admin').hidden;$('ft-note').textContent=nd?'저장하지 않은 변경 '+nd+'건이 지금 이 브라우저에만 적용되어 있다. ‘폰트 저장’을 눌러야 방문자에게 반영된다.':'';
- ftRows.forEach((r,k)=>{const f=fontNow(k),d=fontDraft[k],def=FSLOT.find(x=>x[0]===k)[2];r.st.textContent=d?(d.reset?'기본으로 되돌림 (저장 전) · 기본: '+def:'미리보기 중 (저장 전): '+d.name):f?'올린 폰트: '+(f.name||'이름 없음'):'기본: '+def;r.smp.style.fontFamily=f?fontFam(k,f)+','+fontBase(k):fontBase(k);r.rs.hidden=!f})}
+ const nd=new Set(Object.keys(fontDraft).concat(Object.keys(colDraft))).size;$('font-bar').hidden=!nd||!$('view-admin').hidden;$('ft-note').textContent=nd?'저장하지 않은 변경 '+nd+'건이 지금 이 브라우저에만 적용되어 있다. ‘폰트·색 저장’을 눌러야 방문자에게 반영된다.':'';
+ ftRows.forEach((r,k)=>{const f=fontNow(k),d=fontDraft[k],def=FSLOT.find(x=>x[0]===k)[2];r.st.textContent=d?(d.reset?'기본으로 되돌림 (저장 전) · 기본: '+def:'미리보기 중 (저장 전): '+d.name):f?'올린 폰트: '+(f.name||'이름 없음'):'기본: '+def;r.smp.style.fontFamily=f?fontFam(k,f)+','+fontBase(k):fontBase(k);r.rs.hidden=!f;const c=colNow(k);if(document.activeElement!==r.cl)r.cl.value=c.l||(CONE[k]?'#f1efe9':'#121110');if(r.cd&&document.activeElement!==r.cd)r.cd.value=c.d||'#ecebe6';r.cst.textContent=(c.l||c.d)?[c.l&&((CONE[k]?'':'밝은 화면 ')+c.l),c.d&&!CONE[k]&&('어두운 화면 '+c.d)].filter(Boolean).join(' · ')+(colDraft[k]?' (저장 전)':''):(colDraft[k]?'기본 색으로 되돌림 (저장 전)':'기본 색');r.crs.hidden=!(c.l||c.d);r.smp.style.color=c.l||''})}
 FSLOT.forEach(([k,label])=>{const st=el('small',{}),smp=el('p',{class:'smp',text:k==='season'?'NORAEOL UPCOMING · WINTER REGULAR':'노래얼 2026 겨울 정기공연 · 가나다라마바사 ABC abc 0123'}),fi=el('input',{type:'file',accept:'.woff2,.woff,.ttf,.otf','aria-label':label+' 폰트 파일'}),rs=el('button',{class:'b ghost',type:'button',text:'기본으로'});
  fi.onchange=()=>{const f=fi.files[0];if(!f)return;if(!FTYPE[fontExt(f.name)]){toast('woff2, woff, ttf, otf 파일만 쓸 수 있다');fi.value='';return}if(mode==='api'&&f.size>4300000){toast('폰트 파일이 4.3MB를 넘는다. woff2로 바꾸거나 글자 수를 줄인 파일을 써 달라');fi.value='';return}
   const o=fontDraft[k];if(o&&o.url)URL.revokeObjectURL(o.url);fontDraft[k]={file:f,url:URL.createObjectURL(f),name:f.name};applyFonts()};
  rs.onclick=()=>{const o=fontDraft[k];if(o&&o.url)URL.revokeObjectURL(o.url);fi.value='';if((C.fonts||{})[k])fontDraft[k]={reset:true};else delete fontDraft[k];applyFonts()};
- ftRows.set(k,{st,smp,rs,fi});$('ft-list').append(el('div',{class:'fontrow'},el('div',{},el('b',{text:label}),st),rs,fi,smp))});
-const fontClear=()=>{Object.values(fontDraft).forEach(d=>{if(d.url&&mode==='api')URL.revokeObjectURL(d.url)});fontDraft={};ftRows.forEach(r=>{r.fi.value=''})};
-$('ft-save').onclick=async e=>{const b=e.currentTarget,ks=Object.keys(fontDraft);if(!ks.length){toast('바꾼 폰트가 없다');return}b.disabled=true;b.textContent='저장 중';
+ const one=CONE[k],cl=el('input',{type:'color','aria-label':label+(one?' 글자색':' 글자색, 밝은 화면')}),cd=one?null:el('input',{type:'color','aria-label':label+' 글자색, 어두운 화면'}),cst=el('small',{}),crs=el('button',{class:'b ghost',type:'button',text:'색 기본으로'});
+ const setc=(key,v)=>{colDraft[k]=Object.assign({},colDraft[k],{[key]:v});applyFonts()};cl.oninput=()=>setc('l',cl.value);if(cd)cd.oninput=()=>setc('d',cd.value);
+ crs.onclick=()=>{const a=(C.colors||{})[k];if(a&&(hex(a.l)||hex(a.d)))colDraft[k]={l:'',d:''};else delete colDraft[k];applyFonts()};
+ ftRows.set(k,{st,smp,rs,fi,cl,cd,cst,crs});$('ft-list').append(el('div',{class:'fontrow'},el('div',{},el('b',{text:label}),st),rs,fi,el('div',{class:'colrow'},el('span',{text:'글자색'}),el('label',{},cl,one?'':' 밝은 화면'),cd?el('label',{},cd,' 어두운 화면'):null,crs,cst),smp))});
+const fontClear=()=>{Object.values(fontDraft).forEach(d=>{if(d.url&&mode==='api')URL.revokeObjectURL(d.url)});fontDraft={};colDraft={};ftRows.forEach(r=>{r.fi.value=''})};
+$('ft-save').onclick=async e=>{const b=e.currentTarget,ks=Object.keys(fontDraft);if(!ks.length&&!Object.keys(colDraft).length){toast('바꾼 폰트나 색이 없다');return}b.disabled=true;b.textContent='저장 중';
  try{const nf=Object.assign({},C.fonts);for(const k of ks){const d=fontDraft[k];if(d.reset){delete nf[k];continue}nf[k]={name:d.name,url:mode==='api'?(await api('/api/upload',{method:'POST',headers:{'content-type':FTYPE[fontExt(d.name)]},body:d.file})).url:d.url}}
-  C.fonts=nf;fontClear();await save('폰트를 저장했다')}catch(err){toast('폰트를 저장하지 못했다: '+(err&&err.message||''))}b.disabled=false;b.textContent='폰트 저장'};
+  const nc={};FSLOT.forEach(([k])=>{const c=colNow(k);if(c.l||c.d)nc[k]=c});C.fonts=nf;C.colors=nc;fontClear();await save('폰트와 글자색을 저장했다')}catch(err){toast('폰트를 저장하지 못했다: '+(err&&err.message||''))}b.disabled=false;b.textContent='폰트·색 저장'};
 $('ft-view').onclick=()=>{location.hash='#home'};$('ft-cancel').onclick=()=>{fontClear();applyFonts();toast('미리보기를 취소했다')};$('font-back').onclick=()=>{location.hash='#admin'};
-$('ft-reset').onclick=e=>armDelete(e.currentTarget,()=>{C.fonts={};fontClear();save('모든 폰트를 기본으로 되돌렸다')});
+$('ft-reset').onclick=e=>armDelete(e.currentTarget,()=>{C.fonts={};C.colors={};fontClear();save('폰트와 글자색을 모두 기본으로 되돌렸다')});
 /* 테스트: 저장하지 않고, 이 브라우저에서만 예시 공연을 다가오는 공연처럼 걸어 본다 */
 const demoPerf=k=>({id:'demo',title:(new Date().getFullYear()+1)+' '+(k==='joint'?T('k.joint'):T('k.'+KINDS[k].k)),kind:k,date:new Date(Date.now()+39*864e5).toISOString().slice(0,10),time:'오후 7시',venue:'공연 장소 (예시)',desc:'테스트용 예시 공연이다. 저장되지 않으며 이 화면에서만 보인다.',poster:'',
  setlist:[{h:'1부'},{t:'첫 번째 곡',a:'가수',u:''},{t:'두 번째 곡',a:'가수',u:''},{h:'2부'},{t:'세 번째 곡',a:'가수',u:''}],sessions:[{part:'보컬',names:'이름, 이름'},{part:'기타',names:'이름'},{part:'드럼',names:'이름'}],videos:[],pv:tsPv,bands:k==='joint'?[{n:'밴드 A'},{n:'밴드 B'},{n:'밴드 C'}]:[]});
@@ -1100,7 +1108,7 @@ $('tx-reset').onclick=e=>armDelete(e.currentTarget,()=>{C.text={};txDirty=false;
 function render(){applyText();applyFonts();buildPeople();renderHome();renderArchive();renderDetail();renderPhotos();renderVlog();renderAdmin()}
 const VIEWS=['home','archive','gallery','admin'];
 function route(){const h=location.hash.slice(1),sid=h.startsWith('show-')?h.slice(5):'',v=sid?'archive':(h==='photos'||h==='vlog')?'gallery':VIEWS.includes(h)?h:'home',prev=showId;showId=sid;
- VIEWS.forEach(x=>$('view-'+x).hidden=x!==v);renderDetail();$('font-bar').hidden=!Object.keys(fontDraft).length||v==='admin';if(v==='home'&&fx.kind){if(!fx.w)fxSize();fxStart();armOpening();if(!opening&&!armT)seasonFit()}
+ VIEWS.forEach(x=>$('view-'+x).hidden=x!==v);renderDetail();$('font-bar').hidden=!(Object.keys(fontDraft).length+Object.keys(colDraft).length)||v==='admin';if(v==='home'&&fx.kind){if(!fx.w)fxSize();fxStart();armOpening();if(!opening&&!armT)seasonFit()}
  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(route.last!==undefined&&(route.last!==v||prev!==sid))window.scrollTo(0,(v==='archive'&&!sid&&prev)?galleryY:0);route.last=v;onScroll()}
 let tick=false;
