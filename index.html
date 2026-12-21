@@ -374,6 +374,7 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 .pill{font-size:12px;background:var(--crimson);color:#fff;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .fontrow{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}.fontrow b{font-weight:500}.fontrow small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.fontrow input[type=file]{grid-column:1/-1;min-width:0;max-width:100%}.fontrow .smp{grid-column:1/-1;font-size:24px;line-height:1.35;margin:2px 0 0;overflow-wrap:anywhere}.fontrow .b{min-height:38px;padding:6px 12px}.colrow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}.colrow label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400}.colrow input[type=color]{width:44px;height:38px;padding:2px;border:1px solid var(--line);background:var(--paper);cursor:pointer}.colrow small{display:inline}
 .adm ul.items li.ordli{display:block;background:var(--paper);padding:14px;border:1px solid var(--ink)}.ord{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.ord li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);cursor:grab}.ord li.drag{opacity:.4}.ord li.over{box-shadow:0 -3px 0 var(--crimson-hi)}.ord .hd{color:var(--muted)}.ord .no{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}.ord .nm{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.ord .b{min-height:40px;min-width:44px;padding:6px 10px}.ord .b:disabled{opacity:.3;cursor:default}
+.adm ul.items li.pdrop{outline:3px dashed var(--crimson-hi);outline-offset:-3px;background:var(--paper2)}
 .bandrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.adm .bandrow input[type=text]{flex:1 1 160px;width:auto}.bandrow input[type=file]{flex:1 1 200px;min-width:0}.bandrow img,.bandrow .nologo{width:44px;height:44px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}.bandrow .nologo{display:grid;place-items:center;font-size:10px;color:#66635d;text-align:center;line-height:1.1}
 .adm .chk{display:flex;align-items:center;gap:8px;margin-top:14px}.adm .chk input{width:20px;height:20px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
@@ -431,7 +432,7 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <label class="chk" for="f-upcoming"><input type="checkbox" id="f-upcoming">날짜가 아직 없지만 다가오는 공연으로 표시</label>
 <div class="row" style="margin-top:16px"><button class="b" type="submit" id="pf-save" style="flex:0 0 auto">공연 저장</button><button class="b ghost" type="button" id="pf-cancel" style="flex:0 0 auto">취소</button></div>
 </form>
-<details id="adm-perfs-box" style="margin-top:22px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:6px 0"><span aria-hidden="true" class="tw">▸</span><span id="adm-perfs-n">등록된 공연</span></summary>
+<details id="adm-perfs-box" style="margin-top:22px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:6px 0"><span aria-hidden="true" class="tw">▸</span><span id="adm-perfs-n">등록된 공연</span></summary><p class="hint" style="margin:10px 0 0">포스터 이미지 파일을 공연 줄 위로 끌어다 놓으면 그 공연의 포스터로 올라간다. 이미 포스터가 있는 공연은 새 파일로 바뀐다.</p>
 <ul class="items" id="adm-perfs" style="margin-top:0;border-top:0"></ul></details></section>
 
 <section class="card"><h2>활동 사진</h2><p class="hint">여러 장을 한 번에 올릴 수 있다. 설명은 선택 사항이며 함께 올린 사진 모두에 붙는다.</p>
@@ -883,7 +884,7 @@ function renderAdmin(){$('adm-login').hidden=authed;$('adm-panel').hidden=!authe
  if(document.activeElement!==$('bk-url'))$('bk-url').value=C.booking.url||'';
  if(document.activeElement!==$('ln-insta'))$('ln-insta').value=C.links.insta||'';if(document.activeElement!==$('ln-yt'))$('ln-yt').value=C.links.youtube||'';
  $('adm-perfs-n').textContent='등록된 공연 '+C.performances.length+'개 (눌러서 펼치기·접기)';
- const pl=$('adm-perfs');pl.replaceChildren(...(sorted().length?sorted().map(p=>el('li',{},el('span',{class:'nm'},p.title,isUp(p)?el('span',{class:'pill',text:'다가오는 공연'}):null,el('small',{text:[fmtDate(p.date),kindLabel(p),p.venue,imgSrc(p.poster)?'':'포스터 없음'].filter(Boolean).join(' · ')})),
+ const pl=$('adm-perfs');pl.replaceChildren(...(sorted().length?sorted().map(p=>el('li',{'data-id':p.id},el('span',{class:'nm'},p.title,isUp(p)?el('span',{class:'pill',text:'다가오는 공연'}):null,el('small',{text:[fmtDate(p.date),kindLabel(p),p.venue,imgSrc(p.poster)?'':'포스터 없음'].filter(Boolean).join(' · ')})),
   el('button',{class:'b ghost',type:'button',text:imgSrc(p.poster)?'포스터 교체':'포스터 올리기',onclick:()=>pickPoster(p.id)}),
   imgSrc(p.poster)?el('button',{class:'b ghost',type:'button',text:'포스터 빼기',onclick:e=>armDelete(e.currentTarget,()=>{const x=C.performances.find(y=>y.id===p.id);if(!x)return;x.poster='';save('포스터를 뺐다. 유튜브 썸네일로 나온다')})}):null,
   (p.videos||[]).length>1?el('button',{class:'b ghost',type:'button',text:'곡 순서',onclick:e=>openOrder(p.id,e.currentTarget.closest('li'))}):null,
@@ -915,8 +916,17 @@ $('ig-go').onclick=async e=>{const b=e.currentTarget;b.disabled=true;
   $('ig-out').textContent='장소 '+nv+'건, 소개 글 '+nd+'건을 넣었다.'+(miss.length?' 이름이 맞는 공연이 없어 건너뛴 것 '+miss.length+'건: '+miss.join(', '):'');
   if(nv||nd)await save('장소 '+nv+'건, 소개 글 '+nd+'건을 채웠다');else toast('새로 넣을 내용이 없다')}
  catch(err){toast('채우지 못했다: '+err.message)}b.disabled=false};
-function pickPoster(id){const inp=el('input',{type:'file',accept:'image/*'});inp.onchange=async()=>{const f=inp.files[0],p=C.performances.find(x=>x.id===id);if(!f||!p)return;
- toast('포스터를 올리는 중');try{p.poster=await storeImage(f);await save('포스터를 올렸다')}catch(err){toast('포스터를 올리지 못했다: '+(err&&err.message||''))}};inp.click()}
+async function setPoster(id,f){const p=C.performances.find(x=>x.id===id);if(!f||!p)return;if(!/^image\//.test(f.type)){toast('이미지 파일만 포스터로 쓸 수 있다');return}
+ toast('‘'+p.title+'’ 포스터를 올리는 중');try{p.poster=await storeImage(f);await save('‘'+p.title+'’ 포스터를 올렸다')}catch(err){toast('포스터를 올리지 못했다: '+(err&&err.message||''))}}
+function pickPoster(id){const inp=el('input',{type:'file',accept:'image/*'});inp.onchange=()=>setPoster(id,inp.files[0]);inp.click()}
+/* 포스터 끌어다 놓기: 등록된 공연 목록의 줄 위에 이미지 파일을 떨어뜨리면 그 공연의 포스터가 된다 */
+{const hasFiles=e=>!!e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files'),pl=$('adm-perfs'),row=e=>e.target.closest&&e.target.closest('li[data-id]'),clear=()=>pl.querySelectorAll('.pdrop').forEach(x=>x.classList.remove('pdrop'));
+ pl.addEventListener('dragover',e=>{const li=row(e);if(!hasFiles(e)||!li)return;e.preventDefault();e.dataTransfer.dropEffect='copy';if(!li.classList.contains('pdrop')){clear();li.classList.add('pdrop')}});
+ pl.addEventListener('dragleave',e=>{const li=row(e);if(li&&!li.contains(e.relatedTarget))li.classList.remove('pdrop')});
+ pl.addEventListener('drop',e=>{const li=row(e);clear();if(!hasFiles(e)||!li)return;e.preventDefault();e.stopPropagation();setPoster(li.dataset.id,e.dataTransfer.files[0])});
+ /* 목록 밖에 떨어뜨렸을 때 브라우저가 그 파일을 열어 버리지 않게 막는다 (파일 고르는 칸은 그대로 받는다) */
+ addEventListener('dragover',e=>{if(hasFiles(e)&&!$('view-admin').hidden&&!(e.target.closest&&e.target.closest('input[type=file]')))e.preventDefault()});
+ addEventListener('drop',e=>{if(hasFiles(e)&&!$('view-admin').hidden&&!(e.target.closest&&e.target.closest('input[type=file]')))e.preventDefault()})}
 const toLines=(a,f)=>(a||[]).map(f).join('\n');
 let editBands=[],editPv='';
 function renderBands(){$('f-bands').replaceChildren(...editBands.map((b,i)=>{const nm=el('input',{type:'text',placeholder:'밴드 이름','aria-label':'밴드 '+(i+1)+' 이름',value:b.n||''});nm.oninput=()=>{b.n=nm.value};const fi=el('input',{type:'file',accept:'image/*','aria-label':'밴드 '+(i+1)+' 로고'});fi.onchange=()=>{b.file=fi.files[0]||null};
