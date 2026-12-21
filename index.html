@@ -1052,7 +1052,7 @@ stSv.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const 
 stSv.addEventListener('pointerleave',e=>{if(e.pointerType==='touch'||e.pointerType==='pen')return;if(ST.hover){ST.hover=null;$('st-tip').hidden=true;stSv.style.cursor='';stFrame(true)}});
 stSv.addEventListener('pointerdown',e=>{ST.touch=e.pointerType==='touch'||e.pointerType==='pen'},true);
 stSv.addEventListener('click',e=>{if(e.target.closest('.st-hud,#st-up'))return;const o=stPick(e);
- if(ST.touch&&o!==ST.hover){ST.hover=o;ST.tapU=o?ST.u:null;const tip=$('st-tip');tip.hidden=!o;if(o)tip.textContent=(o.door?'노래얼 유튜브로 가기 ↗':[fmtMonth(o.p.date),o.p.title].filter(Boolean).join(' · '))+' — 한 번 더 누르면 열린다';stFrame(true);return}
+ if(ST.touch&&o!==ST.hover){ST.hover=o;ST.tapU=o?ST.u:null;const tip=$('st-tip');tip.hidden=!o;if(o)tip.textContent=(o.door?'노래얼 유튜브로 가기 ↗':[fmtMonth(o.p.date),o.p.title].filter(Boolean).join(' · '));stFrame(true);return}
  if(!o)return;if(o.door){window.open(url(C.links.youtube)||DEF.links.youtube,'_blank','noopener')}else{galleryY=scrollY;location.hash='#show-'+o.p.id}});
 let stRz=0;addEventListener('resize',()=>{clearTimeout(stRz);stRz=setTimeout(()=>{if(!ST.rows||$('view-archive').hidden||stEl.hidden)return;if(stDims())stBuild(ST.rows);else{const h=Math.round(ST.max/ST.Kf+stSv.offsetHeight)+'px';if(stEl.style.height!==h){stEl.style.height=h;if(ST.rw!==innerWidth)ST.u=-1}ST.rw=innerWidth;stFrame(true)}},200)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(ST.grp&&ST.gl){ST.grp.forEach(G=>(G.objs||[]).forEach(o=>{if(o.st)stFree(o)}));stFrame(true)}});
