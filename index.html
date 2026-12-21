@@ -870,7 +870,7 @@ function galleryCard(p,why){const src=imgSrc(p.poster),id=ytId(((p.videos||[])[0
 /* ── 공연 아카이브: 지하 라이브하우스로 내려가는 네모난 돌음계단 (1인칭). 스크롤한 만큼 내려가고 층계참마다 오른쪽으로 꺾는다.
    벽·바닥·천장·계단은 WebGL로 한 번에 그리고(틈이나 깜빡임이 없도록), 포스터와 간판만 그 위에 같은 시점으로 얹는다.
    포스터는 바깥쪽(왼쪽) 벽과 층계참 정면 벽에만 붙는다. 위가 최근, 아래로 갈수록 예전. ── */
-const ST={Kf:2.3,items:[],grp:[],K:0,max:0,u:-1,raf:0,mob:null,ready:false,ok:null};
+const ST={Kf:2.3,items:[],grp:[],K:0,max:0,u:-1,raf:0,slow:0,mob:null,ready:false,ok:null};
 const stEl=$('stair'),stSv=stEl.querySelector('.sv'),stCv=$('st-gl');
 const stFloor=z=>Math.max(0,Math.min(ST.NS,-z/ST.SD))*ST.SH,stRot=(k,x,z)=>{for(let i=0;i<(k&3);i++){const t=x;x=-z;z=t}return[x,z]},sm=t=>{t=t<0?0:t>1?1:t;return t*t*(3-2*t)};
 /* 무늬는 모두 코드로 그린다: 테이프가 덕지덕지 붙은 나무 벽(두 종류), 바닥 널, 천장, 디딤판(끝에 금속 논슬립), 금속, 전구 빛 */
@@ -896,9 +896,8 @@ function stTextures(gl){let sd=5;const r=()=>(sd=sd*16807%2147483647)/2147483647
  T.tread=mk(stCanvas(512,128,(x,S,H)=>{x.fillStyle='#4a3829';x.fillRect(0,0,S,H);for(let g=0;g<60;g++){x.strokeStyle='rgba(0,0,0,'+(.05+r()*.12)+')';x.lineWidth=.6+r()*1.6;x.beginPath();const gy=r()*H;x.moveTo(0,gy);x.lineTo(S,gy+(r()-.5)*8);x.stroke()}for(let k=0;k<30;k++){x.fillStyle='rgba(255,240,220,'+(.03+r()*.06)+')';x.beginPath();x.ellipse(r()*S,20+r()*80,14+r()*40,3+r()*6,0,0,7);x.fill()}
    const g=x.createLinearGradient(0,H-30,0,H);g.addColorStop(0,'#8f8b84');g.addColorStop(.25,'#e4e0d8');g.addColorStop(.6,'#a39f97');g.addColorStop(1,'#55524d');x.fillStyle=g;x.fillRect(0,H-30,S,30);x.fillStyle='rgba(0,0,0,.35)';for(let i=0;i<S;i+=10)x.fillRect(i,H-24,5,14);x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,H-32,S,2)}),0);
  T.metal=mk(stCanvas(64,64,(x,S)=>{const g=x.createLinearGradient(0,0,0,S);g.addColorStop(0,'#efeae0');g.addColorStop(.4,'#a8a297');g.addColorStop(1,'#4a4640');x.fillStyle=g;x.fillRect(0,0,S,S)}),1);
- T.inside=mk(stCanvas(256,256,(x,S)=>{const g=x.createLinearGradient(0,0,0,S);g.addColorStop(0,'#2a0a12');g.addColorStop(.45,'#7a1b2c');g.addColorStop(.8,'#ffb26b');g.addColorStop(1,'#ffe2b0');x.fillStyle=g;x.fillRect(0,0,S,S);
-   [[40,'rgba(255,90,140,.55)',-.5],[128,'rgba(255,214,150,.6)',0],[216,'rgba(140,170,255,.45)',.5]].forEach(b=>{x.save();x.translate(b[0],-10);x.rotate(b[2]*.5);const q=x.createLinearGradient(0,0,0,S);q.addColorStop(0,b[1]);q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.beginPath();x.moveTo(-6,0);x.lineTo(6,0);x.lineTo(70,S);x.lineTo(-70,S);x.fill();x.restore()});
-   x.fillStyle='rgba(12,6,8,.92)';x.fillRect(0,206,S,50);[[36,22,60],[84,16,44],[150,30,70],[206,18,52]].forEach(a=>{x.fillRect(a[0],206-a[2],a[1],a[2]);x.beginPath();x.arc(a[0]+a[1]/2,206-a[2]-9,9,0,7);x.fill()});x.fillStyle='#fff';for(let i=0;i<5;i++){x.beginPath();x.arc(30+i*49,14,3.5,0,7);x.fill()}}),0);
+ T.inside=mk(stCanvas(256,256,(x,S)=>{const g=x.createLinearGradient(0,0,0,S);g.addColorStop(0,'#5a2a12');g.addColorStop(.35,'#c9803a');g.addColorStop(.75,'#ffd596');g.addColorStop(1,'#fff0cf');x.fillStyle=g;x.fillRect(0,0,S,S);
+   const r=x.createRadialGradient(128,150,10,128,150,190);r.addColorStop(0,'rgba(255,250,230,.75)');r.addColorStop(1,'rgba(255,220,160,0)');x.fillStyle=r;x.fillRect(0,0,S,S)}),0);
  T.glow=mk(stCanvas(128,128,(x,S)=>{x.fillStyle='#000';x.fillRect(0,0,S,S);const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,244,214,1)');g.addColorStop(.06,'rgba(255,220,150,.95)');g.addColorStop(.2,'rgba(255,190,110,.35)');g.addColorStop(.5,'rgba(255,170,90,.1)');g.addColorStop(1,'rgba(255,170,90,0)');x.fillStyle=g;x.fillRect(0,0,S,S)}),0);return T}
 const ST_MAT=['wallA','wallB','floor','ceil','tread','metal','inside'];
 function stGL(){if(ST.ok!==null)return ST.ok;let gl=null;try{gl=stCv.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'})||stCv.getContext('experimental-webgl')}catch(e){}if(!gl)return ST.ok=false;
@@ -973,7 +972,7 @@ function stUpload(o,c){const gl=ST.gl;if(!gl)return;if(!o.tex)o.tex=gl.createTex
 /* 그림은 무늬로 쓰려면 같은 출처로 읽혀야 한다. 바로 읽어 보고, 막히면 사이트의 중계 주소(/api/img)로 다시 읽는다. */
 function stLoadImg(url,ok,fail){const tryOne=(src,next)=>{const im=new Image();if(!/^data:/.test(src))im.crossOrigin='anonymous';im.onload=()=>{if(im.naturalWidth<=120&&/ytimg/.test(url))next();else ok(im)};im.onerror=next;im.src=src};
  tryOne(url,()=>{if(mode==='api'&&/^https:/.test(url))tryOne('/api/img?u='+encodeURIComponent(url),fail);else fail()})}
-function stNeed(o){if(o.st)return;o.st=1;if(o.year){stUpload(o,stYearCv(o.year));return}if(o.door){stUpload(o,stDoorCv());return}stUpload(o,stPaint(o,null));
+function stNeed(o){if(o.st)return;if(ST.bud<=0){ST.dirty=true;return}ST.bud--;o.st=1;if(o.year){stUpload(o,stYearCv(o.year));return}if(o.door){stUpload(o,stDoorCv());return}stUpload(o,stPaint(o,null));
  const src=imgSrc(o.p.poster),id=src?'':ytId(((o.p.videos||[])[0]||{}).u),gen=ST.gen;if(!src&&!id)return;o.thumb=!src;
  stLoadImg(src||'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg',im=>{if(gen!==ST.gen||!o.st)return;if(src){o.hi=Math.max(ST.PW*.9,Math.min(ST.PH*1.08,ST.PW*im.naturalHeight/im.naturalWidth))}stUpload(o,stPaint(o,im))},()=>{})}
 function stFree(o){if(o.tex&&ST.gl)ST.gl.deleteTexture(o.tex);o.tex=null;o.st=0}
@@ -999,7 +998,7 @@ function stCorners(o,G,fa){const W=ST.W,a=fa!=null?fa:o.open,P=[];let n;
  else{const g=a*o.w*.03,zp=o.zp+a*70;n=[0,0,1];[[0,0],[1,0],[1,1],[0,1]].forEach(q=>P.push([o.x-g+q[0]*(o.w+2*g),o.top-g+q[1]*(o.h+2*g),zp]))}
  if(o.jz){const cx=(P[0][0]+P[2][0])/2,cy=(P[0][1]+P[2][1])/2,cz=(P[0][2]+P[2][2])/2,ax=o.t==='L'?[P[1][0]-P[0][0],P[1][2]-P[0][2]]:[1,0],L=Math.hypot(ax[0],ax[1])||1,ux=ax[0]/L,uz=ax[1]/L,cj=Math.cos(o.jz),sj=Math.sin(o.jz);P.forEach(p=>{const da=(p[0]-cx)*ux+(p[2]-cz)*uz,dy=p[1]-cy,a2=da*cj-dy*sj,y2=da*sj+dy*cj;p[0]=cx+a2*ux;p[2]=cz+a2*uz;p[1]=cy+y2})}
  const nn=stRot(o.k,n[0],n[2]);return{P:P.map(p=>{const w=stRot(o.k,p[0],p[2]);return[G.ox+w[0],G.oy+p[1],G.oz+w[1]]}),n:[nn[0],0,nn[1]]}}
-function stDraw(k,cam,pitch,yaw,eye,pick){const gl=ST.gl;if(!gl)return;const d=Math.min(devicePixelRatio||1,ST.mob?2.5:2),cw=stSv.clientWidth,ch=stSv.clientHeight,pw=Math.round(cw*d),ph=Math.round(ch*d);if(stCv.width!==pw||stCv.height!==ph){stCv.width=pw;stCv.height=ph}gl.viewport(0,0,pw,ph);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+function stDraw(k,cam,pitch,yaw,eye,pick){const gl=ST.gl;if(!gl)return;ST.bud=ST.u0?2:99;ST.u0=1;const d=Math.min(devicePixelRatio||1,2)*(ST.q||1),cw=stSv.clientWidth,ch=stSv.clientHeight,pw=Math.round(cw*d),ph=Math.round(ch*d);if(stCv.width!==pw||stCv.height!==ph){stCv.width=pw;stCv.height=ph}gl.viewport(0,0,pw,ph);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  /* 시점: 회전축(cam)에서 PV만큼 뒤에 눈이 있고, 화면 중심은 세로 46% 지점이다 */
  const a=yaw*Math.PI/180,b=pitch*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),Rm=[[ca,0,sa],[sb*sa,cb,-sb*ca],[-cb*sa,sb,cb*ca]],t=Rm.map(r=>-(r[0]*cam[0]+r[1]*cam[1]+r[2]*cam[2])),V=[[...Rm[0],t[0]],[...Rm[1],t[1]],[...Rm[2],t[2]],[0,0,0,1]];
  const P=ST.PV,cy=2*.46-1,nr=36,fr=9000,Az=(fr+nr)/(fr-nr),Bz=-2*fr*nr/(fr-nr),Pr=[[2*P/cw,0,0,0],[0,-2*P/ch,cy,-cy*P],[0,0,-Az,Az*P+Bz],[0,0,-1,P]],M=new Float32Array(16);
@@ -1012,13 +1011,16 @@ function stDraw(k,cam,pitch,yaw,eye,pick){const gl=ST.gl;if(!gl)return;const d=M
  ST_MAT.forEach(m=>{gl.bindTexture(gl.TEXTURE_2D,ST.tex[m]);gl.uniform1f(L.G,m==='inside'?1:0);for(let i=i0;i<=i1;i++){const B=ST.grp[i].bufs[m];if(!B)continue;gl.bindBuffer(gl.ARRAY_BUFFER,B.b);bind();gl.drawArrays(gl.TRIANGLES,0,B.n)}});
  /* 포스터·연도 글씨·문: 벽과 같은 깊이 판정으로 그리므로 벽 뒤의 것은 보이지 않는다 */
  const pv=[],list=[];ST.scr=[];for(let i=i0;i<=i1;i++)ST.grp[i].objs.forEach(o=>{stNeed(o);if(!o.tex)return;const tg=o===ST.hover?1:0;if(o.open!==tg){o.open+=(tg-o.open)*(o.door?.07:.22);if(Math.abs(tg-o.open)<.01)o.open=tg;else ST.anim=true}
-   const c=stCorners(o,ST.grp[i]),U=[[0,0],[1,0],[1,1],[0,1]],tint=o.year?1.1:o.door?1+o.open*.1:1+o.open*.22;[0,1,2,0,2,3].forEach(q=>pv.push(c.P[q][0],c.P[q][1],c.P[q][2],c.n[0],c.n[1],c.n[2],U[q][0],U[q][1],tint));list.push(o);if(o.door&&o.open>.005){const P=c.P,th=34,e=[c.n[0]*-th,c.n[2]*-th],Q=[P[1],[P[1][0]+e[0],P[1][1],P[1][2]+e[1]],[P[2][0]+e[0],P[2][1],P[2][2]+e[1]],P[2]],ex=[P[1][0]-P[0][0],P[1][2]-P[0][2]],el=Math.hypot(ex[0],ex[1])||1,UE=[[.985,0],[1,0],[1,1],[.985,1]];[0,1,2,0,2,3].forEach(q=>pv.push(Q[q][0],Q[q][1],Q[q][2],ex[0]/el,0,ex[1]/el,UE[q][0],UE[q][1],.8));list.push(o)}
+   const c=stCorners(o,ST.grp[i]),U=[[0,0],[1,0],[1,1],[0,1]],tint=o.year?1.1:o.door?1:1+o.open*.22;[0,1,2,0,2,3].forEach(q=>pv.push(c.P[q][0],c.P[q][1],c.P[q][2],c.n[0],c.n[1],c.n[2],U[q][0],U[q][1],tint));list.push(o);if(o.door&&o.open>.005){const P=c.P,th=34,e=[c.n[0]*-th,c.n[2]*-th],Q=[P[1],[P[1][0]+e[0],P[1][1],P[1][2]+e[1]],[P[2][0]+e[0],P[2][1],P[2][2]+e[1]],P[2]],ex=[P[1][0]-P[0][0],P[1][2]-P[0][2]],el=Math.hypot(ex[0],ex[1])||1,UE=[[.985,0],[1,0],[1,1],[.985,1]];[0,1,2,0,2,3].forEach(q=>pv.push(Q[q][0],Q[q][1],Q[q][2],ex[0]/el,0,ex[1]/el,UE[q][0],UE[q][1],.8));list.push(o)}
    if(pick&&(o.p||o.door)&&pick(i)){const S=(o.door?stCorners(o,ST.grp[i],0).P:c.P).map(p=>{const w=M[3]*p[0]+M[7]*p[1]+M[11]*p[2]+M[15];return w>1?[(((M[0]*p[0]+M[4]*p[1]+M[8]*p[2]+M[12])/w)*.5+.5)*cw,(1-(((M[1]*p[0]+M[5]*p[1]+M[9]*p[2]+M[13])/w)*.5+.5))*ch,w]:null});if(S.every(Boolean))ST.scr.push({o,S,w:(S[0][2]+S[2][2])/2})}});
  if(list.length){gl.bindBuffer(gl.ARRAY_BUFFER,ST.dyn);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pv),gl.DYNAMIC_DRAW);bind();gl.uniform1f(L.A,1);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-2,-6);list.forEach((o,i)=>{gl.bindTexture(gl.TEXTURE_2D,o.tex);gl.drawArrays(gl.TRIANGLES,i*6,6)});gl.disable(gl.POLYGON_OFFSET_FILL);gl.uniform1f(L.A,0)}
  for(let i=0;i<ST.grp.length;i++)if(i<k-3||i>k+3)ST.grp[i].objs.forEach(o=>{if(o.st)stFree(o)});
  /* 전구: 카메라를 마주 보는 빛 번짐 */
  const gv=[],rx=Rm[0],ry=Rm[1];lights.forEach(p=>{[[440,.85],[90,1.5]].forEach(s=>{const h=s[0],c=(dx,dy)=>[p[0]+rx[0]*dx*h+ry[0]*dy*h,p[1]+rx[1]*dx*h+ry[1]*dy*h,p[2]+rx[2]*dx*h+ry[2]*dy*h],Q=[c(-1,-1),c(1,-1),c(1,1),c(-1,1)],U=[[0,0],[1,0],[1,1],[0,1]];[0,1,2,0,2,3].forEach(i=>gv.push(Q[i][0],Q[i][1],Q[i][2],0,0,0,U[i][0],U[i][1],s[1]))})});
- {const dob=ST.doorObj;if(dob&&dob.open>.01&&k>=ST.K-2){const G=ST.grp[ST.K],w=stRot(ST.K,0,-ST.DZ+30),p=[G.ox+w[0],G.oy-ST.DH*.5,G.oz+w[1]],h=ST.DH*.95*dob.open,c=(dx,dy)=>[p[0]+rx[0]*dx*h+ry[0]*dy*h,p[1]+rx[1]*dx*h+ry[1]*dy*h,p[2]+rx[2]*dx*h+ry[2]*dy*h],Q=[c(-1,-1),c(1,-1),c(1,1),c(-1,1)],U=[[0,0],[1,0],[1,1],[0,1]];[0,1,2,0,2,3].forEach(i=>gv.push(Q[i][0],Q[i][1],Q[i][2],0,0,0,U[i][0],U[i][1],.5*dob.open))}}
+ {const dob=ST.doorObj;if(dob&&dob.open>.01&&Math.abs(k-dob.k)<=2){const G=ST.grp[dob.k],a=dob.open,ph=a*.52,gl0=dob.x+dob.w*Math.cos(ph),gr=dob.x+dob.w,gw=gr-gl0,zd=dob.zp+3,Wp=(x,y,z)=>{const w=stRot(dob.k,x,z);return[G.ox+w[0],G.oy+y,G.oz+w[1]]},put=(Q,U,s)=>[0,1,2,0,2,3].forEach(i=>gv.push(Q[i][0],Q[i][1],Q[i][2],0,0,0,U[i][0],U[i][1],s)),U=[[0,0],[1,0],[1,1],[0,1]];
+  /* 틈에서 새는 빛: 세로로 긴 번짐 + 바닥에 깔리는 빛줄기 */
+  const m=gw*1.3+50,cx=(gl0+gr)/2;put([Wp(cx-m,-dob.h*1.08,zd),Wp(cx+m,-dob.h*1.08,zd),Wp(cx+m,dob.h*.06,zd),Wp(cx-m,dob.h*.06,zd)],U,1*a);
+  put([Wp(gl0-gw*.4-10,-3,zd),Wp(gr+10,-3,zd),Wp(gr+70+gw,-3,zd+ST.DH*1.5),Wp(gl0-gw*2.2-90,-3,zd+ST.DH*1.5)],[[.25,.5],[.75,.5],[1,1],[0,1]],1.1*a)}}
  if(gv.length){gl.bindBuffer(gl.ARRAY_BUFFER,ST.dyn);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(gv),gl.DYNAMIC_DRAW);bind();gl.bindTexture(gl.TEXTURE_2D,ST.tex.glow);gl.uniform1f(L.G,1);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,gv.length/9);gl.depthMask(true);gl.disable(gl.BLEND)}}
 function stApply(u){const K=ST.K,W=ST.W,R=ST.R,w0=u-ST.E0,k=w0<0?0:Math.min(K-1,Math.floor(w0/ST.FL)),v=w0<0?w0:w0-k*ST.FL;let lx=0,lz,yaw=90*k,sl=0,bob=0,fy;
  /* 한 줄의 길: 계단을 곧게 내려간 뒤(v<R), 층계참에서는 모퉁이를 둥글게 돌아 다음 줄 머리에 선다 */
@@ -1032,7 +1034,12 @@ function stApply(u){const K=ST.K,W=ST.W,R=ST.R,w0=u-ST.E0,k=w0<0?0:Math.min(K-1,
  stEl.classList.toggle('moved',u>90);$('st-up').hidden=u<ST.max-ST.AL*.5}
 /* 스크롤 위치를 바로 따라가지 않고 조금씩 따라붙어서 움직임을 부드럽게 한다 */
 function stTick(){ST.raf=0;if(stEl.hidden||!ST.ready||!ST.items.length||$('view-archive').hidden)return;const tgt=Math.max(0,Math.min(ST.max-1,(scrollY-stTop())*ST.Kf));
- if(ST.u<0||still)ST.u=tgt;else{ST.u+=(tgt-ST.u)*.13;if(Math.abs(tgt-ST.u)<.5)ST.u=tgt}stApply(ST.u);if(ST.u!==tgt||ST.anim||ST.dirty){ST.dirty=false;ST.raf=requestAnimationFrame(stTick)}}
+ const now=performance.now(),dt=ST.t0?Math.min(80,now-ST.t0):16.7;ST.t0=now;
+ if(ST.u<0||still){ST.u=tgt;ST.u0=0}else{ST.u+=(tgt-ST.u)*(1-Math.exp(-dt/115));if(Math.abs(tgt-ST.u)<.5)ST.u=tgt}
+ /* 프레임이 계속 밀리면 그리는 해상도를 한 단계씩 낮춘다 */
+ if(dt>26&&dt<80){if(++ST.slow>14&&(ST.q||1)>.55){ST.q=(ST.q||1)*.8;ST.slow=0}}else if(dt<20)ST.slow=0;
+ if(ST.tapU!=null&&Math.abs(ST.u-ST.tapU)>70){ST.tapU=null;ST.hover=null;$('st-tip').hidden=true}
+ stApply(ST.u);if(ST.u!==tgt||ST.anim||ST.dirty){ST.dirty=false;ST.raf=requestAnimationFrame(stTick)}else ST.t0=0}
 function stFrame(d){if(d)ST.dirty=true;if(!ST.raf)ST.raf=requestAnimationFrame(stTick)}
 let archView='stair';
 function stMode(){const can=!still&&ST.ok!==false&&ST.items.length>0,on=can&&archView==='stair';stEl.hidden=!on;$('arch-jump').hidden=!on;$('arch-back').hidden=on||!can;$('arch-gl').hidden=on;if(on){stEl.style.height=Math.round(ST.max/ST.Kf+stSv.offsetHeight)+'px';ST.u=-1;stFrame()}}
@@ -1042,9 +1049,12 @@ $('st-up').onclick=()=>window.scrollTo({top:stTop(),behavior:still?'auto':'smoot
 /* 포스터 고르기: 화면에 그린 네모 안에 마우스가 들어왔는지 본다(가까운 것 우선) */
 function stPick(e){const r=stSv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null;(ST.scr||[]).forEach(q=>{const S=q.S;let inside=true,sg=0;for(let i=0;i<4;i++){const a=S[i],b=S[(i+1)%4],c=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(c!==0){if(!sg)sg=c>0?1:-1;else if((c>0?1:-1)!==sg){inside=false;break}}}if(inside&&(!best||q.w<best.w))best=q});return best?best.o:null}
 stSv.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const o=e.target.closest('.st-hud')?null:stPick(e);if(o!==ST.hover){ST.hover=o;stSv.style.cursor=o?'pointer':'';const tip=$('st-tip');tip.hidden=!o;if(o)tip.textContent=o.door?'노래얼 유튜브로 가기 ↗':[fmtMonth(o.p.date),o.p.title].filter(Boolean).join(' · ');stFrame(true)}});
-stSv.addEventListener('pointerleave',()=>{if(ST.hover){ST.hover=null;$('st-tip').hidden=true;stSv.style.cursor='';stFrame(true)}});
-stSv.addEventListener('click',e=>{if(e.target.closest('.st-hud,#st-up'))return;const o=stPick(e);if(!o)return;if(o.door){window.open(url(C.links.youtube)||DEF.links.youtube,'_blank','noopener')}else{galleryY=scrollY;location.hash='#show-'+o.p.id}});
-let stRz=0;addEventListener('resize',()=>{clearTimeout(stRz);stRz=setTimeout(()=>{if(!ST.rows||$('view-archive').hidden||stEl.hidden)return;if(stDims())stBuild(ST.rows);else{stEl.style.height=Math.round(ST.max/ST.Kf+stSv.offsetHeight)+'px';ST.u=-1;stFrame()}},200)});
+stSv.addEventListener('pointerleave',e=>{if(e.pointerType==='touch'||e.pointerType==='pen')return;if(ST.hover){ST.hover=null;$('st-tip').hidden=true;stSv.style.cursor='';stFrame(true)}});
+stSv.addEventListener('pointerdown',e=>{ST.touch=e.pointerType==='touch'||e.pointerType==='pen'},true);
+stSv.addEventListener('click',e=>{if(e.target.closest('.st-hud,#st-up'))return;const o=stPick(e);
+ if(ST.touch&&o!==ST.hover){ST.hover=o;ST.tapU=o?ST.u:null;const tip=$('st-tip');tip.hidden=!o;if(o)tip.textContent=(o.door?'노래얼 유튜브로 가기 ↗':[fmtMonth(o.p.date),o.p.title].filter(Boolean).join(' · '))+' — 한 번 더 누르면 열린다';stFrame(true);return}
+ if(!o)return;if(o.door){window.open(url(C.links.youtube)||DEF.links.youtube,'_blank','noopener')}else{galleryY=scrollY;location.hash='#show-'+o.p.id}});
+let stRz=0;addEventListener('resize',()=>{clearTimeout(stRz);stRz=setTimeout(()=>{if(!ST.rows||$('view-archive').hidden||stEl.hidden)return;if(stDims())stBuild(ST.rows);else{const h=Math.round(ST.max/ST.Kf+stSv.offsetHeight)+'px';if(stEl.style.height!==h){stEl.style.height=h;if(ST.rw!==innerWidth)ST.u=-1}ST.rw=innerWidth;stFrame(true)}},200)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(ST.grp&&ST.gl){ST.grp.forEach(G=>(G.objs||[]).forEach(o=>{if(o.st)stFree(o)}));stFrame(true)}});
 
 function renderArchive(){const all=sorted().filter(p=>!isUp(p)),box=$('archive-list'),qq=q.trim().toLowerCase(),ww=who.trim().toLowerCase();
