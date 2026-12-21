@@ -417,6 +417,7 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <div><label for="f-date">날짜</label><input type="date" id="f-date"></div><div><label for="f-time">시간 (예: 오후 7시, 입장 6시 30분)</label><input type="text" id="f-time"></div></div>
 <label for="f-desc">소개글</label><textarea id="f-desc" style="min-height:80px"></textarea>
 <label for="f-poster">포스터 이미지</label><input type="file" id="f-poster" accept="image/*"><p class="hint" id="f-poster-now" style="margin:4px 0 0"></p>
+<label class="chk" id="f-poster-delw" hidden><input type="checkbox" id="f-poster-del"> 등록된 포스터 빼기 (공연 아카이브에는 유튜브 썸네일이 나온다)</label>
 <label for="f-pv">포스터 영상 (선택) — 움직이는 포스터. 다가오는 공연일 때 첫 화면에서 스크롤에 맞춰 재생된다</label><input type="file" id="f-pv" accept="video/mp4,video/webm"><p class="hint" id="f-pv-now" style="margin:4px 0 0"></p>
 <label class="chk" id="f-pv-delw" hidden><input type="checkbox" id="f-pv-del"> 등록된 포스터 영상 빼기</label>
 <label>연합공연 참가 밴드 — 연합공연일 때만 쓰인다. 노래얼은 자동으로 들어가므로 함께하는 밴드만 넣는다</label><div id="f-bands"></div><button class="b ghost" type="button" id="f-band-add" style="margin-top:8px">밴드 추가</button>
@@ -884,6 +885,7 @@ function renderAdmin(){$('adm-login').hidden=authed;$('adm-panel').hidden=!authe
  $('adm-perfs-n').textContent='등록된 공연 '+C.performances.length+'개 (눌러서 펼치기·접기)';
  const pl=$('adm-perfs');pl.replaceChildren(...(sorted().length?sorted().map(p=>el('li',{},el('span',{class:'nm'},p.title,isUp(p)?el('span',{class:'pill',text:'다가오는 공연'}):null,el('small',{text:[fmtDate(p.date),kindLabel(p),p.venue,imgSrc(p.poster)?'':'포스터 없음'].filter(Boolean).join(' · ')})),
   el('button',{class:'b ghost',type:'button',text:imgSrc(p.poster)?'포스터 교체':'포스터 올리기',onclick:()=>pickPoster(p.id)}),
+  imgSrc(p.poster)?el('button',{class:'b ghost',type:'button',text:'포스터 빼기',onclick:e=>armDelete(e.currentTarget,()=>{const x=C.performances.find(y=>y.id===p.id);if(!x)return;x.poster='';save('포스터를 뺐다. 유튜브 썸네일로 나온다')})}):null,
   (p.videos||[]).length>1?el('button',{class:'b ghost',type:'button',text:'곡 순서',onclick:e=>openOrder(p.id,e.currentTarget.closest('li'))}):null,
   (p.videos||[]).length>1?el('button',{class:'b ghost',type:'button',text:'순서 뒤집기',onclick:()=>{const x=C.performances.find(y=>y.id===p.id);if(x){flip(x);save('영상과 셋리스트 순서를 뒤집었다')}}}):null,
   el('button',{class:'b ghost',type:'button',text:'수정',onclick:()=>openForm(C.performances.find(x=>x.id===p.id))}),
@@ -922,6 +924,7 @@ function renderBands(){$('f-bands').replaceChildren(...editBands.map((b,i)=>{con
 $('f-band-add').onclick=()=>{editBands.push({n:'',logo:''});renderBands();const r=$('f-bands').lastChild;if(r)r.querySelector('input').focus()};
 function openForm(p){p=p||{};editId=p.id||null;editBands=(p.bands||[]).map(b=>({n:b.n||'',logo:b.logo||''}));editPv=p.pv||'';renderBands();$('f-pv').value='';$('f-pv-del').checked=false;$('f-pv-delw').hidden=!editPv;$('f-pv-now').textContent=editPv?'포스터 영상이 등록되어 있다. 새 파일을 고르면 교체된다.':'등록된 포스터 영상이 없다. mp4 또는 webm, 4.3MB 이하.';editPoster=p.poster||'';editVideos=p.videos||[];editRev=!!p.rev;editTidy=!!p.tidy;editDate=p.date||'';
  $('f-title').value=p.title||'';$('f-venue').value=p.venue||'';$('f-date').value=/^\d{4}-\d{2}-\d{2}$/.test(p.date||'')?p.date:'';$('f-time').value=p.time||'';$('f-desc').value=p.desc||'';$('f-poster').value='';
+ $('f-poster-del').checked=false;$('f-poster-delw').hidden=!editPoster;
  $('f-poster-now').textContent=editPoster?'포스터가 등록되어 있다. 새 파일을 고르면 교체된다.':'아직 포스터가 없다. 인스타그램에 올린 포스터 파일을 여기에 올린다.';
  $('f-setlist').value=toLines(p.setlist,s=>s.h!=null?'# '+s.h:s.s?[s.t,s.a||'',s.u||'',s.s].join(' | '):[s.t,s.a,s.u].filter(Boolean).join(' | '));
  $('f-sessions').value=toLines(p.sessions,s=>s.part+' | '+s.names);$('f-videos').value=toLines(p.videos,v=>v.t+' | '+v.u);
@@ -931,7 +934,7 @@ const lines=v=>v.split('\n').map(s=>s.trim()).filter(Boolean);
 $('pf-new').onclick=()=>openForm(null);$('pf-cancel').onclick=closeForm;
 $('pf-form').addEventListener('submit',async e=>{e.preventDefault();const title=$('f-title').value.trim();if(!title){toast('공연명을 입력해 달라');return}
  const btn=$('pf-save');btn.disabled=true;btn.textContent='저장 중';
- try{let poster=editPoster;const f=$('f-poster').files[0];if(f)poster=await storeImage(f);const old=editVideos;
+ try{let poster=$('f-poster-del').checked?'':editPoster;const f=$('f-poster').files[0];if(f)poster=await storeImage(f);const old=editVideos;
   let pv=$('f-pv-del').checked?'':editPv;const vf=$('f-pv').files[0];if(vf){pv=await storeVideo(vf);if(!poster){try{poster=await storeImage(await videoStill(vf))}catch(e){}}}
   const bands=[];for(const b of editBands){const n=(b.n||'').trim();if(!n&&!b.file&&!b.logo)continue;bands.push({n,logo:b.file?await storeImage(b.file,400):b.logo})}
   const p={id:editId||('p'+Date.now().toString(36)),title,venue:$('f-venue').value.trim(),date:$('f-date').value||(/^\d{4}$/.test(editDate)?editDate:''),time:$('f-time').value.trim(),desc:$('f-desc').value.trim(),poster,
