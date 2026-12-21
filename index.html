@@ -939,7 +939,7 @@ function stBuild(rows){stDims();ST.rows=rows;if(!stGL()){ST.items=[];return}cons
   {const e=el('div',{class:'st-floor',style:'transform:translate3d('+(W/2-(ST.mob?150:300))+'px,'+(ST.drop-ST.EYE-ST.PH/2-(ST.mob?250:330))+'px,'+(-R-W+5)+'px)',text:'B'+(k+1)});g.append(e);cull(e,0,-R-W,W/2,-R-W,'E',0,-R-W)}
   for(let j=0;j<per;j++){const i=k*per+j;if(i>=n)break;const r=rows[i],p=r.p,sl=ST.slots[j],src=imgSrc(p.poster),id=src?'':ytId(((p.videos||[])[0]||{}).u),h=[...(p.id||p.title)].reduce((a,c)=>(a*33+c.charCodeAt(0))>>>0,7),jz=((h%50)/10-2.5).toFixed(1),jy=(h>>3)%60-30;
    const pp=el('span',{class:'pp'+(src?'':' fly'),style:src?'':'--fc:'+FC[h%FC.length]},src?el('img',{alt:'','data-src':src}):[id?el('span',{class:'th','data-yt':id}):null,el('b',{text:p.title}),el('em',{text:fmtMonth(p.date)||''})]);
-   const u=ST.E0+k*ST.FL+(sl.t==='E'?R*.5:sl.land?R-260:-sl.z-520),a=el('a',{class:'wp '+(sl.t==='L'?'l':'e'),href:'#show-'+p.id,'aria-label':[p.title,fmtMonth(p.date),kindLabel(p),r.why].filter(Boolean).join(', '),onclick:()=>{galleryY=scrollY}},pp,el('span',{class:'cap'},el('i',{text:[fmtMonth(p.date),kindLabel(p)].filter(Boolean).join(' · ')}),el('b',{text:p.title}),r.why?el('small',{text:r.why}):null));
+   const u=ST.E0+k*ST.FL+(sl.t==='E'?R*.62:sl.land?R-420:-sl.z-520),a=el('a',{class:'wp '+(sl.t==='L'?'l':'e'),href:'#show-'+p.id,'aria-label':[p.title,fmtMonth(p.date),kindLabel(p),r.why].filter(Boolean).join(', '),onclick:()=>{galleryY=scrollY}},pp,el('span',{class:'cap'},el('i',{text:[fmtMonth(p.date),kindLabel(p)].filter(Boolean).join(' · ')}),el('b',{text:p.title}),r.why?el('small',{text:r.why}):null));
    a.style.width=ST.PW+'px';a.style.setProperty('--ph',ST.PH+'px');a.style.setProperty('--ry',ST.RY+'deg');
    const top=sl.t==='L'?stFloor(sl.z-ST.PW/2)-ST.EYE-ST.PH/2-30+jy:ST.drop-ST.EYE-ST.PH/2-70+jy,kind=sl.t==='E'?'E':sl.land?'LL':'L',cxl=sl.t==='L'?-W/2:sl.x+ST.PW/2,czl=sl.t==='L'?sl.z-ST.PW/2:-R-W;
    a.style.transform=sl.t==='L'?'translate3d('+(-W/2+6)+'px,'+top.toFixed(0)+'px,'+sl.z+'px) rotateY(var(--ry)) rotateZ('+jz+'deg)':'translate3d('+sl.x+'px,'+top.toFixed(0)+'px,calc('+(-R-W+8)+'px + var(--pop,0px))) rotateZ('+jz+'deg)';
@@ -977,7 +977,7 @@ function stApply(u){const K=ST.K,W=ST.W,R=ST.R,w0=u-ST.E0,k=w0<0?0:Math.min(K-1,
  for(let i=Math.max(0,k-1);i<=Math.min(K,k+1);i++)ST.grp[i].cull.forEach(c=>{const on=Math.min((c.ax-cx)*fx+(c.az-cz)*fz,(c.bx-cx)*fx+(c.bz-cz)*fz)>40;if(on!==c.on){c.on=on;c.e.style.display=on?'':'none'}
   let hid=false;if(i===k-1)hid=c.kind==='L'||v>160;else if(i===k+1){const xp=W/2-c.lz,zp=-R-W/2+c.lx;if(lx<W/2-2&&xp>lx+1){const zc=lz+(zp-lz)*((W/2-lx)/(xp-lx));hid=!(zc<-R-20&&zc>-R-W+10)}}
   if(hid!==c.hid){c.hid=hid;c.e.classList.toggle('hid',hid)}});
- let ci=0;for(let i=0;i<ST.items.length;i++){if(ST.items[i].u<=u+40)ci=i;else break}const cur=ST.items[ci],ys=cur.y?String(cur.y):T('ar.noyear');
+ let ci=0;for(let i=0;i<ST.items.length;i++){if(ST.items[i].u<=u+40)ci=i}const cur=ST.items[ci],ys=cur.y?String(cur.y):T('ar.noyear');
  if(ST.hud!==ci+'|'+k){ST.hud=ci+'|'+k;$('st-year').textContent=ys;$('st-pos').textContent='B'+Math.min(K,k+1)+' · '+(ci+1)+' / '+ST.items.length;[...$('st-years').children].forEach((b,i)=>b.setAttribute('aria-current',ST.first[i]&&ST.first[i].y===cur.y?'true':'false'))}
  stEl.classList.toggle('moved',u>90)}
 /* 스크롤 위치를 바로 따라가지 않고 조금씩 따라붙어서 움직임을 부드럽게 한다 */
