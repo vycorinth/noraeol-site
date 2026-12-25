@@ -416,7 +416,10 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 .adm ul.items .nm{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.adm ul.items small{color:var(--muted);display:block}
 .pill{font-size:12px;background:var(--crimson);color:#fff;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .fontrow{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}.fontrow b{font-weight:500}.fontrow small{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.fontrow input[type=file]{grid-column:1/-1;min-width:0;max-width:100%}.fontrow .smp{grid-column:1/-1;font-size:24px;line-height:1.35;margin:2px 0 0;overflow-wrap:anywhere}.fontrow .b{min-height:38px;padding:6px 12px}.colrow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}.colrow label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400}.colrow input[type=color]{width:44px;height:38px;padding:2px;border:1px solid var(--line);background:var(--paper);cursor:pointer}.colrow small{display:inline}
-.adm ul.items li.ordli{display:block;background:var(--paper);padding:14px;border:1px solid var(--ink)}.ord{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.ord li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);cursor:grab}.ord li.drag{opacity:.4}.ord li.over{box-shadow:0 -3px 0 var(--crimson-hi)}.ord .hd{color:var(--muted)}.ord .no{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}.ord .nm{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.ord .b{min-height:40px;min-width:44px;padding:6px 10px}.ord .b:disabled{opacity:.3;cursor:default}
+.adm ul.items li.ordli{display:block;background:var(--paper);padding:14px;border:1px solid var(--ink)}.ord{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.ord li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);cursor:grab}.ord li.drag{opacity:.4}.ord li.over{box-shadow:0 -3px 0 var(--crimson-hi)}.sesl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}#adm-perfs .sesl>li{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+.sesh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px}.sesh .no{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}.sesh b{font-weight:500;overflow-wrap:anywhere;min-width:0}.sesh .sst{font-size:13px;color:var(--muted)}.sesh .sst.on{color:var(--crimson-hi)}.sesh .b{min-height:34px;padding:3px 10px;font-size:13px;margin-left:auto}
+.sesg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}.sesg label{display:block;margin:0;font-weight:400;min-width:0}.sesg label span{display:block;font-size:13px;color:var(--muted)}.sesg input{width:100%;min-width:0}
+.ord .hd{color:var(--muted)}.ord .no{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}.ord .nm{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.ord .b{min-height:40px;min-width:44px;padding:6px 10px}.ord .b:disabled{opacity:.3;cursor:default}
 .adm ul.items li.pdrop{outline:3px dashed var(--crimson-hi);outline-offset:-3px;background:var(--paper2)}
 .bandrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.adm .bandrow input[type=text]{flex:1 1 160px;width:auto}.bandrow input[type=file]{flex:1 1 200px;min-width:0}.bandrow img,.bandrow .nologo{width:44px;height:44px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}.bandrow .nologo{display:grid;place-items:center;font-size:10px;color:#66635d;text-align:center;line-height:1.1}
 .adm .chk{display:flex;align-items:center;gap:8px;margin-top:14px}.adm .chk input{width:20px;height:20px}
@@ -771,7 +774,8 @@ function parseWhen(d){const m=/(\d{4})년?\s*(\d{1,2})월\s*(\d{1,2})일\s*(?:([
  if(!m)return null;return{date:m[1]+'-'+String(m[2]).padStart(2,'0')+'-'+String(m[3]).padStart(2,'0'),venue:(m[4]||'').trim().replace(/^에\s+/,'')}}
 
 const sessCache=new WeakMap();
-const sessOf=v=>{let s=sessCache.get(v);if(!s){s=parseSessions(v.d);sessCache.set(v,s)}return s};
+/* v.ss: 관리자가 직접 고친 세션. 있으면 설명란에서 읽은 것보다 우선한다 (빈 배열이면 일부러 비운 것) */
+const sessOf=v=>{if(Array.isArray(v.ss))return v.ss;let s=sessCache.get(v);if(!s){s=parseSessions(v.d);sessCache.set(v,s)}return s};
 const perfYear=p=>+((/^(\d{4})/.exec(p.title||'')||[])[1])||+String(p.date||'').slice(0,4)||0;
 /* 동명이인: 같은 이름이 2년 이상 간격을 두고 다시 나오면 다른 사람으로 보고 '처음 나온 해 + 이름'으로 부른다 */
 let people=new Map();
@@ -1157,6 +1161,7 @@ function renderAdmin(){$('adm-login').hidden=authed;$('adm-panel').hidden=!authe
   el('button',{class:'b ghost',type:'button',text:imgSrc(p.poster)?'포스터 교체':'포스터 올리기',onclick:()=>pickPoster(p.id)}),
   imgSrc(p.poster)?el('button',{class:'b ghost',type:'button',text:'포스터 빼기',onclick:e=>armDelete(e.currentTarget,()=>{const x=C.performances.find(y=>y.id===p.id);if(!x)return;x.poster='';save('포스터를 뺐다. 유튜브 썸네일로 나온다')})}):null,
   (p.videos||[]).length>1?el('button',{class:'b ghost',type:'button',text:'곡 순서',onclick:e=>openOrder(p.id,e.currentTarget.closest('li'))}):null,
+  (p.videos||[]).length||(p.setlist||[]).some(s=>s.h==null)?el('button',{class:'b ghost',type:'button',text:'곡별 세션',onclick:e=>openSess(p.id,e.currentTarget.closest('li'))}):null,
   (p.videos||[]).length>1?el('button',{class:'b ghost',type:'button',text:'순서 뒤집기',onclick:()=>{const x=C.performances.find(y=>y.id===p.id);if(x){flip(x);save('영상과 셋리스트 순서를 뒤집었다')}}}):null,
   el('button',{class:'b ghost',type:'button',text:'수정',onclick:()=>openForm(C.performances.find(x=>x.id===p.id))}),
   el('button',{class:'b warn',type:'button',text:'삭제',onclick:e=>armDelete(e.currentTarget,()=>{C.performances=C.performances.filter(x=>x.id!==p.id);save('공연을 삭제했다')})}))):[el('li',{},el('span',{class:'nm',style:'color:var(--muted)',text:'등록된 공연이 없다. 아래에서 유튜브 플레이리스트를 불러오거나 새 공연을 추가한다.'}))]));
@@ -1223,7 +1228,7 @@ $('pf-form').addEventListener('submit',async e=>{e.preventDefault();const title=
   const p={id:editId||('p'+Date.now().toString(36)),title,venue:$('f-venue').value.trim(),date:$('f-date').value||(/^\d{4}$/.test(editDate)?editDate:''),time:$('f-time').value.trim(),desc:$('f-desc').value.trim(),poster,
    setlist:lines($('f-setlist').value).map(l=>{if(l[0]==='#')return{h:l.slice(1).trim()};const a=l.split('|').map(s=>s.trim());let u=a[2]||'',ar=a[1]||'',ss=a.slice(3).join(' | ').trim();if(!u&&/^https?:/i.test(ar)){u=ar;ar=''}if(u&&!/^https?:/i.test(u)){ss=ss||u;u=''}const o={t:a[0],a:ar,u:url(u)};if(ss)o.s=ss;return o}),
    sessions:lines($('f-sessions').value).map(l=>{const i=l.indexOf('|');return i<0?{part:'',names:l}:{part:l.slice(0,i).trim(),names:l.slice(i+1).trim()}}),
-   videos:lines($('f-videos').value).map(l=>{const i=l.lastIndexOf('|');return i<0?{t:'공연 영상',u:url(l)}:{t:l.slice(0,i).trim(),u:url(l.slice(i+1))}}).filter(v=>v.u).map(v=>{const o=old.find(x=>x.u===v.u);return o&&o.d?Object.assign(v,{d:o.d}):v}),
+   videos:lines($('f-videos').value).map(l=>{const i=l.lastIndexOf('|');return i<0?{t:'공연 영상',u:url(l)}:{t:l.slice(0,i).trim(),u:url(l.slice(i+1))}}).filter(v=>v.u).map(v=>{const o=old.find(x=>x.u===v.u);if(o&&o.d)v.d=o.d;if(o&&Array.isArray(o.ss))v.ss=o.ss;return v}),
    playlist:url($('f-playlist').value),upcoming:$('f-upcoming').checked,kind:$('f-kind').value,book:url($('f-book').value),rev:editRev,tidy:editTidy,bands,pv};
   const i=C.performances.findIndex(x=>x.id===p.id);if(i<0)C.performances.push(p);else C.performances[i]=p;
   closeForm();await save('공연을 저장했다')}
@@ -1257,6 +1262,30 @@ $('ph-add').onclick=async()=>{const fs=[...$('ph-files').files];if(!fs.length){t
 
 /* 유튜브 불러오기: 플레이리스트 하나가 공연 하나가 된다. 영상 제목은 셋리스트로, 설명란은 영상별 설명으로 들어간다. */
 /* 채널에서 공연 영상을 순서대로 올리면 플레이리스트 맨 위가 마지막 곡이 된다. 그래서 가져올 때 역순으로 뒤집는다. */
+/* 곡별 세션 고치기: 파트마다 이름 칸을 두고, 바뀐 곡만 v.ss에 저장한다. 영상이 없는 셋리스트 곡은 그 곡의 세션 글(s)로 저장한다. */
+const SESS_ETC='그 외';
+function sessNames(t){const out=[];for(const m of String(t||'').matchAll(/([^,，、·()（）]+)(?:[(（]([^)）]*)[)）])?/g)){const w=m[1].trim().split(/\s+/).filter(Boolean),club=(m[2]||'').trim();if(!w.length)continue;const L=w.every(x=>/^[가-힣]{2,4}$/.test(x))?w:[w.join(' ')];L.forEach((name,i)=>out.push({name,club:i===L.length-1?club:''}))}return out}
+const sessText=(list,role)=>list.filter(s=>s.role===role).map(s=>s.name+(s.club?' ('+s.club+')':'')).join(', ');
+const sessEtc=list=>[...new Set(list.map(s=>s.role).filter(r=>!ROLE_ORDER.includes(r)))].map(r=>r+': '+sessText(list,r)).join(' / ');
+function sessRead(row){const out=[],seen=new Set(),add=(role,t)=>sessNames(t).forEach(n=>{const k=role+'|'+n.name+'|'+n.club;if(!seen.has(k)){seen.add(k);out.push({role,name:n.name,club:n.club})}});
+ ROLE_ORDER.forEach(r=>add(r,row.f[r].value));row.f[SESS_ETC].value.split('/').forEach(x=>{const m=/^\s*([^:：\s]+)\s*[:：]?\s*(.+)$/.exec(x);if(m)add(m[1],m[2])});return out}
+const sessKey=l=>JSON.stringify(l.map(s=>[s.role,s.name,s.club||'']).sort((x,y)=>x.join('|')<y.join('|')?-1:1));
+const sessStr=l=>[...ROLE_ORDER,...new Set(l.map(s=>s.role).filter(r=>!ROLE_ORDER.includes(r)))].filter((r,i,A)=>A.indexOf(r)===i&&l.some(s=>s.role===r)).map(r=>r+' '+l.filter(s=>s.role===r).map(s=>s.name+(s.club?' ('+s.club+')':'')).join(' · ')).join(' / ');
+function openSess(id,li){const p=C.performances.find(x=>x.id===id);if(!p||!li)return;document.querySelectorAll('#adm-perfs .ordli').forEach(x=>x.remove());
+ const vids=p.videos||[],us=new Set(vids.map(v=>v.u)),rows=[],box=el('li',{class:'ordli'}),ol=el('ol',{class:'sesl'});
+ const mk=(title,list,o)=>{const row=Object.assign({f:{}},o),st=el('span',{class:'sst'}),back=el('button',{class:'b ghost',type:'button',text:'설명란대로 되돌리기',hidden:''});
+  const fill=l=>{ROLE_ORDER.forEach(r=>row.f[r].value=sessText(l,r));row.f[SESS_ETC].value=sessEtc(l)};
+  const mark=()=>{const now=sessKey(sessRead(row)),ch=now!==row.key;row.changed=ch;const diff=row.v&&now!==sessKey(row.auto);st.textContent=ch?'저장 전':diff?'직접 고침':!sessRead(row).length?'세션 없음':'';st.classList.toggle('on',ch);back.hidden=!diff||!row.auto.length};
+  const g=el('div',{class:'sesg'},[...ROLE_ORDER,SESS_ETC].map(r=>{const i=row.f[r]=el('input',{type:'text',autocomplete:'off',placeholder:r===SESS_ETC?'퍼커션: 이름':''});i.oninput=mark;
+   i.onpaste=e=>{const t=(e.clipboardData||{getData:()=>''}).getData('text'),q=parseSessions(t);if(new Set(q.map(s=>s.role)).size<2)return;e.preventDefault();fill(q);mark();toast('붙여 넣은 글에서 파트를 나눠 채웠다')};return el('label',{},el('span',{text:r}),i)}));
+  fill(list);row.key=sessKey(sessRead(row));back.onclick=()=>{fill(row.auto);mark()};
+  ol.append(el('li',{},el('div',{class:'sesh'},el('span',{class:'no',text:String(rows.length+1).padStart(2,'0')}),el('b',{text:title}),st,back),g));rows.push(row);mark()};
+ vids.forEach(v=>mk(songTitle(v.t)||v.t||'제목 없음',sessOf(v),{v,auto:parseSessions(v.d)}));
+ (p.setlist||[]).forEach(s=>{if(s.h!=null||(s.u&&us.has(s.u)))return;mk([songTitle(s.t),s.a].filter(Boolean).join(' - ')||'제목 없음',parseSessions(String(s.s||'').replace(/ · /g,', ').replace(/ \/ /g,'\n')),{s,auto:[]})});
+ const saveAll=()=>{const ch=rows.filter(r=>r.changed);if(!ch.length){toast('바뀐 곡이 없다');return}
+  ch.forEach(r=>{const l=sessRead(r);if(r.s){r.s.s=sessStr(l);return}if(sessKey(l)===sessKey(r.auto))delete r.v.ss;else r.v.ss=l;(p.setlist||[]).forEach(s=>{if(s.u===r.v.u)delete s.s})});save(ch.length+'곡의 세션을 고쳤다')};
+ const btns=()=>el('div',{style:'display:flex;flex-wrap:wrap;gap:8px;margin:10px 0'},el('button',{class:'b',type:'button',text:'세션 저장',onclick:saveAll}),el('button',{class:'b ghost',type:'button',text:'취소',onclick:()=>box.remove()}));
+ box.append(el('p',{class:'hint',style:'margin:0 0 8px',text:'‘'+p.title+'’의 곡별 세션. 한 파트에 여러 명이면 쉼표로 나누고, 다른 동아리 사람은 ‘홍길동 (동아리)’처럼 쓴다. ‘V이승학 G강동훈 B강민주’ 같은 한 줄을 아무 칸에나 붙여 넣으면 파트별로 나뉘어 들어간다. 고친 곡만 저장된다.'}),btns(),ol,btns());li.after(box);box.scrollIntoView({block:'nearest'})}
 /* 곡 순서 고치기: 화살표나 끌어서 옮기고 저장한다. 셋리스트가 영상 목록과 같은 곡들이면 같은 순서로 따라 바꾼다. */
 function openOrder(id,li){const p=C.performances.find(x=>x.id===id);if(!p||!li)return;document.querySelectorAll('#adm-perfs .ordli').forEach(x=>x.remove());
  let arr=(p.videos||[]).slice(),drag=-1;const ol=el('ol',{class:'ord'}),box=el('li',{class:'ordli'});
