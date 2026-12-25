@@ -117,10 +117,10 @@ button,input,textarea{font:inherit;color:inherit}
 .herotop .top{position:fixed;left:0;right:0;top:0;transition:transform .35s}.herotop.nobar .top{transform:translateY(-101%)}.herotop.nobar .top:focus-within{transform:none}
 .hero[data-season] .hero-in{top:0;height:100svh}
 .hero.vflow{height:460svh}.hero.vflow .stage{transform:scale(calc(1.1 - .1*var(--p)));transition:opacity .6s}.hero.vflow.ph0 .stage,.hero.vflow.ph1 .stage{opacity:0}
-.hero.vflow .h-title{opacity:var(--p)}.hero.vflow .h-meta{opacity:calc(var(--p)*2 - 1)}.hero.vflow .h-hint{opacity:calc(1 - var(--p)*3)}
+.hero.vflow .h-title{opacity:min(1,calc(var(--vp,0)*1.6))}.hero.vflow .h-meta{opacity:calc(var(--p)*2 - 1)}.hero.vflow .h-hint{opacity:calc(1 - var(--p)*3)}
 #font-bar{bottom:76px!important}#demo-bar,#font-bar{position:fixed;left:16px;bottom:16px;z-index:60;background:#121110;color:#f1efe9;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;max-width:calc(100vw - 32px);box-shadow:0 6px 24px rgba(0,0,0,.35)}#demo-bar[hidden],#font-bar[hidden]{display:none}#demo-bar .b,#font-bar .b{border-color:#f1efe9;background:transparent;color:#f1efe9;min-height:38px;padding:6px 12px}
 @media(max-width:760px){#h-season{left:16px;top:12px}.hero[data-season] .hero-in{padding-top:108px}.hero[data-season] .stage{width:min(62vw,calc(44svh * var(--ar)))}}
-.hero-in{--tf:clamp(26px,3.1vw,44px)}.h-title{word-break:keep-all;grid-column:3;grid-row:1;justify-self:start;align-self:center;height:min(calc(70vw / var(--ar)),68svh);text-align:left;font-family:var(--brush);font-size:var(--tf);line-height:1.25;max-height:none;opacity:calc(.25 + .75*var(--p))}.h-title .tn{display:none}
+.hero-in{--tf:clamp(26px,3.1vw,44px)}.h-title{word-break:keep-all;grid-column:3;grid-row:1;justify-self:start;align-self:center;height:min(calc(70vw / var(--ar)),68svh);text-align:left;font-family:var(--brush);font-size:var(--tf);line-height:1.25;max-height:none;opacity:min(1,calc(var(--p)*1.6))}.h-title .tn{display:none}
 .h-title span{display:block;white-space:nowrap}
 .stage{grid-column:2;grid-row:1}.h-meta{grid-column:3;grid-row:1;padding-top:calc(var(--tf)*2.5 + 14px);align-self:center;height:min(calc(70vw / var(--ar)),68svh);justify-content:flex-start;display:flex;flex-direction:column;gap:6px;opacity:calc((var(--p) - .5)*2)}
 .h-meta .eyebrow{color:var(--crimson-hi)}.h-meta strong{font-family:var(--display);font-weight:400;font-size:clamp(18px,2vw,24px)}.h-meta span{color:var(--muted);font-size:15px}
