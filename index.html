@@ -157,7 +157,9 @@ button,input,textarea{font:inherit;color:inherit}
 .cols h3,.perf h4{font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--muted);margin:0 0 10px}
 .setlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .setlist li.part{font-family:var(--display);font-size:18px;padding:18px 0 6px;border-bottom:1px solid var(--ink)}
-.setlist a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:44px}
+.setlist .sl{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:44px}
+.setlist .med{border-bottom:1px solid var(--line);padding-bottom:10px}.setlist .med .sl{border-bottom:0}.setlist .med>.sl{padding-bottom:4px}
+.medl{list-style:none;margin:0 0 0 2.2em;padding:0 0 0 14px;border-left:2px solid var(--crimson-hi)}.setlist .medl .sl{grid-template-columns:minmax(0,1fr) auto;padding:5px 0;min-height:0}.setlist .medl .n{display:none}.setlist .medl .t{font-size:16px}@media(pointer:coarse){.setlist .medl a.sl{min-height:44px;align-items:center}}
 .setlist .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
 .setlist .t{font-size:17px;overflow-wrap:anywhere}.setlist .a{color:var(--muted);font-size:14px;margin-left:8px}
 .setlist .ss{display:block;font-size:13px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
@@ -469,7 +471,8 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <label class="chk" id="f-pv-delw" hidden><input type="checkbox" id="f-pv-del"> 등록된 포스터 영상 빼기</label>
 <label>연합공연 참가 밴드 — 연합공연일 때만 쓰인다. 노래얼은 자동으로 들어가므로 함께하는 밴드만 넣는다</label><div id="f-bands"></div><button class="b ghost" type="button" id="f-band-add" style="margin-top:8px">밴드 추가</button>
 <label for="f-setlist">셋리스트 — 한 줄에 한 곡: 곡명 | 가수 | 유튜브 링크 | 그 곡의 세션</label>
-<textarea id="f-setlist" placeholder="# 1부&#10;곡명 | 가수 | https://youtu.be/... | 보컬 이름 / 기타 이름 / 드럼 이름&#10;곡명 | 가수 | 보컬 이름 / 기타 이름"></textarea>
+<textarea id="f-setlist" placeholder="# 1부&#10;곡명 | 가수 | https://youtu.be/... | 보컬 이름 / 기타 이름 / 드럼 이름&#10;메들리 이름 | 가수 | https://youtu.be/... | 보컬 이름 / 기타 이름&#10;- 메들리에 든 곡&#10;- 메들리에 든 곡 | 가수"></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px"><button class="b ghost" id="f-med" type="button">메들리 넣기</button><span class="hint" style="margin:0;flex:1 1 260px">메들리는 이름을 한 줄 쓰고, 그 아래에 든 곡을 ‘- ’로 시작해 적으면 한 번호로 묶인다.</span></div>
 <p class="hint" style="margin:4px 0 0">링크를 비우면 유튜브 검색으로 연결된다. 세션은 적은 그대로 곡 이름 아래에 한 줄로 나오며, 링크 없이 세션만 적어도 된다. 세션을 비운 곡은 같은 링크의 공연 영상 설명란에서 읽은 세션이 대신 나온다. ‘# 1부’처럼 #으로 시작하는 줄은 구분 제목이 된다.</p>
 <label for="f-sessions">세션 — 한 줄에 한 파트: 파트 | 이름, 이름</label><textarea id="f-sessions" placeholder="보컬 | 이름, 이름&#10;기타 | 이름" style="min-height:90px"></textarea>
 <label for="f-videos">공연 영상 — 한 줄에 하나: 제목 | 유튜브 링크</label><textarea id="f-videos" style="min-height:80px"></textarea>
@@ -802,9 +805,17 @@ async function api(path,opt){opt=opt||{};opt.headers=Object.assign({},opt.header
  if(!r.ok)throw new Error(j.error||('서버 오류 '+r.status));return j}
 
 /* ── 공연 본문 조각 ── */
+/* 셋리스트 한 곡. m이 있으면 메들리다: 번호 하나 아래에 이어 부른 곡들을 묶어 보여 준다 */
 function setlistEl(list,vids,year){if(!list||!list.length)return null;let n=0;const line=s=>{if(s.s)return s.s;const v=s.u&&(vids||[]).find(x=>x.u===s.u);return v?sessLine(v,year||0):''};
- return el('ol',{class:'setlist'},list.map(s=>s.h!=null?el('li',{class:'part',text:s.h}):(n++,el('li',{},el('a',{href:url(s.u)||'https://www.youtube.com/results?search_query='+encodeURIComponent((s.t||'')+' '+(s.a||'')),target:'_blank',rel:'noopener'},
-  el('span',{class:'n',text:String(n).padStart(2,'0')}),el('span',{},el('span',{class:'t',text:s.t||''}),s.a?el('span',{class:'a',text:s.a}):null,line(s)?el('span',{class:'ss',text:line(s)}):null),el('span',{class:'go',text:url(s.u)?T('sl.listen'):T('sl.search')}))))))}
+ const find=s=>'https://www.youtube.com/results?search_query='+encodeURIComponent((s.t||'')+' '+(s.a||'')),row=(tag,s,no,go)=>el(tag,tag==='a'?{class:'sl',href:url(s.u)||find(s),target:'_blank',rel:'noopener'}:{class:'sl'},
+  el('span',{class:'n',text:no}),el('span',{},el('span',{class:'t',text:s.t||''}),s.a?el('span',{class:'a',text:s.a}):null,line(s)?el('span',{class:'ss',text:line(s)}):null),go?el('span',{class:'go',text:url(s.u)?T('sl.listen'):T('sl.search')}):null);
+ return el('ol',{class:'setlist'},list.map(s=>{if(s.h!=null)return el('li',{class:'part',text:s.h});const no=String(++n).padStart(2,'0'),m=s.m||[];if(!m.length)return el('li',{},row('a',s,no,true));
+  /* 메들리 영상이 하나면 제목 줄에만, 없으면 곡마다 링크를 단다 */
+  const own=!!url(s.u);return el('li',{class:'med'},row(own?'a':'div',s,no,own),el('ol',{class:'medl'},m.map(x=>el('li',{},row(url(x.u)||!own?'a':'div',x,'',!!url(x.u)||!own)))))}))}
+const slLine=s=>s.s?[s.t,s.a||'',s.u||'',s.s].join(' | '):[s.t,s.a,s.u].filter(Boolean).join(' | ');
+function slParse(l){const a=l.split('|').map(s=>s.trim());let u=a[2]||'',ar=a[1]||'',ss=a.slice(3).join(' | ').trim();if(!u&&/^https?:/i.test(ar)){u=ar;ar=''}if(u&&!/^https?:/i.test(u)){ss=ss||u;u=''}const o={t:a[0],a:ar,u:url(u)};if(ss)o.s=ss;return o}
+/* '- '로 시작하는 줄은 바로 위 곡(메들리)에 묶인다 */
+function slAll(ls){const out=[];ls.forEach(l=>{if(l[0]==='#'){out.push({h:l.slice(1).trim()});return}const d=/^[-–—•]\s+(.+)$/.exec(l),up=out[out.length-1];if(d&&up&&up.h==null){(up.m=up.m||[]).push(slParse(d[1]));return}out.push(slParse(d?d[1]:l))});return out}
 function sessionsEl(list){if(!list||!list.length)return null;return el('dl',{class:'sessions'},list.map(s=>el('div',{},el('dt',{text:s.part||''}),el('dd',{text:s.names||''}))))}
 function frame(src,title){return el('iframe',{src,title,allow:'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',allowfullscreen:'',loading:'lazy',referrerpolicy:'strict-origin-when-cross-origin'})}
 /* 영상은 썸네일만 먼저 보여 주고, 누르면 그 자리에서 재생한다. 미리보기 화면에서는 임베드가 막혀 있어 유튜브로 연다. */
@@ -879,7 +890,7 @@ function renderHome(){
 
 /* ── 이전 공연 · 사진 ── */
 let q='',who='',showId='',galleryY=0,demo=null;
-const perfSongs=p=>[...new Set((p.videos||[]).map(v=>songTitle(v.t)).concat((p.setlist||[]).filter(s=>s.h==null).map(s=>(songTitle(s.t)+' '+(s.a||'')).trim())))];
+const perfSongs=p=>[...new Set((p.videos||[]).map(v=>songTitle(v.t)).concat((p.setlist||[]).filter(s=>s.h==null).flatMap(s=>[s,...(s.m||[])]).map(s=>(songTitle(s.t)+' '+(s.a||'')).trim())))];
 /* 공연 제목 줄바꿈: 넘칠 때는 '연합공연', '비정기 공연' 같은 끝말을 통째로 다음 줄에 둔다 */
 function titleParts(t){t=String(t||'').trim();const w=t.split(/\s+/);if(w.length<2||!/공연$/.test(w[w.length-1]))return[t];const n=w[w.length-1]==='공연'&&w.length>2?2:1;return[w.slice(0,-n).join(' '),w.slice(-n).join(' ')]}
 const titleEl=(tag,t)=>el(tag,{class:'ttl'},...titleParts(t).flatMap((s,i)=>i?[' ',el('span',{text:s})]:[el('span',{text:s})]));
@@ -1101,7 +1112,7 @@ function renderArchive(){const all=sorted().filter(p=>!isUp(p)),box=$('archive-l
  const ord=[];years.forEach(y=>rows.forEach(r=>{if(r.y===y)ord.push(r)}));stBuild(ord);stMode()}
 function renderDetail(){const p=C.performances.find(x=>x.id===showId),box=$('arch-detail');$('arch-main').hidden=!!p;box.hidden=!p;if(!p){box.replaceChildren();return}
  const src=imgSrc(p.poster),ww=who.trim().toLowerCase(),vl=videosEl(p,ww),ss=sessionsEl(p.sessions),urls=new Set((p.videos||[]).map(v=>v.u));
- const own=(p.setlist||[]).some(s=>s.h!=null||!urls.has(s.u)),sl=own?setlistEl(p.setlist,p.videos,perfYear(p)):null;
+ const own=(p.setlist||[]).some(s=>s.h!=null||(s.m||[]).length||!urls.has(s.u)),sl=own?setlistEl(p.setlist,p.videos,perfYear(p)):null;
  box.replaceChildren(...[el('a',{class:'back',href:'#archive',text:T('ar.back')}),
   el('header',{class:src?'dhead':'dhead noposter'},src?el('button',{class:'poster',type:'button','aria-label':p.title+' 포스터 크게 보기',onclick:()=>openLb(src,p.title)},el('img',{src,alt:p.title+' 포스터'})):null,
    el('div',{},el('span',{class:'when',text:[fmtDate(p.date),kindLabel(p)].filter(Boolean).join(' · ')}),titleEl('h1',p.title),el('p',{class:'where',text:[p.time,p.venue].filter(Boolean).join(' · ')}),p.desc?el('p',{class:'desc',style:'margin:14px 0 0',text:p.desc}):null)),
@@ -1145,6 +1156,7 @@ async function storeVideo(file){if(!/^video\/(mp4|webm)$/.test(file.type))throw 
  return storeFile(file,file.type,p=>toast('포스터 영상 올리는 중 '+p+'%'))}
 function videoStill(file){return new Promise((res,rej)=>{const v=document.createElement('video'),u=URL.createObjectURL(file);v.muted=true;v.playsInline=true;v.preload='auto';v.onloadedmetadata=()=>{v.currentTime=Math.max(0,(v.duration||1)-.08)};
  v.onseeked=()=>{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('장면을 뽑지 못했다')),'image/jpeg',.9)};v.onerror=()=>rej(new Error('영상을 읽지 못했다'));v.src=u})}
+$('f-med').onclick=()=>{const t=$('f-setlist'),v=t.value,p=t.selectionStart,e=v.indexOf('\n',p),at=e<0?v.length:e,cur=v.slice(v.lastIndexOf('\n',at-1)+1,at).trim(),ins=(cur?'\n':'')+'메들리 이름 | 가수\n- 첫 번째 곡\n- 두 번째 곡';t.value=v.slice(0,at)+ins+v.slice(at);const st=at+(cur?1:0);t.focus();t.setSelectionRange(st,st+6)};
 async function storeImage(file,max){const blob=await shrink(file,max||(mode==='api'?2000:1000));
  if(mode==='api')return (await api('/api/upload',{method:'POST',headers:{'content-type':'image/jpeg'},body:blob})).url;
  return await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob)})}
@@ -1214,7 +1226,7 @@ function openForm(p){p=p||{};editId=p.id||null;editBands=(p.bands||[]).map(b=>({
  $('f-title').value=p.title||'';$('f-venue').value=p.venue||'';$('f-date').value=/^\d{4}-\d{2}-\d{2}$/.test(p.date||'')?p.date:'';$('f-time').value=p.time||'';$('f-desc').value=p.desc||'';$('f-poster').value='';
  $('f-poster-del').checked=false;$('f-poster-delw').hidden=!editPoster;
  $('f-poster-now').textContent=editPoster?'포스터가 등록되어 있다. 새 파일을 고르면 교체된다.':'아직 포스터가 없다. 인스타그램에 올린 포스터 파일을 여기에 올린다.';
- $('f-setlist').value=toLines(p.setlist,s=>s.h!=null?'# '+s.h:s.s?[s.t,s.a||'',s.u||'',s.s].join(' | '):[s.t,s.a,s.u].filter(Boolean).join(' | '));
+ $('f-setlist').value=toLines(p.setlist,s=>s.h!=null?'# '+s.h:[slLine(s),...(s.m||[]).map(x=>'- '+slLine(x))].join('\n'));
  $('f-sessions').value=toLines(p.sessions,s=>s.part+' | '+s.names);$('f-videos').value=toLines(p.videos,v=>v.t+' | '+v.u);
  $('f-playlist').value=p.playlist||'';$('f-upcoming').checked=!!p.upcoming;$('f-kind').value=[...$('f-kind').options].some(o=>o.value===p.kind)?p.kind:'';$('f-book').value=p.book||'';$('pf-form').hidden=false;$('f-title').focus();$('pf-form').scrollIntoView({block:'start'})}
 function closeForm(){$('pf-form').hidden=true;editId=null;editVideos=[]}
@@ -1226,7 +1238,7 @@ $('pf-form').addEventListener('submit',async e=>{e.preventDefault();const title=
   let pv=$('f-pv-del').checked?'':editPv;const vf=$('f-pv').files[0];if(vf){pv=await storeVideo(vf);if(!poster){try{poster=await storeImage(await videoStill(vf))}catch(e){}}}
   const bands=[];for(const b of editBands){const n=(b.n||'').trim();if(!n&&!b.file&&!b.logo)continue;bands.push({n,logo:b.file?await storeImage(b.file,400):b.logo})}
   const p={id:editId||('p'+Date.now().toString(36)),title,venue:$('f-venue').value.trim(),date:$('f-date').value||(/^\d{4}$/.test(editDate)?editDate:''),time:$('f-time').value.trim(),desc:$('f-desc').value.trim(),poster,
-   setlist:lines($('f-setlist').value).map(l=>{if(l[0]==='#')return{h:l.slice(1).trim()};const a=l.split('|').map(s=>s.trim());let u=a[2]||'',ar=a[1]||'',ss=a.slice(3).join(' | ').trim();if(!u&&/^https?:/i.test(ar)){u=ar;ar=''}if(u&&!/^https?:/i.test(u)){ss=ss||u;u=''}const o={t:a[0],a:ar,u:url(u)};if(ss)o.s=ss;return o}),
+   setlist:slAll(lines($('f-setlist').value)),
    sessions:lines($('f-sessions').value).map(l=>{const i=l.indexOf('|');return i<0?{part:'',names:l}:{part:l.slice(0,i).trim(),names:l.slice(i+1).trim()}}),
    videos:lines($('f-videos').value).map(l=>{const i=l.lastIndexOf('|');return i<0?{t:'공연 영상',u:url(l)}:{t:l.slice(0,i).trim(),u:url(l.slice(i+1))}}).filter(v=>v.u).map(v=>{const o=old.find(x=>x.u===v.u);if(o&&o.d)v.d=o.d;if(o&&Array.isArray(o.ss))v.ss=o.ss;return v}),
    playlist:url($('f-playlist').value),upcoming:$('f-upcoming').checked,kind:$('f-kind').value,book:url($('f-book').value),rev:editRev,tidy:editTidy,bands,pv};
@@ -1281,7 +1293,7 @@ function openSess(id,li){const p=C.performances.find(x=>x.id===id);if(!p||!li)re
   fill(list);row.key=sessKey(sessRead(row));back.onclick=()=>{fill(row.auto);mark()};
   ol.append(el('li',{},el('div',{class:'sesh'},el('span',{class:'no',text:String(rows.length+1).padStart(2,'0')}),el('b',{text:title}),st,back),g));rows.push(row);mark()};
  vids.forEach(v=>mk(songTitle(v.t)||v.t||'제목 없음',sessOf(v),{v,auto:parseSessions(v.d)}));
- (p.setlist||[]).forEach(s=>{if(s.h!=null||(s.u&&us.has(s.u)))return;mk([songTitle(s.t),s.a].filter(Boolean).join(' - ')||'제목 없음',parseSessions(String(s.s||'').replace(/ · /g,', ').replace(/ \/ /g,'\n')),{s,auto:[]})});
+ (p.setlist||[]).filter(s=>s.h==null).flatMap(s=>[s,...(s.m||[]).filter(x=>x.s)]).forEach(s=>{if(s.u&&us.has(s.u))return;mk([songTitle(s.t),s.a].filter(Boolean).join(' - ')||'제목 없음',parseSessions(String(s.s||'').replace(/ · /g,', ').replace(/ \/ /g,'\n')),{s,auto:[]})});
  const saveAll=()=>{const ch=rows.filter(r=>r.changed);if(!ch.length){toast('바뀐 곡이 없다');return}
   ch.forEach(r=>{const l=sessRead(r);if(r.s){r.s.s=sessStr(l);return}if(sessKey(l)===sessKey(r.auto))delete r.v.ss;else r.v.ss=l;(p.setlist||[]).forEach(s=>{if(s.u===r.v.u)delete s.s})});save(ch.length+'곡의 세션을 고쳤다')};
  const btns=()=>el('div',{style:'display:flex;flex-wrap:wrap;gap:8px;margin:10px 0'},el('button',{class:'b',type:'button',text:'세션 저장',onclick:saveAll}),el('button',{class:'b ghost',type:'button',text:'취소',onclick:()=>box.remove()}));
