@@ -471,8 +471,8 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <label class="chk" id="f-pv-delw" hidden><input type="checkbox" id="f-pv-del"> 등록된 포스터 영상 빼기</label>
 <label>연합공연 참가 밴드 — 연합공연일 때만 쓰인다. 노래얼은 자동으로 들어가므로 함께하는 밴드만 넣는다</label><div id="f-bands"></div><button class="b ghost" type="button" id="f-band-add" style="margin-top:8px">밴드 추가</button>
 <label for="f-setlist">셋리스트 — 한 줄에 한 곡: 곡명 | 가수 | 유튜브 링크 | 그 곡의 세션</label>
-<textarea id="f-setlist" placeholder="# 1부&#10;곡명 | 가수 | https://youtu.be/... | 보컬 이름 / 기타 이름 / 드럼 이름&#10;메들리 이름 | 가수 | https://youtu.be/... | 보컬 이름 / 기타 이름&#10;- 메들리에 든 곡&#10;- 메들리에 든 곡 | 가수"></textarea>
-<div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px"><button class="b ghost" id="f-med" type="button">메들리 넣기</button><span class="hint" style="margin:0;flex:1 1 260px">메들리는 이름을 한 줄 쓰고, 그 아래에 든 곡을 ‘- ’로 시작해 적으면 한 번호로 묶인다.</span></div>
+<textarea id="f-setlist" placeholder="# 1부&#10;곡명 | 가수 | https://youtu.be/... | 보컬 이름 / 기타 이름 / 드럼 이름&#10;메들리 이름 | 보컬 이름 / 기타 이름 / 드럼 이름&#10;- 메들리에 든 곡 1 | 가수 | https://youtu.be/...&#10;- 메들리에 든 곡 2 | 가수 | https://youtu.be/..."></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px"><button class="b ghost" id="f-med" type="button">메들리 넣기</button><span class="hint" style="margin:0;flex:1 1 260px">메들리는 ‘메들리 이름 | 세션’을 한 줄 쓰고, 그 아래에 든 곡을 ‘- ’로 시작해 적으면 한 번호로 묶인다.</span></div>
 <p class="hint" style="margin:4px 0 0">링크를 비우면 유튜브 검색으로 연결된다. 세션은 적은 그대로 곡 이름 아래에 한 줄로 나오며, 링크 없이 세션만 적어도 된다. 세션을 비운 곡은 같은 링크의 공연 영상 설명란에서 읽은 세션이 대신 나온다. ‘# 1부’처럼 #으로 시작하는 줄은 구분 제목이 된다.</p>
 <label for="f-sessions">세션 — 한 줄에 한 파트: 파트 | 이름, 이름</label><textarea id="f-sessions" placeholder="보컬 | 이름, 이름&#10;기타 | 이름" style="min-height:90px"></textarea>
 <label for="f-videos">공연 영상 — 한 줄에 하나: 제목 | 유튜브 링크</label><textarea id="f-videos" style="min-height:80px"></textarea>
@@ -812,10 +812,13 @@ function setlistEl(list,vids,year){if(!list||!list.length)return null;let n=0;co
  return el('ol',{class:'setlist'},list.map(s=>{if(s.h!=null)return el('li',{class:'part',text:s.h});const no=String(++n).padStart(2,'0'),m=s.m||[];if(!m.length)return el('li',{},row('a',s,no,true));
   /* 메들리 영상이 하나면 제목 줄에만, 없으면 곡마다 링크를 단다 */
   const own=!!url(s.u);return el('li',{class:'med'},row(own?'a':'div',s,no,own),el('ol',{class:'medl'},m.map(x=>el('li',{},row(url(x.u)||!own?'a':'div',x,'',!!url(x.u)||!own)))))}))}
-const slLine=s=>s.s?[s.t,s.a||'',s.u||'',s.s].join(' | '):[s.t,s.a,s.u].filter(Boolean).join(' | ');
-function slParse(l){const a=l.split('|').map(s=>s.trim());let u=a[2]||'',ar=a[1]||'',ss=a.slice(3).join(' | ').trim();if(!u&&/^https?:/i.test(ar)){u=ar;ar=''}if(u&&!/^https?:/i.test(u)){ss=ss||u;u=''}const o={t:a[0],a:ar,u:url(u)};if(ss)o.s=ss;return o}
+/* 메들리 이름 줄은 '이름 | 세션'으로 쓸 수 있다. 두 번째 칸이 '보컬 …'처럼 파트로 시작하면 가수가 아니라 세션으로 읽는다 */
+const isSess=t=>t==='세션'||parseSessions(t).length>0||new RegExp('(?:^|/)\\s*(?:'+ROLE_KO+')\\s*[:：]?\\s+\\S').test(t);
+const slLine=s=>s.s&&(s.m||[]).length&&!s.a&&!s.u&&isSess(s.s)?s.t+' | '+s.s:s.s?[s.t,s.a||'',s.u||'',s.s].join(' | '):[s.t,s.a,s.u].filter(Boolean).join(' | ');
+function slParse(l){const a=l.split('|').map(s=>s.trim()).map((x,i)=>i&&x==='유튜브 링크'?'':x);let u=a[2]||'',ar=a[1]||'',ss=a.slice(3).join(' | ').trim();if(!u&&/^https?:/i.test(ar)){u=ar;ar=''}if(u&&!/^https?:/i.test(u)){ss=ss||u;u=''}const o={t:a[0],a:ar,u:url(u)};if(ss&&ss!=='세션')o.s=ss;return o}
 /* '- '로 시작하는 줄은 바로 위 곡(메들리)에 묶인다 */
-function slAll(ls){const out=[];ls.forEach(l=>{if(l[0]==='#'){out.push({h:l.slice(1).trim()});return}const d=/^[-–—•]\s+(.+)$/.exec(l),up=out[out.length-1];if(d&&up&&up.h==null){(up.m=up.m||[]).push(slParse(d[1]));return}out.push(slParse(d?d[1]:l))});return out}
+function slAll(ls){const out=[];ls.forEach(l=>{if(l[0]==='#'){out.push({h:l.slice(1).trim()});return}const d=/^[-–—•]\s+(.+)$/.exec(l),up=out[out.length-1];if(d&&up&&up.h==null){(up.m=up.m||[]).push(slParse(d[1]));return}out.push(slParse(d?d[1]:l))});
+ out.forEach(o=>{if(o.m&&o.a&&!o.u&&!o.s&&isSess(o.a)){if(o.a!=='세션')o.s=o.a;o.a=''}});return out}
 function sessionsEl(list){if(!list||!list.length)return null;return el('dl',{class:'sessions'},list.map(s=>el('div',{},el('dt',{text:s.part||''}),el('dd',{text:s.names||''}))))}
 function frame(src,title){return el('iframe',{src,title,allow:'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',allowfullscreen:'',loading:'lazy',referrerpolicy:'strict-origin-when-cross-origin'})}
 /* 영상은 썸네일만 먼저 보여 주고, 누르면 그 자리에서 재생한다. 미리보기 화면에서는 임베드가 막혀 있어 유튜브로 연다. */
@@ -1156,7 +1159,7 @@ async function storeVideo(file){if(!/^video\/(mp4|webm)$/.test(file.type))throw 
  return storeFile(file,file.type,p=>toast('포스터 영상 올리는 중 '+p+'%'))}
 function videoStill(file){return new Promise((res,rej)=>{const v=document.createElement('video'),u=URL.createObjectURL(file);v.muted=true;v.playsInline=true;v.preload='auto';v.onloadedmetadata=()=>{v.currentTime=Math.max(0,(v.duration||1)-.08)};
  v.onseeked=()=>{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('장면을 뽑지 못했다')),'image/jpeg',.9)};v.onerror=()=>rej(new Error('영상을 읽지 못했다'));v.src=u})}
-$('f-med').onclick=()=>{const t=$('f-setlist'),v=t.value,p=t.selectionStart,e=v.indexOf('\n',p),at=e<0?v.length:e,cur=v.slice(v.lastIndexOf('\n',at-1)+1,at).trim(),ins=(cur?'\n':'')+'메들리 이름 | 가수\n- 첫 번째 곡\n- 두 번째 곡';t.value=v.slice(0,at)+ins+v.slice(at);const st=at+(cur?1:0);t.focus();t.setSelectionRange(st,st+6)};
+$('f-med').onclick=()=>{const t=$('f-setlist'),v=t.value,p=t.selectionStart,e=v.indexOf('\n',p),at=e<0?v.length:e,cur=v.slice(v.lastIndexOf('\n',at-1)+1,at).trim(),ins=(cur?'\n':'')+'메들리 이름 | 세션\n- 메들리에 든 곡 1 | 가수 | 유튜브 링크\n- 메들리에 든 곡 2 | 가수 | 유튜브 링크';t.value=v.slice(0,at)+ins+v.slice(at);const st=at+(cur?1:0);t.focus();t.setSelectionRange(st,st+6)};
 async function storeImage(file,max){const blob=await shrink(file,max||(mode==='api'?2000:1000));
  if(mode==='api')return (await api('/api/upload',{method:'POST',headers:{'content-type':'image/jpeg'},body:blob})).url;
  return await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(blob)})}
