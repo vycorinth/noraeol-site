@@ -1053,7 +1053,9 @@ function stBuild(rows){stDims();ST.rows=rows;if(!stGL()){ST.items=[];return}cons
    const jy=(hsh>>3)%50-25;if(sl.t==='L'){o.z=sl.z;o.top=stFloor(sl.z-ST.PW/2)-ST.EYE-ST.PH*.5+10+jy}else{o.x=sl.x;o.top=ST.drop-ST.EYE-ST.PH*.5+20+jy;o.zp=-R-W+5}o.h=ST.PH*1.32;G.objs.push(o);ST.items.push(o)}
   const d=stRot(k,W/2,-R-W/2);ox+=d[0];oz+=d[1];oy+=ST.drop}
  $('st-years').replaceChildren(...(ST.first.length>1?ST.first.map(f=>el('button',{type:'button',text:f.y?String(f.y):T('ar.noyear'),onclick:()=>window.scrollTo({top:stTop()+Math.max(0,f.u-30)/ST.Kf,behavior:still?'auto':'smooth'})})):[]));
- stEl.style.height=Math.round(ST.max/ST.Kf+stSv.offsetHeight)+'px';ST.u=-1;ST.hud='';ST.hover=null;stFrame()}
+ stEl.style.height=stLen();ST.u=-1;ST.hud='';ST.hover=null;stFrame()}
+/* 계단 길이 + 화면 한 장. 숨겨진 동안에는 높이를 잴 수 없으므로 화면 높이는 CSS 단위로 더한다 */
+const stLen=()=>'calc('+Math.round(ST.max/ST.Kf)+'px + 100svh)';
 const stTop=()=>stEl.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stSv).top)||0);
 /* 포스터 네 귀퉁이(세계 좌표). 마우스를 올린 포스터는 바깥벽에서는 문처럼 열리고, 정면벽에서는 앞으로 나온다. */
 function stCorners(o,G,fa){const W=ST.W,a=fa!=null?fa:o.open,P=[];let n;
@@ -1106,7 +1108,7 @@ function stTick(){ST.raf=0;if(stEl.hidden||!ST.ready||!ST.items.length||$('view-
  stApply(ST.u);if(ST.u!==tgt||ST.anim||ST.dirty){ST.dirty=false;ST.raf=requestAnimationFrame(stTick)}else ST.t0=0}
 function stFrame(d){if(d)ST.dirty=true;if(!ST.raf)ST.raf=requestAnimationFrame(stTick)}
 let archView='stair';
-function stMode(){const can=!still&&ST.ok!==false&&ST.items.length>0,on=can&&archView==='stair';stEl.hidden=!on;$('arch-jump').hidden=!on;$('arch-back').hidden=on||!can;$('arch-gl').hidden=on;if(on){stEl.style.height=Math.round(ST.max/ST.Kf+stSv.offsetHeight)+'px';ST.u=-1;stFrame()}}
+function stMode(){const can=!still&&ST.ok!==false&&ST.items.length>0,on=can&&archView==='stair';stEl.hidden=!on;$('arch-jump').hidden=!on;$('arch-back').hidden=on||!can;$('arch-gl').hidden=on;if(on){stEl.style.height=stLen();ST.u=-1;stFrame()}}
 $('arch-jump').onclick=()=>{archView='glance';stMode();window.scrollTo({top:0,behavior:'auto'})};
 $('arch-back').onclick=()=>{archView='stair';if($('q').value||$('who').value){['q','who'].forEach(i=>{$(i).value='';$(i).dispatchEvent(new Event('input',{bubbles:true}));$(i).dispatchEvent(new Event('change',{bubbles:true}))})}stMode();window.scrollTo({top:stTop(),behavior:'auto'})};
 $('st-up').onclick=()=>window.scrollTo({top:stTop(),behavior:still?'auto':'smooth'});
@@ -1118,7 +1120,7 @@ stSv.addEventListener('pointerdown',e=>{ST.touch=e.pointerType==='touch'||e.poin
 stSv.addEventListener('click',e=>{if(e.target.closest('.st-hud,#st-up'))return;const o=stPick(e);
  if(ST.touch&&o!==ST.hover){ST.hover=o;ST.tapU=o?ST.u:null;const tip=$('st-tip');tip.hidden=!o;if(o)tip.textContent=(o.door?'노래얼 유튜브로 가기 ↗':[fmtMonth(o.p.date),o.p.title].filter(Boolean).join(' · '));stFrame(true);return}
  if(!o)return;if(o.door){window.open(url(C.links.youtube)||DEF.links.youtube,'_blank','noopener')}else{galleryY=scrollY;location.hash='#show-'+o.p.id}});
-let stRz=0;addEventListener('resize',()=>{clearTimeout(stRz);stRz=setTimeout(()=>{if(!ST.rows||$('view-archive').hidden||stEl.hidden)return;if(stDims())stBuild(ST.rows);else{const h=Math.round(ST.max/ST.Kf+stSv.offsetHeight)+'px';if(stEl.style.height!==h){stEl.style.height=h;if(ST.rw!==innerWidth)ST.u=-1}ST.rw=innerWidth;stFrame(true)}},200)});
+let stRz=0;addEventListener('resize',()=>{clearTimeout(stRz);stRz=setTimeout(()=>{if(!ST.rows||$('view-archive').hidden||stEl.hidden)return;if(stDims())stBuild(ST.rows);else{if(ST.rw!==innerWidth)ST.u=-1;ST.rw=innerWidth;stFrame(true)}},200)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(ST.grp&&ST.gl){ST.grp.forEach(G=>(G.objs||[]).forEach(o=>{if(o.st)stFree(o)}));stFrame(true)}});
 
 function renderArchive(){const all=sorted().filter(p=>!isUp(p)),box=$('archive-list'),qq=q.trim().toLowerCase(),ww=who.trim().toLowerCase();
