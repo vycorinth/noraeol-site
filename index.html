@@ -121,6 +121,8 @@ button,input,textarea{font:inherit;color:inherit}
 .hero[data-season] .hero-in{top:0;height:100svh}
 .hero.vflow{height:460svh}.hero.vflow .stage{transform:scale(calc(1.1 - .1*var(--p)));transition:opacity .6s}.hero.vflow.ph0 .stage,.hero.vflow.ph1 .stage{opacity:0}
 .hero.vflow .h-title{opacity:min(1,calc(var(--vp,0)*1.6))}.hero.vflow .h-meta{opacity:calc(var(--p)*2 - 1)}.hero.vflow .h-hint{opacity:calc(1 - var(--p)*3)}
+#unsaved{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#8b0029;color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;font-size:calc(15px*var(--fz,1))}#unsaved[hidden]{display:none}body:has(#unsaved:not([hidden])) #toast{bottom:96px}#unsaved .b{background:#fff;color:#8b0029;border-color:#fff;min-height:40px}
+.hisl{list-style:none;margin:12px 0 0;padding:0}.hisl>li{border-top:1px solid var(--line);padding:10px 0}.hish,.hism{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}.hism{margin:6px 0}.hisl .b{min-height:38px;padding:5px 12px;font-size:calc(14px*var(--fz,1))}
 #font-bar{bottom:76px!important}#demo-bar,#font-bar{position:fixed;left:16px;bottom:16px;z-index:60;background:#121110;color:#f1efe9;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:calc(14px*var(--fz,1));max-width:calc(100vw - 32px);box-shadow:0 6px 24px rgba(0,0,0,.35)}#demo-bar[hidden],#font-bar[hidden]{display:none}#demo-bar .b,#font-bar .b{border-color:#f1efe9;background:transparent;color:#f1efe9;min-height:38px;padding:6px 12px}
 @media(max-width:760px){#h-season{left:16px;top:12px}.hero[data-season] .hero-in{padding-top:108px}.hero[data-season] .stage{width:min(62vw,calc(44svh * var(--ar)))}}
 .hero-in{--tf:clamp(26px,3.1vw,44px)}.h-title{word-break:keep-all;grid-column:3;grid-row:1;justify-self:start;align-self:center;height:min(calc(70vw / var(--ar)),68svh);text-align:left;font-family:var(--brush);font-size:var(--tf);line-height:1.25;max-height:none;opacity:min(1,calc(var(--p)*1.6))}.h-title .tn{display:none}.h-title .te{font-family:var(--body);font-size:calc(15px*var(--fz,1));line-height:24px;margin-bottom:6px;font-weight:500;letter-spacing:.14em;color:var(--crimson-hi)}
@@ -514,6 +516,8 @@ dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;borde
 <div id="ft-list"></div><p class="hint" id="ft-note" role="status" style="margin:10px 0 0"></p>
 <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><button class="b" id="ft-save" type="button">폰트 설정 저장</button><button class="b ghost" id="ft-view" type="button">사이트에서 미리보기</button><button class="b ghost" id="ft-cancel" type="button">미리보기 취소</button><button class="b ghost" id="ft-reset" type="button">모두 기본값으로</button></div></section>
 
+<section class="card"><h2>저장 기록</h2><p class="hint">저장할 때마다 그때의 사이트 내용이 남는다(최근 40개). 공연이 사라졌거나 잘못 저장했을 때 예전 저장본을 열어 빠진 공연만 되살리거나, 사이트 전체를 그때로 되돌린다. 되돌려도 지금 내용이 기록에 남으므로 다시 돌아올 수 있다.</p><button class="b" id="hist-go" type="button">저장 기록 보기</button><ul class="hisl" id="hist-list"></ul></section>
+
 <section class="card"><h2>테스트</h2><p class="hint">다가오는 공연이 있을 때의 첫 화면을 공연 종류별로 미리 본다. 예시 공연은 저장되지 않고 지금 이 브라우저에서만 보이므로 방문자에게는 영향이 없다. 미리보기 화면 왼쪽 아래의 ‘끝내기’를 누르면 여기로 돌아온다.</p>
 <label for="ts-pv">포스터 영상을 넣어 보기 (선택) — 고른 영상은 저장되지 않고 아래 예시 공연에만 붙는다</label><input type="file" id="ts-pv" accept="video/mp4,video/webm">
 <label>예시 공연으로 보기</label><div id="ts-list" style="display:flex;flex-wrap:wrap;gap:8px"></div>
@@ -553,6 +557,7 @@ footer a.adm-link{color:var(--muted);font-size:calc(13px*var(--fz,1))}
 .totop:hover{background:var(--ink);color:var(--paper)}.totop.off{opacity:0;transform:translateY(10px);pointer-events:none}
 </style>
 <button class="totop off" id="totop" type="button" aria-label="맨 위로 올라가기" data-t="totop">↑ 맨 위로</button>
+<div id="unsaved" role="alert" hidden><span><b>저장되지 않았다.</b> <span id="unsaved-why"></span> 이대로 새로고침하면 바꾼 내용이 사라진다.</span><button class="b" id="unsaved-go" type="button">다시 저장</button></div>
 <div id="font-bar" hidden><span>폰트 설정 미리보기 중 · 아직 저장되지 않았다</span><button class="b" id="font-back" type="button">관리자 모드로</button></div>
 <div id="demo-bar" hidden><span id="demo-name"></span><button class="b" id="demo-again" type="button">다시 재생</button><button class="b" id="demo-end" type="button">끝내기</button></div>
 <div id="toast" role="status" hidden></div>
@@ -573,7 +578,8 @@ const norm=o=>({room:normRoom(o&&o.room),sizes:(o&&o.sizes&&typeof o.sizes==='ob
 /* mode: 'local' = 미리보기(서버 없음, 이 기기에만 저장) · 'api' = Vercel 배포(서버 저장) */
 let C=clone(DEF),mode='local',apiErr='',token='',authed=false,editId=null,editPoster='',editVideos=[],editRev=false,editTidy=false,editDate='';
 try{const s=localStorage.getItem(KEY);if(s)C=norm(JSON.parse(s))}catch(e){}
-try{token=sessionStorage.getItem('noraeol-token')||'';authed=!!token}catch(e){}
+const tokenOk=t=>t==='preview'||+String(t||'').split('.')[0]>Date.now()+60000;
+try{token=sessionStorage.getItem('noraeol-token')||'';if(token&&!tokenOk(token)){token='';sessionStorage.removeItem('noraeol-token')}authed=!!token}catch(e){}
 
 /* ── helpers ── */
 function el(tag,attrs,...kids){const n=document.createElement(tag);for(const k in attrs||{}){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k==='text')n.textContent=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v)}for(const c of kids.flat(3)){if(c!=null&&c!==false)n.append(c)}return n}
@@ -803,7 +809,7 @@ $('lb-x').onclick=()=>$('lb').close();$('lb').addEventListener('click',e=>{if(e.
 async function api(path,opt){opt=opt||{};opt.headers=Object.assign({},opt.headers,token?{authorization:'Bearer '+token}:{});
  const r=await fetch(path,opt);let j={};try{j=await r.json()}catch(e){}
  if(r.status===401){logout();throw new Error('로그인이 만료됐다. 다시 로그인해 달라')}
- if(!r.ok)throw new Error(j.error||('서버 오류 '+r.status));return j}
+ if(!r.ok)throw Object.assign(new Error(j.error||('서버 오류 '+r.status)),{conflict:!!j.conflict});return j}
 
 /* ── 공연 본문 조각 ── */
 /* 셋리스트 한 곡. m이 있으면 메들리다: 번호 하나 아래에 이어 부른 곡들을 묶어 보여 준다 */
@@ -1150,8 +1156,36 @@ function renderPhotos(){const box=$('photo-grid'),list=C.photos.filter(p=>imgSrc
  box.replaceChildren(el('div',{class:'grid'},list.map(p=>el('figure',{},el('button',{type:'button','aria-label':'사진 크게 보기',onclick:()=>openLb(p.src,p.cap)},el('img',{src:p.src,alt:p.cap||'노래얼 활동 사진',loading:'lazy'})),p.cap?el('figcaption',{text:p.cap}):null))))}
 
 /* ── 저장 ── */
-async function save(msg){try{if(mode==='api')await api('/api/content',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(C)});else localStorage.setItem(KEY,JSON.stringify(C));render();toast(msg||'저장했다')}
- catch(e){render();toast(mode==='api'?'저장하지 못했다: '+e.message:'이 기기에 저장하지 못했다. 사진 용량이 큰 경우 장수를 줄여 달라.')}}
+/* 저장: 서버의 판 번호를 함께 보낸다. 그 사이 다른 탭이나 기기에서 저장했으면 최신 내용을 받아 내가 바꾼 것만 합쳐 다시 저장한다. */
+const LIVE=/(^|\.)noraeol\.kr$|\.vercel\.app$/i.test(location.hostname);
+const srv={ver:'',base:null,q:Promise.resolve(),unsaved:false};
+const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y),isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),idArr=x=>Array.isArray(x)&&x.every(v=>isObj(v)&&v.id!=null);
+function merge3(b,m,t){if(same(m,b)||same(m,t))return t;if(same(t,b))return m;
+ if(idArr(m)&&idArr(t)&&idArr(b||[])){const by=l=>new Map((l||[]).map(v=>[v.id,v])),B=by(b),M=by(m),T=by(t),out=[];t.forEach(v=>{if(!M.has(v.id)&&!B.has(v.id))out.push(v)});
+  m.forEach(v=>{const bv=B.get(v.id),tv=T.get(v.id);if(tv)out.push(merge3(bv,v,tv));else if(!bv||!same(v,bv))out.push(v)});return out}
+ if(isObj(m)&&isObj(t)){const o={};new Set([...Object.keys(t),...Object.keys(m)]).forEach(k=>{const v=merge3(isObj(b)?b[k]:undefined,m[k],t[k]);if(v!==undefined)o[k]=v});return o}
+ return m}
+async function pull(){const r=await fetch('/api/content',{cache:'no-store'});if(!r.ok)throw new Error('서버에서 최신 내용을 받지 못했다');return{c:norm(await r.json()),v:r.headers.get('x-content-version')||''}}
+async function push(){for(let n=0;;n++){try{const j=await api('/api/content',{method:'POST',headers:{'content-type':'application/json','x-base-version':srv.ver},body:JSON.stringify(C)});srv.ver=j.version||srv.ver;srv.base=clone(C);return n>0}
+ catch(e){if(!e.conflict||n>3)throw e;const s=await pull();C=norm(merge3(srv.base,clone(C),s.c));srv.base=clone(s.c);srv.ver=s.v}}}
+function unsaved(on,why){srv.unsaved=on;const b=$('unsaved');b.hidden=!on;if(on)$('unsaved-why').textContent=why||''}
+function save(msg){const run=async()=>{if(mode!=='api'&&LIVE)apiErr=apiErr||'서버에 연결하지 못했다';
+  if(apiErr){render();unsaved(true,'서버에서 내용을 읽지 못한 상태라 저장을 막았다. 새로고침한 뒤 다시 고쳐 달라.');toast('저장하지 못했다');return false}
+  try{let mixed=false;if(mode==='api')mixed=await push();else localStorage.setItem(KEY,JSON.stringify(C));unsaved(false);render();toast((msg||'저장했다')+(mixed?' (다른 곳에서 저장한 내용과 합쳤다)':''));return true}
+  catch(e){render();if(mode==='api')unsaved(true,e.message+'.');toast(mode==='api'?'저장하지 못했다: '+e.message:'이 기기에 저장하지 못했다. 사진 용량이 큰 경우 장수를 줄여 달라.');return false}};
+ return srv.q=srv.q.then(run,run)}
+$('unsaved-go').onclick=()=>{if(!authed){location.hash='#admin';toast('먼저 다시 로그인해 달라. 로그인하면 이어서 저장한다');return}save('저장했다')};
+addEventListener('beforeunload',e=>{if(srv.unsaved){e.preventDefault();e.returnValue=''}});
+/* 저장 기록: 예전 저장본을 열어 빠진 공연만 되살리거나 통째로 되돌린다 */
+const verTime=v=>new Date(+v).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short',hour:'numeric',minute:'2-digit'});
+async function openHist(){const box=$('hist-list'),b=$('hist-go');if(mode!=='api'){toast('배포된 사이트에서만 쓸 수 있다');return}b.disabled=true;
+ try{const j=await api('/api/content?versions=1');box.replaceChildren(...(j.versions||[]).map((x,i)=>{const out=el('div',{class:'hisd'}),bt=el('button',{class:'b ghost',type:'button',text:'내용 보기'});
+  bt.onclick=async()=>{bt.disabled=true;try{const o=norm(await api('/api/content?v='+encodeURIComponent(x.v))),now=new Set(C.performances.map(p=>p.id)),miss=o.performances.filter(p=>!now.has(p.id)),ups=o.performances.filter(isUp);
+    out.replaceChildren(el('p',{class:'hint',style:'margin:6px 0',text:'공연 '+o.performances.length+'개 · 다가오는 공연: '+(ups.map(p=>p.title).join(', ')||'없음')}),
+     ...miss.map(p=>el('div',{class:'hism'},el('span',{text:'지금은 없는 공연: '+p.title+(p.date?' ('+fmtDate(p.date)+')':'')}),el('button',{class:'b',type:'button',text:'이 공연 되살리기',onclick:async e=>{e.currentTarget.disabled=true;if(!C.performances.some(q=>q.id===p.id))C.performances.push(clone(p));await save('‘'+p.title+'’을 되살렸다')}}))),
+     i?el('button',{class:'b warn',type:'button',text:'사이트 전체를 이때로 되돌리기',onclick:e=>{const t=e.currentTarget;if(!t.dataset.armed){t.dataset.armed='1';t.textContent='한 번 더 누르면 되돌린다';setTimeout(()=>{delete t.dataset.armed;t.textContent='사이트 전체를 이때로 되돌리기'},3000);return}C=o;save(verTime(x.v)+' 저장본으로 되돌렸다').then(openHist)}}):null)}catch(e){toast(e.message)}bt.disabled=false};
+  return el('li',{},el('div',{class:'hish'},el('span',{text:verTime(x.v)+(i?'':' · 지금 사이트')}),bt),out)}))}catch(e){toast(e.message)}b.disabled=false}
+$('hist-go').onclick=openHist;
 function shrink(file,max){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('변환 실패')),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('이미지를 읽지 못했다'))};im.src=u})}
 /* 4.3MB까지는 사이트를 거쳐 올리고, 더 큰 파일은 저장소로 직접 나눠 올린다 */
 let blobLib=null;function loadBlobLib(){if(window.noraeolBlobPut)return Promise.resolve();return blobLib||(blobLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/blob-client.js';s.onload=ok;s.onerror=()=>{blobLib=null;no(new Error('업로드 도구를 불러오지 못했다'))};document.head.append(s)}))}
@@ -1353,7 +1387,7 @@ $('yt-one').onclick=e=>{const id=ytList($('yt-url').value);if(!id){toast('list= 
 $('login-form').addEventListener('submit',async e=>{e.preventDefault();let ok=false;
  if(mode==='api'){try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({user:$('lg-user').value.trim(),pass:$('lg-pw').value})});if(r.ok){token=(await r.json()).token||'';ok=!!token}}catch(err){}}
  else{token='preview';ok=true}
- $('lg-err').hidden=ok;if(ok){authed=true;try{sessionStorage.setItem('noraeol-token',token)}catch(e){}$('lg-pw').value='';renderAdmin()}});
+ $('lg-err').hidden=ok;if(ok){authed=true;try{sessionStorage.setItem('noraeol-token',token)}catch(e){}$('lg-pw').value='';renderAdmin();if(srv.unsaved&&!apiErr)save('로그인하고 이어서 저장했다')}});
 $('logout').onclick=logout;
 /* 관리자 칸: 제목을 누르면 접히고 펼쳐진다(접은 상태는 이 기기에 기억). 옆 목차를 누르면 그 칸을 펼치고 그리로 간다. */
 (()=>{const panel=$('adm-panel'),cards=[...panel.querySelectorAll(':scope>section.card')],main=el('div',{class:'adm-main'}),KC='noraeol-adm-closed';let closed=[];try{closed=JSON.parse(localStorage.getItem(KC)||'[]')}catch(e){}
@@ -1522,9 +1556,12 @@ $('theme').onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(m
 render();route();
 
 /* ── 서버 연결 확인: /api/content 가 JSON으로 답하면 배포 환경이다 ── */
-(async()=>{try{const r=await fetch('/api/content',{cache:'no-store'});
-  if(r.status!==404&&(r.headers.get('content-type')||'').includes('json')){const j=await r.json();mode='api';if(r.ok)C=norm(j);else{apiErr=j.error||'알 수 없는 오류';C=clone(DEF)}
-   if(token==='preview'){token='';authed=false}render()}}catch(e){}})();
+async function boot(n){try{const r=await fetch('/api/content',{cache:'no-store'});
+  if(r.status!==404&&(r.headers.get('content-type')||'').includes('json')){const j=await r.json();if(!r.ok&&n<3){setTimeout(()=>boot(n+1),800*(n+1));return}
+   mode='api';if(r.ok){C=norm(j);srv.ver=r.headers.get('x-content-version')||'';srv.base=clone(C);apiErr=''}else{apiErr=j.error||'알 수 없는 오류';C=clone(DEF)}
+   if(token==='preview'){token='';authed=false}render()}}
+ catch(e){if(!LIVE)return;if(n<3){setTimeout(()=>boot(n+1),800*(n+1));return}mode='api';apiErr='서버에 연결하지 못했다';render()}}
+boot(0);
 })();
 
 </script>
