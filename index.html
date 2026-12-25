@@ -204,7 +204,9 @@ button,input,textarea{font:inherit;color:inherit}
 .social{background:#0c0b0b;color:#f1efe9;padding:0 0 clamp(64px,10vw,120px)}
 /* 소개 영상부터 소개 글·SNS까지 깔리는 합주실 사진. 글자가 읽히도록 어둡게 덮는다 */
 .room{position:relative;background:#0c0b0b;overflow:clip;isolation:isolate}.room>.intro,.room>.social{background:transparent}
-.room-bg{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:-1;pointer-events:none;filter:contrast(.9)}.room-bg .rl{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;transition:opacity 1.8s ease-in-out}.bgb{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.bgb .b{min-height:36px;padding:4px 10px;font-size:calc(14px*var(--fz,1))}.bgb .b:disabled{opacity:.35;cursor:default}#bg-list div:not(.bgb) img{aspect-ratio:3/2;object-fit:cover}
+.room-bg{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:0;pointer-events:none;overflow:hidden;transform:translateZ(0);backface-visibility:hidden;will-change:opacity}.room>.intro,.room>.social{position:relative;z-index:1}
+.room-bg .rl{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease-in-out;will-change:opacity}.room-bg .rl.on{opacity:1}.room-bg .rl img,.room-bg .rl i{position:absolute;inset:0;width:100%;height:100%;display:block}.room-bg .rl img{object-fit:cover}
+.bgb{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.bgb .b{min-height:36px;padding:4px 10px;font-size:calc(14px*var(--fz,1))}.bgb .b:disabled{opacity:.35;cursor:default}#bg-list div:not(.bgb) img{aspect-ratio:3/2;object-fit:cover}
 .room .about p{color:#e2dfd8}.room .about p.note{color:#bdb9b0}.room .about,.room .social{text-shadow:0 1px 12px rgba(0,0,0,.65)}
 .social.alone{padding-top:clamp(64px,10vw,120px)}
 .about{max-width:1040px;margin:0 auto;padding:clamp(44px,7vw,80px) 20px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
@@ -1142,13 +1144,19 @@ function renderVlog(){const box=$('vlog-list'),list=(C.vlogs||[]).filter(v=>ytId
 const bgSrc=s=>s===ROOM0.src?s:imgSrc(s);
 const rs={sig:'',i:0,t:0,list:[],run:0};
 const roomList=()=>{const R=C.room||normRoom(),l=R.photos.filter(p=>bgSrc(p.src));return l.length?(R.slide?l:l.slice(0,1)):[ROOM0]};
-function roomLayer(p){return el('div',{class:'rl',style:'background-image:linear-gradient(180deg,rgba(12,11,11,'+(p.a-.05).toFixed(2)+'),rgba(12,11,11,'+Math.min(.94,p.a+.05).toFixed(2)+')),url("'+bgSrc(p.src).replace(/["\\\n]/g,encodeURIComponent)+'")'})}
-function roomApply(){const box=document.querySelector('.room-bg'),R=C.room||normRoom(),l=roomList(),sig=JSON.stringify([l,R.sec]);if(!box||sig===rs.sig)return;rs.sig=sig;rs.list=l;rs.i=0;rs.run++;clearTimeout(rs.t);box.replaceChildren(roomLayer(l[0]));roomWait()}
+/* 사진은 다 받아서 풀어 둔 <img>를 그대로 층으로 쓴다. 배경 그림(background-image)은 스크롤 중에 브라우저가 버렸다 다시 풀면서 깜빡일 수 있다 */
+function roomLayer(p){const im=el('img',{alt:'',decoding:'async',draggable:'false'}),d=el('div',{class:'rl'},im,el('i',{style:'background:linear-gradient(180deg,rgba(12,11,11,'+(p.a-.05).toFixed(2)+'),rgba(12,11,11,'+Math.min(.94,p.a+.05).toFixed(2)+'))'}));
+ d.ready=new Promise((ok,no)=>{im.onload=()=>(im.decode?im.decode():Promise.resolve()).then(ok,ok);im.onerror=no;im.src=bgSrc(p.src)});return d}
+function roomShow(d,run){const box=document.querySelector('.room-bg');if(run!==rs.run||!box)return false;box.append(d);void d.offsetWidth;d.classList.add('on');setTimeout(()=>{if(run===rs.run)while(box.firstChild&&box.firstChild!==d)box.firstChild.remove()},2100);return true}
+function roomApply(){const box=document.querySelector('.room-bg'),R=C.room||normRoom(),l=roomList(),sig=JSON.stringify([l,R.sec]);if(!box||sig===rs.sig)return;const keep=rs.list[rs.i]&&same(rs.list[rs.i],l[0]);
+ rs.sig=sig;rs.list=l;rs.i=0;const run=++rs.run;clearTimeout(rs.t);if(keep&&box.lastChild){while(box.children.length>1)box.firstChild.remove();roomWait();return}
+ const d=roomLayer(l[0]);d.ready.then(()=>{if(roomShow(d,run))roomWait()},()=>{if(run===rs.run)roomWait()})}
 function roomWait(){clearTimeout(rs.t);if(rs.list.length>1&&!still)rs.t=setTimeout(roomNext,(C.room||normRoom()).sec*1000)}
 function roomNext(){const room=$('room'),r=room&&room.getBoundingClientRect();if(document.hidden||!r||!r.height||r.bottom<0||r.top>innerHeight){roomWait();return}
- const run=rs.run,n=(rs.i+1)%rs.list.length,im=new Image();
- im.onload=()=>{if(run!==rs.run)return;const box=document.querySelector('.room-bg'),nw=roomLayer(rs.list[n]);nw.style.opacity=0;box.append(nw);void nw.offsetWidth;nw.style.opacity=1;rs.i=n;setTimeout(()=>{while(run===rs.run&&box.children.length>1&&box.firstChild!==nw)box.firstChild.remove()},2000);roomWait()};
- im.onerror=()=>{if(run!==rs.run)return;rs.i=n;roomWait()};im.src=bgSrc(rs.list[n].src)}
+ const run=rs.run,n=(rs.i+1)%rs.list.length,d=roomLayer(rs.list[n]);d.ready.then(()=>{if(roomShow(d,run)){rs.i=n;roomWait()}},()=>{if(run===rs.run){rs.i=n;roomWait()}})}
+/* 구역이 화면에 들어오고 나가는 만큼 사진을 서서히 나타내고 감춘다 */
+function roomFade(){const room=$('room');if(!room)return;const r=room.getBoundingClientRect(),H=innerHeight,sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},a=room.classList.contains('lead')?1:sm((H-r.top)/(H*.75)-.1),b=sm(r.bottom/(H*.75)-.1),o=still?1:Math.min(a,b);
+ const box=room.firstChild,v=o.toFixed(3);if(box.style.opacity!==v)box.style.opacity=v}
 /* 사진의 밝은 부분(상위 10%)을 재서 흰 글씨가 읽히는 만큼만 어둡게 덮는다 */
 async function photoDim(file){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(im,0,0,48,48);const d=x.getImageData(0,0,48,48).data,v=[];for(let i=0;i<d.length;i+=4)v.push((d[i]*.3+d[i+1]*.59+d[i+2]*.11)/255);v.sort((m,n)=>m-n);return Math.min(.86,Math.max(.5,1-.17/Math.max(.05,v[Math.floor(v.length*.9)])))}catch(e){return .79}finally{URL.revokeObjectURL(u)}}
 function renderPhotos(){const box=$('photo-grid'),list=C.photos.filter(p=>imgSrc(p.src));
@@ -1548,7 +1556,7 @@ let tick=false;
 function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;$('totop').classList.toggle('off',scrollY<600);barState();barTone();if(!$('view-archive').hidden)stFrame();if($('view-home').hidden)return;
  let p;if(fx.vs!=null){const P=Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/Math.max(1,hero.offsetHeight-innerHeight)));p=c01((P-.88)/.11);heroP=c01((P-.1)/.8);fx.vp=c01((P-.4)/.46);vUpdate(P)}
  else{const travel=(hero.offsetHeight-innerHeight)*.82;p=still?1:Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/Math.max(1,travel)));heroP=p;fx.vp=p}hero.style.setProperty('--p',p.toFixed(4));hero.style.setProperty('--vp',(fx.vp||0).toFixed(4));splGo(false,fx.vp||0);
- const it=$('intro');if(!it.hidden){const q=still?1:Math.min(1,Math.max(0,(innerHeight-it.getBoundingClientRect().top)/(innerHeight*.85)));it.style.setProperty('--q',q.toFixed(4))}})}
+ roomFade();const it=$('intro');if(!it.hidden){const q=still?1:Math.min(1,Math.max(0,(innerHeight-it.getBoundingClientRect().top)/(innerHeight*.85)));it.style.setProperty('--q',q.toFixed(4))}})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{onScroll();splGo(true)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{sp.sig='';splGo(true)});addEventListener('hashchange',route);
 $('loader').onclick=()=>{$('loader').remove();hero.classList.remove('first');if(armT)startOpening()};setTimeout(()=>hero.classList.remove('first'),5600);
 $('totop').onclick=()=>window.scrollTo({top:0,behavior:still?'auto':'smooth'});
